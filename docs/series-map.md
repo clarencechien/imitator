@@ -103,6 +103,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `ai-fewer-junior-bootcamps`（2026-11-29，Q01；原稿在 `research/ai-fewer-junior-bootcamps/`）：轉職班少近七成，大半掉在 ChatGPT 之前（產業新尖兵數位資訊類、訓後就業率、資策會 Java 班的 AI 時數、AppWorks School 與 ALPHA Camp 收場）。
 - `quartz-ai-work`（2026-11-29，R06；原稿在 `research/quartz-ai-work/`）：別拿瑞士錶活回來這件事安慰自己（量剩一半、價錢兩倍半、人剩七成，長大的只有最貴那一段）。取代 2025 的 `quartz-crisis`、`paradigm-shifts`。
 - `ai-earns-money-sim`（2026-11-29，Q35 v2；原稿在 `research/ai-earns-money-sim/`）：別把模擬裡的一萬趴當成 AI 會賺錢（FoodTruck／Vending-Bench 是模擬，真錢帳戶 38 個賠 31 個；v2 補 X 上 12 則「AI 自己賺錢」貼文，能驗證的進帳都來自賣指南、代管、代幣）。v1 沒上線，留在原稿資料夾。
+- `ai-lab-internal-models`（2026-11-29，Q36 v2；原稿在 `research/ai-lab-internal-models/`）：AI 公司藏的模型只早你幾個月，差的是用量和名單（METR 對 Anthropic 的評估、METR 是誰；v2 補 OpenAI、Google 內部模型的時間差和分級存取）。METR 相關口徑見研究專案 `research/topics/METR.md`；接 `ai-19-percent-40-hours`（METR 兩把尺）。v1 沒上線，留在原稿資料夾。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
