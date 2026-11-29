@@ -102,6 +102,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `export-boom-jobs`（2026-11-29，Q33；原稿在 `research/export-boom-jobs/`）：出口多了快六成，多出來的工作大半不在新聞裡（國人製造業就業在減，增加的是移工和常住口徑）。下篇是 Q60（AI 把工廠帶回台灣了嗎），排隊中。
 - `ai-fewer-junior-bootcamps`（2026-11-29，Q01；原稿在 `research/ai-fewer-junior-bootcamps/`）：轉職班少近七成，大半掉在 ChatGPT 之前（產業新尖兵數位資訊類、訓後就業率、資策會 Java 班的 AI 時數、AppWorks School 與 ALPHA Camp 收場）。
 - `quartz-ai-work`（2026-11-29，R06；原稿在 `research/quartz-ai-work/`）：別拿瑞士錶活回來這件事安慰自己（量剩一半、價錢兩倍半、人剩七成，長大的只有最貴那一段）。取代 2025 的 `quartz-crisis`、`paradigm-shifts`。
+- `ai-earns-money-sim`（2026-11-29，Q35 v2；原稿在 `research/ai-earns-money-sim/`）：別把模擬裡的一萬趴當成 AI 會賺錢（FoodTruck／Vending-Bench 是模擬，真錢帳戶 38 個賠 31 個；v2 補 X 上 12 則「AI 自己賺錢」貼文，能驗證的進帳都來自賣指南、代管、代幣）。v1 沒上線，留在原稿資料夾。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
