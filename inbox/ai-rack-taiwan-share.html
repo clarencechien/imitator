@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="imitator-origin" content="autoresearch Q32">
+<meta name="imitator-style" content="v3">
+<meta name="imitator-register" content="分帳 — 把一台 AI 機櫃的售價當成一張出貨單，逐行拆給供應鏈上的每一家，看收入和利潤各落在誰的帳上">
+<meta name="imitator-reference" content="1990 年代台灣電子廠出口瓦楞紙箱側面的噴漆嘜頭（shipping mark），和貼在箱外透明袋裡的裝箱單（packing list）">
+<meta name="imitator-paper" content="hsl(30 36% 92%)">
+<meta name="imitator-accent" content="hsl(214 62% 32%)">
+<title>自動研究｜一台 AI 機櫃賣 100 元，台灣賺約 9 元</title>
+<!-- 主軸：「台灣是 AI 最大贏家」要拆成兩句。一台 AI 機櫃賣 100 元，經過台灣公司的錢很多，留下來當利潤的約 9 元，而且大半在台積電一家；看自己的持股和工作站在哪一段，要看營業利益，不要看營收。 -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* imitator report chassis — v3
+ *
+ * Source: https://github.com/clarencechien/imitator/blob/main/style/report.css
+ * How to use it: https://github.com/clarencechien/imitator/blob/main/style/STYLE.md
+ *
+ * This is NOT a house style. A report here is an essay with a point of view —
+ * it should look like someone made it, not like it came off a line. So this
+ * file fixes only what every report must get right no matter its voice:
+ * readability, structure, responsiveness, dark mode, motion hygiene, print.
+ *
+ * Everything that carries voice — paper and ink colours, the accent, which
+ * typefaces do which job, how big the headline is, how sections are signposted
+ * — is yours to choose per report. The tokens in §1 are the seams: override
+ * them in a <style> block AFTER this one and the whole chassis follows.
+ *
+ * Paste this file verbatim. Do not link it at runtime.
+ */
+
+/* ── §1 Tokens ───────────────────────────────────────────────────────────
+ *
+ * Override any of these per report. The defaults are a plain warm neutral —
+ * deliberately unremarkable, so a report that overrides nothing is readable
+ * but obviously unfinished. Redefine BOTH modes: dark is chosen, never an
+ * automatic flip.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- voice: expect to override every one of these --- */
+  --paper: #fbfbfa;        /* page */
+  --card: #ffffff;         /* raised surface */
+  --ink: #1a1a19;          /* primary text */
+  --ink-2: #4a4a46;        /* secondary text */
+  --mist: #6b6b68;         /* labels, captions, axis ticks */
+  --rule: #e6e6e3;         /* hairlines */
+  --rule-hard: #d3d3ce;    /* the one heavy rule per section */
+  --accent: #b0552b;       /* links, the coloured word, section numbers */
+  --accent-soft: #efe7df;  /* accent at wash strength — chips, marks */
+
+  /* --- faces: four jobs. Give them real families; --disp and --serif may be
+         the same as --sans if the report's voice is plain. --- */
+  --sans:  ui-sans-serif, system-ui, -apple-system, "Noto Sans TC",
+           "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --disp:  var(--sans);    /* headlines */
+  --mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- type scale ---
+     Body is deliberately large: this is long-form prose in Chinese, read on a
+     phone as often as a laptop. 17px is the floor, not the target. */
+  --fs-body: clamp(1.0625rem, 1.01rem + .28vw, 1.1875rem);   /* 17 → 19 */
+  --fs-sm:   clamp(.875rem, .85rem + .12vw, .9375rem);       /* 14 → 15 */
+  --fs-xs:   .8125rem;                                        /* 13 — labels only */
+  --lh-body: 1.85;         /* CJK needs more leading than Latin */
+
+  --fs-display: clamp(2.6rem, 1.4rem + 5.4vw, 5.25rem);      /* the one big headline */
+  --fs-1: clamp(1.85rem, 1.45rem + 1.9vw, 2.75rem);
+  --fs-2: clamp(1.4rem, 1.24rem + .78vw, 1.85rem);
+  --fs-3: clamp(1.14rem, 1.08rem + .3vw, 1.32rem);
+
+  /* --- spacing --- */
+  --sp-1: .25rem; --sp-2: .5rem;  --sp-3: .75rem; --sp-4: 1.15rem;
+  --sp-5: 1.75rem; --sp-6: 2.75rem; --sp-7: 4.5rem;
+
+  --radius: 10px;
+  --measure: 34em;         /* prose column ≈ 34 CJK characters */
+  --page: 46rem;           /* text column */
+  --page-wide: 66rem;      /* wide devices: tables, figures, tile rows */
+
+  /* How far a wide device spills into the gutter on each side. Bounded by the
+     gutter that actually exists, so it can never push the page sideways. */
+  --bleed: min((var(--page-wide) - var(--page)) / 2, max(0px, (100vw - var(--page)) / 2));
+
+  /* --- motion ---
+     Strong curves only. The built-in CSS easings are too weak to read as
+     intentional, and ease-in on anything a reader is watching feels sluggish. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 160ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;       /* entrances only — never a UI response */
+}
+
+/* Dark is a second set of choices, not an inversion. Declared under both
+   scopes so an in-page toggle wins either way. A report that overrides the
+   light tokens MUST override these too. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --paper: #191917; --card: #222220;
+    --ink: #eeeeec; --ink-2: #b8b8b3; --mist: #9a9a95;
+    --rule: #333331; --rule-hard: #454542;
+    --accent: #e08a5c; --accent-soft: #3a2f28;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #191917; --card: #222220;
+  --ink: #eeeeec; --ink-2: #b8b8b3; --mist: #9a9a95;
+  --rule: #333331; --rule-hard: #454542;
+  --accent: #e08a5c; --accent-soft: #3a2f28;
+}
+
+/* Chart series colours are NOT part of the voice. They are the one palette a
+   report must not re-pick: the order is what keeps adjacent series apart under
+   colour blindness, and it was validated with a tool rather than an eye. Use
+   them in order, never cycle past --c6. */
+:root {
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a;
+  --c4: #eda100; --c5: #e87ba4; --c6: #008300;
+  --good: #0ca30c; --warn: #fab219; --critical: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --c1: #3987e5; --c2: #d95926; --c3: #199e70;
+    --c4: #c98500; --c5: #d55181; --c6: #008300;
+  }
+}
+:root[data-theme="dark"] {
+  --c1: #3987e5; --c2: #d95926; --c3: #199e70;
+  --c4: #c98500; --c5: #d55181; --c6: #008300;
+}
+
+/* ── §2 Base & readability ───────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--fs-body)/var(--lh-body) var(--sans);
+  overflow-wrap: break-word;
+  line-break: strict;
+  -webkit-text-size-adjust: 100%;
+  /* Progressive: tightens CJK punctuation where the browser supports it. */
+  text-spacing-trim: trim-start;
+}
+
+p { text-wrap: pretty; }
+h1, h2, h3, h4, .display { text-wrap: balance; }
+
+img, svg, video, canvas { max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: from-font; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px;
+}
+::selection { background: var(--accent-soft); }
+
+/* ── §3 Layout ───────────────────────────────────────────────────────────── */
+
+.report {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(2rem, 1.2rem + 3.5vw, 5rem) clamp(1.15rem, .7rem + 2.4vw, 2.5rem) 6rem;
+}
+.report > * { max-width: var(--measure); }
+/* Figures, tables and full-width devices opt out of the prose measure. A
+   <section> or <article> is a pass-through: it must not inherit the measure,
+   or every table inside it is trapped at 34em — so the prose cap is re-applied
+   to its children instead. */
+.report :is(figure, .table-scroll, .wide, hr, .tiles, .cols, .banner) { max-width: none; }
+.report > :is(section, article) { max-width: none; }
+.report > :is(section, article) > * { max-width: var(--measure); }
+.report > :is(section, article) > :is(figure, .table-scroll, .wide, hr, .tiles, .cols, .banner) { max-width: none; }
+/* Grid items get min-width: 0 so one unbreakable string cannot widen the track.
+   Any grid you write yourself needs the same — see STYLE.md. */
+.cols > *, .tiles > * { min-width: 0; }
+.cols  { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.tiles { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin-block: var(--sp-5); }
+.card  { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--sp-5); }
+
+/* The text column stays narrow; the wide devices breathe out into the gutter.
+   Tables get this by default — a table trapped at the prose measure is the
+   single most common way a report becomes unusable on a desktop. .wide opts
+   anything else in (a tile row, a chart, a figure).
+
+   It widens by whatever gutter actually exists and no more, so it can never
+   push the page sideways — which the obvious `width + 50% margin` breakout
+   does the moment its percentage resolves against the wrong box.
+   Declared last on purpose: any component using the `margin` shorthand would
+   otherwise zero out the inline margins this depends on. */
+.wide, .table-scroll { margin-inline: calc(-1 * var(--bleed)); }
+
+/* ── §4 Structure & editorial devices ────────────────────────────────────── */
+
+/* The headline. .display is the one oversized thing in the document; a
+   coloured <em> inside it is the report's signature — use it once. */
+.display {
+  font-family: var(--disp);
+  font-size: var(--fs-display);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  font-weight: 700;
+  margin: 0 0 var(--sp-4);
+}
+.display em { font-style: normal; color: var(--accent); }
+
+h1, h2, h3 { font-family: var(--disp); line-height: 1.25; letter-spacing: -.012em; margin: 0; font-weight: 680; }
+h1 { font-size: var(--fs-1); }
+h2 { font-size: var(--fs-2); margin: var(--sp-7) 0 var(--sp-4); }
+h3 { font-size: var(--fs-3); margin: var(--sp-5) 0 var(--sp-2); }
+h2 + h3 { margin-top: var(--sp-4); }
+p, ul, ol { margin: 0 0 var(--sp-4); }
+li + li { margin-top: var(--sp-2); }
+
+/* The signpost. Mono, letterspaced, small — it gives a document a spine:
+   序幕 · PROLOGUE / 01 · VOCABULARY / 第一幕 · 1973 */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex; align-items: center; gap: var(--sp-3);
+  margin: var(--sp-7) 0 var(--sp-2);
+}
+.eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.eyebrow + h2 { margin-top: 0; }
+
+.lede { font-size: 1.15em; line-height: 1.7; color: var(--ink-2); }
+.byline { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .06em; color: var(--mist); }
+
+/* A sentence worth stopping on. Not a highlighter pen on a whole paragraph. */
+.mark { background: var(--accent-soft); box-shadow: 0 0 0 .18em var(--accent-soft); border-radius: 2px; }
+
+/* An inverted label that interrupts the column: 接回 VOL.1 */
+.chip {
+  display: inline-block; background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em;
+  padding: .2em .55em; border-radius: 3px; vertical-align: .08em;
+}
+.chip.soft { background: var(--accent-soft); color: var(--ink-2); }
+
+/* A line pulled out of the argument, set large. Never a repeat of the lede. */
+.pull {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem);
+  line-height: 1.5; color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding: var(--sp-2) 0 var(--sp-2) var(--sp-5);
+  margin-block: var(--sp-6);
+}
+
+blockquote { margin-block: var(--sp-5); padding-left: var(--sp-5); border-left: 2px solid var(--rule-hard); color: var(--ink-2); }
+.note { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--card); padding: var(--sp-5); margin-block: var(--sp-6); }
+.note > :last-child { margin-bottom: 0; }
+.note .head { font-weight: 680; margin-bottom: var(--sp-2); }
+.note.good { border-left-color: var(--good); }
+.note.warn { border-left-color: var(--warn); }
+.note.critical { border-left-color: var(--critical); }
+
+code, kbd, samp { font-family: var(--mono); font-size: .88em; }
+/* A URL or a scope string inside <code> has no break opportunity, so it becomes
+   the min-content width of everything containing it. Inside a grid track — whose
+   default min-width is auto, i.e. min-content — that one string widens the track
+   past the viewport and the whole page scrolls sideways. Breaking it here fixes
+   the cause; see also the note on custom grids in STYLE.md. */
+:not(pre) > code {
+  background: var(--accent-soft); padding: .12em .4em; border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: var(--card); border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent); border-radius: var(--radius);
+  padding: var(--sp-5); overflow-x: auto;
+  font-size: var(--fs-sm); line-height: 1.7;
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin-block: var(--sp-7); }
+
+/* ── §5 Figures, charts, tables ──────────────────────────────────────────── */
+
+.stat { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); }
+.stat .label { font-size: var(--fs-xs); color: var(--mist); margin: 0 0 var(--sp-1); }
+.stat .value { font-family: var(--disp); font-size: 1.75rem; font-weight: 680; line-height: 1.15; letter-spacing: -.02em; }
+.stat .delta { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-1); display: flex; align-items: center; gap: .3em; }
+.delta.up::before   { content: "▲"; font-size: .8em; color: var(--good); }
+.delta.down::before { content: "▼"; font-size: .8em; color: var(--critical); }
+
+/* At most one per report. */
+.hero { font-family: var(--disp); font-size: clamp(3rem, 2rem + 4vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; margin: var(--sp-2) 0; }
+
+figure { margin-block: var(--sp-6); }
+figure > .title { font-family: var(--disp); font-size: var(--fs-3); font-weight: 680; margin: 0 0 var(--sp-1); }
+figure > .subtitle, figure > figcaption { font-size: var(--fs-sm); color: var(--mist); }
+figure > .subtitle { margin: 0 0 var(--sp-4); }
+figure > figcaption { margin-top: var(--sp-3); }
+
+/* A viewBox scales the TEXT too: let a chart shrink freely to a 375px screen
+   and its 12px labels render at 6px. So the rendered width is bounded and the
+   chart scrolls in its own box below the floor, like a wide table.
+   Author charts on a 640-unit viewBox with font-size 12. */
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; height: auto; width: 100%; min-width: 34rem; max-width: 44rem; overflow: visible; }
+.chart .grid  { stroke: var(--rule); stroke-width: 1; }
+.chart .axis  { fill: var(--mist); font-size: 12px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.chart .label { fill: var(--ink-2); font-size: 12px; font-family: var(--sans); }
+.chart .line  { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot   { stroke: var(--card); stroke-width: 2; }
+.chart .bar   { rx: 4; }
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: var(--fs-sm); color: var(--ink-2); margin-top: var(--sp-3); }
+.legend .key { display: inline-flex; align-items: center; gap: .45em; }
+.legend .swatch { width: .7em; height: .7em; border-radius: 2px; flex: none; }
+
+.datatable > summary {
+  cursor: pointer; font-size: var(--fs-sm); color: var(--mist);
+  padding: var(--sp-2) 0; min-height: 44px;
+  display: flex; align-items: center; gap: .4em; list-style: none;
+}
+.datatable > summary::-webkit-details-marker { display: none; }
+.datatable > summary::before { content: "▸"; transition: transform var(--dur-fast) var(--ease-out); }
+.datatable[open] > summary::before { transform: rotate(90deg); }
+
+/* Every table lives in this wrapper: it scrolls itself instead of widening
+   the page. On a desktop it should never need to — cells wrap and the wrapper
+   widens into the gutter. On a phone a table with real columns still has to
+   scroll, and that is the correct trade: a model number broken across three
+   lines is worse than a swipe. `overscroll-behavior-inline` keeps that swipe
+   inside the table instead of dragging the page or triggering back-navigation. */
+.table-scroll { overflow-x: auto; overscroll-behavior-inline: contain; margin-block: var(--sp-5); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+
+/* Phone: the first column is the row's label — pin it, so what you are reading
+   the specs OF stays on screen while you swipe through them, and the shadow at
+   its edge says there is more to the right. Add .plain to opt a table out (a
+   two-column table, or one whose first column is not a label). Semantics are
+   untouched: nothing here changes `display`, so the table is still a table to
+   a screen reader. */
+@media (max-width: 40rem) {
+  .table-scroll:not(.plain) :is(th, td):first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--card);
+    box-shadow: 1px 0 0 var(--rule), 7px 0 7px -7px rgb(0 0 0 / .22);
+  }
+  .table-scroll:not(.plain) th:first-child { z-index: 2; }
+}
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 620; color: var(--ink-2); background: var(--card); position: sticky; top: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Cells wrap by default: nowrap makes a table's min-content width the sum of
+   every cell's longest unbroken line, which is what forces the horizontal
+   scroll. Opt individual cells out — a model number, a date, a figure — with
+   .nowrap. (`.wrap` is the old opt-in, kept so it stays a no-op.) */
+.nowrap, td.nowrap, th.nowrap { white-space: nowrap; }
+td.wrap { white-space: normal; }
+/* A mono sub-label under a term, the way a glossary sets it. */
+td .sub { display: block; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em; color: var(--mist); text-transform: uppercase; margin-top: .15em; }
+
+/* ── §6 Motion ───────────────────────────────────────────────────────────────
+ *
+ * A report is read, not operated, so motion here has exactly one job: mark
+ * arrival. Entrances only, on the reader's own scroll, and only for elements
+ * that carry a beat — a section opening, a figure, a pulled line. Never on
+ * body paragraphs, and never anything that has to finish before the reader
+ * can read.
+ *
+ * All of it is progressive: without scroll-driven animation support every
+ * element is simply already visible. Nothing is gated behind motion.
+ */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes reveal-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    /* Group entrance: 30–80ms between items reads as one gesture. Longer
+       feels slow, and it is decorative — nothing waits for it. */
+    .stagger > * { animation: reveal-in var(--dur-slow) var(--ease-out) both; }
+    .stagger > :nth-child(2) { animation-delay: 60ms; }
+    .stagger > :nth-child(3) { animation-delay: 120ms; }
+    .stagger > :nth-child(4) { animation-delay: 180ms; }
+    .stagger > :nth-child(n+5) { animation-delay: 240ms; }
+  }
+}
+
+/* The theme toggle: one fixed button that flips data-theme on <html>. It exists
+   because a reader whose every device is dark can otherwise never see the light
+   palette a report designed — and vice versa. State lives in a variable (storage
+   APIs throw in the sandbox), so it resets on reload; that is the correct trade.
+   Until the reader clicks, <html> stays un-stamped and the page follows the
+   system. Markup and the five-line script are in STYLE.md, floor item 5. */
+.theme-toggle {
+  position: fixed; top: 1rem; right: 1rem; z-index: 20;
+  min-height: 44px; padding: .4rem .85rem;
+  background: var(--card); color: var(--ink-2);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  font: var(--fs-xs)/1 var(--mono); letter-spacing: .06em; cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--ink); }
+@media (max-width: 40rem) { .theme-toggle { top: auto; bottom: 1rem; } }
+
+/* Reading progress, drawn by the scroll position itself — no JS, no listener. */
+.progress {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 10;
+  background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .progress { animation: progress linear both; animation-timeline: scroll(root block); }
+  @keyframes progress { to { transform: scaleX(1); } }
+}
+@media (prefers-reduced-motion: reduce) { .progress { display: none; } }
+
+/* Pressable things acknowledge the press. Hover motion is gated — a touch
+   device fires :hover on tap and the animation reads as a glitch. */
+@media (hover: hover) and (pointer: fine) {
+  a[href], .chip, summary { transition: color var(--dur-fast) var(--ease-out); }
+}
+button:active, summary:active { transform: scale(.98); }
+button, summary { transition: transform var(--dur-fast) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Gentler, not zero: colour and opacity stay, movement goes. */
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* ── §7 Print & forced colours ───────────────────────────────────────────── */
+
+@media print {
+  :root { --paper: #fff; --card: #fff; --ink: #000; --ink-2: #333; --mist: #555; --rule: #ccc; }
+  .report { max-width: none; padding: 0; }
+  .report > * { max-width: none; }
+  .progress, .theme-toggle, .datatable > summary { display: none; }
+  .datatable { display: block; }
+  /* A scroll-driven entrance never runs on paper — without this, everything
+     marked .reveal prints as blank space. Content is never gated behind
+     motion; this is the rule that keeps that true. */
+  .reveal, .stagger > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  figure, .card, .stat, .table-scroll, .note, pre { break-inside: avoid; }
+  h2, h3, .eyebrow { break-after: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; }
+}
+
+@media (forced-colors: active) {
+  .card, .stat, .table-scroll, .note, pre, .chip { border: 1px solid CanvasText; }
+  .mark { background: Mark; color: MarkText; box-shadow: none; }
+}
+
+
+/* ── this report's voice ── */
+/* REGISTER:  分帳 — 把一台 AI 機櫃的售價當成一張出貨單，逐行拆給供應鏈上的每一家，看收入和利潤各落在誰的帳上。
+   REFERENCE: 1990 年代台灣電子廠出口瓦楞紙箱側面的噴漆嘜頭（shipping mark），和貼在箱外透明袋裡的裝箱單（packing list）。
+   PAPER:     瓦楞紙箱的牛皮面 — hue 30，比報紙暖、比信封深；飽和度 36%。
+   VOICE:     噴漆藍只給嘜頭式的標籤、章節編號和連結；窄體字當箱面的大字；等寬體管裝箱單上的數字。
+   NOT:       儀表板，也不是券商報告。每張圖都是同一張裝箱單的另一種排法，底下附數字。
+   RECENT:    paper 48° 236° 350° · accent 322° 246° 160° — 30° 離 48° 有 18°，214° 離 246° 有 32°，不用改。 */
+:root {
+  --paper: hsl(30 36% 92%); --card: hsl(32 40% 96%);
+  --ink: hsl(24 30% 11%); --ink-2: hsl(24 16% 26%); --mist: hsl(24 10% 36%);
+  --rule: hsl(30 26% 80%); --rule-hard: hsl(30 22% 62%);
+  --accent: hsl(214 62% 32%); --accent-soft: hsl(214 50% 88%);
+  --bar: hsl(30 34% 89%);
+  --disp: "IBM Plex Sans Condensed", "Noto Sans TC", sans-serif;
+  --sans: "Noto Sans TC", ui-sans-serif, system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --paper: hsl(28 18% 8%); --card: hsl(28 16% 11%);
+    --ink: hsl(34 24% 90%); --ink-2: hsl(34 14% 74%); --mist: hsl(34 10% 62%);
+    --rule: hsl(28 14% 19%); --rule-hard: hsl(28 12% 30%);
+    --accent: hsl(214 74% 74%); --accent-soft: hsl(214 36% 20%);
+    --bar: hsl(28 16% 14%);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: hsl(28 18% 8%); --card: hsl(28 16% 11%);
+  --ink: hsl(34 24% 90%); --ink-2: hsl(34 14% 74%); --mist: hsl(34 10% 62%);
+  --rule: hsl(28 14% 19%); --rule-hard: hsl(28 12% 30%);
+  --accent: hsl(214 74% 74%); --accent-soft: hsl(214 36% 20%);
+  --bar: hsl(28 16% 14%);
+}
+
+/* 箱面抬頭：上下兩道粗線，像紙箱封箱膠帶的邊 */
+.form-head { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--rule-hard); padding-block: var(--sp-4) var(--sp-5); margin-bottom: var(--sp-5); }
+.form-head .eyebrow { margin-top: 0; }
+
+/* 裝箱單：隔行一道牛皮色，數字用等寬體 */
+table.ledger tbody tr:nth-child(even) td { background: var(--bar); }
+table.ledger th { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .04em; border-bottom: 1px solid var(--rule-hard); }
+table.ledger td.num, table.ledger th.num { font-family: var(--mono); }
+table.ledger td.src { font-family: var(--mono); font-size: var(--fs-xs); color: var(--mist); }
+table.ledger tr.group td { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .14em; color: var(--accent); background: var(--card); border-top: 2px solid var(--rule-hard); padding-top: 1rem; }
+figure .table-scroll { margin-inline: 0; }
+
+/* 嘜頭式標籤 */
+.tick { display: inline-block; font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; color: var(--accent); border: 1px solid var(--accent); border-radius: 2px; padding: .05em .5em; white-space: nowrap; vertical-align: .1em; }
+.tick.open { border-style: dashed; }
+.unv { font-family: var(--mono); font-size: .78em; color: var(--mist); border-bottom: 1px dashed var(--mist); white-space: nowrap; }
+
+/* 數字磚 */
+.stat .tick { margin-bottom: .5rem; }
+.stat .n { display: block; font-family: var(--mono); font-weight: 600; font-size: clamp(1.45rem, 3.2vw, 2.1rem); line-height: 1.15; color: var(--ink); }
+.stat .l { display: block; color: var(--ink-2); font-size: .95rem; line-height: 1.6; margin-top: .4rem; }
+.stat .s { display: block; font-family: var(--mono); font-size: .78rem; color: var(--mist); margin-top: .35rem; }
+
+blockquote.en { font-family: var(--mono); font-size: .95rem; border-left: 2px solid var(--accent); padding-left: var(--sp-4); margin-inline: 0; color: var(--ink-2); }
+.small { font-size: var(--fs-sm); color: var(--mist); }
+.answer-list { padding-left: 1.2em; }
+.answer-list li::marker { color: var(--accent); }
+.pull { font-family: var(--sans); font-weight: 500; }
+figure > .title { font-family: var(--sans); }
+.chart .axis, .chart .label { font-family: var(--mono); }
+.chart .label { fill: var(--ink-2); }
+.chart .name { fill: var(--ink-2); font-size: 12px; font-family: var(--sans); }
+.chart .box { fill: var(--card); stroke: var(--rule-hard); stroke-width: 1; }
+.chart .flow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.chart .head { fill: var(--ink-2); }
+.chart .strong { fill: var(--ink); font-size: 13px; font-family: var(--sans); font-weight: 700; }
+</style>
+<body>
+<div class="progress"></div>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">theme · auto</button>
+<main>
+<article class="report">
+<p class="ar-tag" style="font-family:var(--mono, ui-monospace, monospace);font-size:var(--fs-xs, .75rem);letter-spacing:.12em;color:var(--mist, #777);margin:0 0 var(--sp-5, 1.5rem);max-width:none">AUTORESEARCH · 自動研究 · Q32 · v1<span style="white-space:nowrap"> · 查詢日 2026-11-27</span></p>
+<header class="form-head">
+<p class="eyebrow">一台機櫃的分帳單 · AI 產業與台灣經濟</p>
+<h1 class="display">一台 AI 機櫃<br>賣 100 元，<br>台灣賺<em>約 9 元</em></h1>
+<p class="lede">鴻海、廣達和緯創在 2026 年第三季賣出的東西，合計約 1,650 億美元，比 Nvidia 同一季的營收多四成。三家的營業利益加起來約 61 億美元，是 Nvidia 的十三分之一。「台灣是 AI 最大贏家」這句話要拆成兩句來看：錢經過台灣公司的很多，留下來當利潤的約一成，而且大半在台積電一家。</p>
+</header>
+
+<section class="reveal">
+<p class="eyebrow">頁 00 · 答案先講</p>
+<h2>經過台灣的錢很多，留下來的約一成，大半在台積電</h2>
+<p>一般人的直覺是這樣：AI 伺服器多半由台灣公司組裝，台灣應該分到很大一塊。</p>
+<p>我們拿 2026 年第三季的財報，加上外界對一台機櫃售價的估計，把 100 元的售價一段一段拆開。機櫃指的是 Nvidia 的 GB300 NVL72，一整櫃裝 72 顆繪圖處理器（GPU）的 AI 伺服器，一櫃要價約 400 萬美元。拆法是推估，假設都寫在頁 01。</p>
+<div class="tiles wide stagger">
+<div class="stat"><span class="tick">台灣公司的收入</span><span class="n">約 23 元</span><span class="l">每 100 元售價裡，台積電、組裝廠和零組件廠真正收進來的部分。三種情境落在 17 到 30 元。</span><span class="s">推估 · 自己算的</span></div>
+<div class="stat"><span class="tick">台灣公司的營業利益</span><span class="n">約 9 元</span><span class="l">收進來的錢扣掉成本和費用之後。三種情境落在 7 到 11 元，其中四成五左右是台積電。</span><span class="s">推估 · 自己算的</span></div>
+<div class="stat"><span class="tick">Nvidia 的營業利益</span><span class="n">約 53 元</span><span class="l">三種情境落在 50 到 57 元。Nvidia 這一季每 100 元營收留下約 67 元營業利益。</span><span class="s">Nvidia FY27 Q3 新聞稿 · 推估</span></div>
+</div>
+<figure class="wide reveal">
+<p class="title">100 元的機櫃，53 元是 Nvidia 的營業利益，台灣四段加起來約 23 元</p>
+<div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>台灣以外</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>台灣公司</span></div>
+<div class="chart"><svg viewBox="0 0 640 252" role="img" aria-label="一台 AI 機櫃售價 100 元的拆解，中間情境" font-size="12"><title>一台 AI 機櫃售價 100 元的拆解，中間情境</title>
+<line class="grid" x1="236" x2="236" y1="6" y2="246"/>
+<text class="name" x="228" y="25" text-anchor="end">Nvidia 營業利益</text><rect x="236" y="12" width="321" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="565" y="25">53.5</text>
+<text class="name" x="228" y="55" text-anchor="end">Nvidia 研發和管銷費用</text><rect x="236" y="42" width="37.8" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="281.8" y="55">6.3</text>
+<text class="name" x="228" y="85" text-anchor="end">記憶體等其他晶片成本</text><rect x="236" y="72" width="69.6" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="313.6" y="85">11.6</text>
+<text class="name" x="228" y="115" text-anchor="end">台灣以外的零組件</text><rect x="236" y="102" width="36" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="280" y="115">6</text>
+<text class="name" x="228" y="145" text-anchor="end">台積電（晶圓和先進封裝）</text><rect x="236" y="132" width="39.6" height="18" rx="3" style="fill:var(--c2)"/><text class="label" x="283.6" y="145">6.6（營業利益約 3.9）</text>
+<text class="name" x="228" y="175" text-anchor="end">台灣零組件（電源、散熱等）</text><rect x="236" y="162" width="54" height="18" rx="3" style="fill:var(--c2)"/><text class="label" x="298" y="175">9（營業利益約 1.1）</text>
+<text class="name" x="228" y="205" text-anchor="end">組裝廠毛利</text><rect x="236" y="192" width="30" height="18" rx="3" style="fill:var(--c2)"/><text class="label" x="274" y="205">5（營業利益約 3.5）</text>
+<text class="name" x="228" y="235" text-anchor="end">台灣封測、載板、板卡</text><rect x="236" y="222" width="12" height="18" rx="3" style="fill:var(--c2)"/><text class="label" x="256" y="235">2（營業利益約 0.2）</text>
+</svg></div>
+<figcaption>中間情境，機櫃售價 = 100。全部是推估，自己算的，假設見頁 01。Nvidia 的比率用它全公司的毛利率 74.8% 和營業利益率 66.9%。來源：<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx">Nvidia FY27 Q3 新聞稿</a>、<a href="https://pr.tsmc.com/chinese/news/3346">台積電 2026 Q3 新聞稿</a>。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>項目</th><th class="num">每 100 元</th><th class="num">其中營業利益</th><th>歸誰</th></tr></thead><tbody>
+<tr><td>Nvidia 營業利益</td><td class="num">53.5</td><td class="num">53.5</td><td>美國</td></tr>
+<tr><td>Nvidia 研發和管銷費用</td><td class="num">6.3</td><td class="num">—</td><td>美國</td></tr>
+<tr><td>記憶體等其他晶片成本</td><td class="num">11.6</td><td class="num">沒有估</td><td>多數是韓國記憶體廠（推論）</td></tr>
+<tr><td>台灣以外的零組件</td><td class="num">6</td><td class="num">沒有估</td><td>其他國家</td></tr>
+<tr><td>台積電（晶圓和先進封裝）</td><td class="num">6.6</td><td class="num">3.9</td><td>台灣</td></tr>
+<tr><td>台灣零組件</td><td class="num">9</td><td class="num">1.1</td><td>台灣</td></tr>
+<tr><td>組裝廠毛利</td><td class="num">5</td><td class="num">3.5</td><td>台灣</td></tr>
+<tr><td>台灣封測、載板、板卡</td><td class="num">2</td><td class="num">0.2</td><td>台灣</td></tr>
+<tr><td>台灣合計</td><td class="num">22.6</td><td class="num">8.7</td><td></td></tr>
+</tbody></table></div></details>
+</figure>
+<div class="pull reveal">營收衝到兆元，是因為晶片的錢從組裝廠的帳上經過。看一家公司在 AI 裡賺到什麼，要看營業利益那一行。</div>
+<p>這個答案有兩層。第一層是公司財報，數字是實的。同一季，Nvidia 每 100 元營收留下約 67 元營業利益，台積電約 59 元，鴻海、緯創、廣達是 3 到 4 元。</p>
+<p>第二層是把一台機櫃拆開，這是推估。機櫃裡各零件的成本沒有公開的一手資料，所以只能給區間。三種情境的方向一樣：台灣公司的營業利益是 7 到 11 元，Nvidia 是 50 到 57 元。</p>
+<p>反過來的證據也有份量。鴻海這一季營業利益第一次超過 1,000 億元，比去年同季多 64%。台積電本身就站在高利潤那一端。所以比較準的講法是：台灣同時站在這條供應鏈利潤最厚和最薄的兩個位置，厚的那一塊幾乎都在一家公司。</p>
+</section>
+
+<section class="reveal">
+<p class="eyebrow">頁 01 · 一台機櫃怎麼分 · 推估</p>
+<h2>100 元裡，台灣公司收 17 到 30 元，賺 7 到 11 元</h2>
+<p>台灣賺到約 9 元這個數字，是從四個假設推出來的。每個假設都給低、中、高三個值，三種情境算出來方向相同。</p>
+<h3>機櫃賣多少</h3>
+<p>GB300 NVL72 一櫃的售價，外界有三個估計。Loop Capital 在 2025 年 3 月估 370 萬到 400 萬美元。Wolfe Research 在 2026 年 1 月估約 430 萬美元。Data Gravity 在 2026 年 8 月看到的小量採購單略低於 500 萬美元，不含櫃內冷卻單元。Morgan Stanley 估液冷零件每櫃約 4.99 萬美元。這些數字來自 GPU 租賃業者 <a href="https://www.ancapex.io/gb300-nvl72-price">ancapex</a> 和 <a href="https://aircloud.dev/blog/gb300-nvl72-cost">aircloud</a> 的整理，是三手資料，只當量級參考。價格有差，是因為採購量不同、有沒有含冷卻設備不同。</p>
+<h3>四個假設</h3>
+<div class="table-scroll"><table class="ledger"><thead><tr><th>假設</th><th class="num">低</th><th class="num">中</th><th class="num">高</th><th>怎麼來的</th></tr></thead><tbody>
+<tr><td>Nvidia 賣的東西占售價<span class="sub">GPU、處理器、交換器、網路卡</span></td><td class="num nowrap">85</td><td class="num nowrap">80</td><td class="num nowrap">75</td><td>反推。液冷一櫃約 5 萬美元，只占 400 萬美元售價的 1.2%（自己算的）。電源、機殼、線材和儲存估計也是個位數百分比，組裝廠毛利 4 到 6 元，剩下的就是 Nvidia 的</td></tr>
+<tr><td>台積電從中收到<span class="sub">晶圓和 CoWoS 封裝</span></td><td class="num nowrap">6.0</td><td class="num nowrap">6.6</td><td class="num nowrap">7.5</td><td>台積電 2025 年最大客戶占營收 19%，法人推估是 Nvidia。套到這一季，約是 Nvidia 營收的 7.7% 到 8.9%（自己算的，見下）</td></tr>
+<tr><td>組裝廠毛利／營業利益</td><td class="num nowrap">4／2.5</td><td class="num nowrap">5／3.5</td><td class="num nowrap">6／4.5</td><td>取鴻海、廣達、緯創全公司的範圍。AI 機櫃的利潤率可能比公司平均低，廣達說過高價零組件會稀釋毛利</td></tr>
+<tr><td>其餘零件裡台灣廠占比<span class="sub">營業利益率 10% 到 15%</span></td><td class="num nowrap">50%</td><td class="num nowrap">60%</td><td class="num nowrap">70%</td><td>沒有錨，是假設。利潤率參考台達電同季的 16.6%，其他零組件廠沒查到</td></tr>
+</tbody></table></div>
+<p>第二列多講一點。<a href="https://www.ctee.com.tw/news/20260227700496-430501">工商時報</a>整理台積電 2025 年財報，最大的「甲客戶」占營收 19%，金額 7,269.74 億元，前一年是 12%。台積電不公布客戶名稱，法人推估甲客戶是 Nvidia。假設這一季的比重在 19% 到 22% 之間，台積電從 Nvidia 收到 89 億到 103 億美元，約是 Nvidia 當季營收的 7.7% 到 8.9%，也就是 Nvidia 成本的三成到三成五。這是推論，不是兩家公司寫的。</p>
+<figure class="wide reveal">
+<p class="title">三種情境方向一樣：Nvidia 的營業利益是台灣全部的四倍半到八倍半</p>
+<div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>台灣公司收入</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>台灣公司營業利益</span><span class="key"><span class="swatch" style="background:var(--c3)"></span>Nvidia 營業利益</span></div>
+<div class="chart"><svg viewBox="0 0 640 196" role="img" aria-label="低、中、高三種情境下，每 100 元機櫃售價的台灣收入、台灣營業利益和 Nvidia 營業利益" font-size="12"><title>低、中、高三種情境下，每 100 元機櫃售價的台灣收入、台灣營業利益和 Nvidia 營業利益</title>
+<line class="grid" x1="120" x2="120" y1="6" y2="190"/>
+<text class="name" x="112" y="39" text-anchor="end">低情境</text>
+<rect x="120" y="12" width="82.5" height="13" rx="3" style="fill:var(--c1)"/><text class="label" x="210.5" y="23">16.5</text>
+<rect x="120" y="28" width="33.3" height="13" rx="3" style="fill:var(--c2)"/><text class="label" x="161.3" y="39">6.7</text>
+<rect x="120" y="44" width="284.5" height="13" rx="3" style="fill:var(--c3)"/><text class="label" x="412.5" y="55">56.9</text>
+<text class="name" x="112" y="103" text-anchor="end">中情境</text>
+<rect x="120" y="76" width="113" height="13" rx="3" style="fill:var(--c1)"/><text class="label" x="241" y="87">22.6</text>
+<rect x="120" y="92" width="43.5" height="13" rx="3" style="fill:var(--c2)"/><text class="label" x="171.5" y="103">8.7</text>
+<rect x="120" y="108" width="267.5" height="13" rx="3" style="fill:var(--c3)"/><text class="label" x="395.5" y="119">53.5</text>
+<text class="name" x="112" y="167" text-anchor="end">高情境</text>
+<rect x="120" y="140" width="149" height="13" rx="3" style="fill:var(--c1)"/><text class="label" x="277" y="151">29.8</text>
+<rect x="120" y="156" width="56" height="13" rx="3" style="fill:var(--c2)"/><text class="label" x="184" y="167">11.2</text>
+<rect x="120" y="172" width="251" height="13" rx="3" style="fill:var(--c3)"/><text class="label" x="379" y="183">50.2</text>
+</svg></div>
+<figcaption>機櫃售價 = 100。全部是推估，自己算的。「高」是對台灣最有利的組合。來源同上一張圖。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>每 100 元</th><th class="num">低</th><th class="num">中</th><th class="num">高</th></tr></thead><tbody>
+<tr><td>台積電收入／營業利益（58.7%）</td><td class="num nowrap">6.0／3.5</td><td class="num nowrap">6.6／3.9</td><td class="num nowrap">7.5／4.4</td></tr>
+<tr><td>台灣封測、載板、板卡收入／營業利益（假設 10%）</td><td class="num nowrap">1／0.1</td><td class="num nowrap">2／0.2</td><td class="num nowrap">3／0.3</td></tr>
+<tr><td>組裝廠毛利／營業利益</td><td class="num nowrap">4／2.5</td><td class="num nowrap">5／3.5</td><td class="num nowrap">6／4.5</td></tr>
+<tr><td>台灣零組件收入／營業利益</td><td class="num nowrap">5.5／0.55</td><td class="num nowrap">9／1.1</td><td class="num nowrap">13.3／2.0</td></tr>
+<tr><td>台灣公司收入合計</td><td class="num nowrap">16.5</td><td class="num nowrap">22.6</td><td class="num nowrap">29.8</td></tr>
+<tr><td>台灣公司營業利益合計</td><td class="num nowrap">6.7</td><td class="num nowrap">8.7</td><td class="num nowrap">11.2</td></tr>
+<tr><td>Nvidia 營業利益（售價占比 × 66.9%）</td><td class="num nowrap">56.9</td><td class="num nowrap">53.5</td><td class="num nowrap">50.2</td></tr>
+<tr><td>Nvidia 營業利益 ÷ 台灣營業利益</td><td class="num nowrap">8.5 倍</td><td class="num nowrap">6.1 倍</td><td class="num nowrap">4.5 倍</td></tr>
+</tbody></table></div></details>
+</figure>
+<p>換成金額來看。以一櫃 400 萬美元算，中間情境是台灣公司合計賺約 35 萬美元，Nvidia 賺約 214 萬美元（自己算的）。</p>
+<p>台灣那 8.7 元裡，台積電占 3.9 元，約四成五。組裝廠 3.5 元，約四成。零組件廠和封測加起來 1.3 元。</p>
+<p>這個模型有三個弱點。機櫃的成本拆解沒有一手來源。Nvidia 的比率用的是全公司平均，不是單一產品。記憶體那一塊 11.6 元是扣出來的餘數，不是查到的價格。</p>
+<p class="mark">一台機櫃賣 100 元，台灣公司合計賺 7 到 11 元。要用區間講，不要講成一個精確的成數。</p>
+</section>
+
+<section class="reveal">
+<p class="eyebrow">頁 02 · 同一季並排 · 財報對得上</p>
+<h2>每 100 元營收，Nvidia 留下 67 元，組裝廠留下 3 到 4 元</h2>
+<p>機櫃的拆法是推估，公司財報不是。把同一季的財報並排，台灣賺到的那一成是怎麼來的就很清楚。</p>
+<p>先講兩個名詞。毛利率是賣 100 元扣掉製造成本剩幾元。營業利益率是再扣掉研發和管銷費用剩幾元，也就是本業真正賺的。</p>
+<p>有一點要先提醒。Nvidia 的會計季度是 2026 年 7 月 27 日到 10 月 25 日，比台灣公司的第三季（7 到 9 月）晚一個月。</p>
+<figure class="wide reveal">
+<p class="title">晶片設計和晶圓代工在六、七成，組裝在個位數</p>
+<div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>毛利率</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>營業利益率</span></div>
+<div class="chart"><svg viewBox="0 0 640 290" role="img" aria-label="六家公司 2026 年第三季的毛利率和營業利益率" font-size="12"><title>六家公司 2026 年第三季的毛利率和營業利益率</title>
+<line class="grid" x1="150" x2="150" y1="4" y2="284"/>
+<text class="name" x="142" y="29" text-anchor="end">Nvidia</text>
+<rect x="150" y="10" width="336.6" height="13" rx="3" style="fill:var(--c1)"/><text class="label" x="494.6" y="21">74.8%</text>
+<rect x="150" y="26" width="301.1" height="13" rx="3" style="fill:var(--c2)"/><text class="label" x="459.1" y="37">66.9%</text>
+<text class="name" x="142" y="75" text-anchor="end">台積電</text>
+<rect x="150" y="56" width="298.8" height="13" rx="3" style="fill:var(--c1)"/><text class="label" x="456.8" y="67">66.4%</text>
+<rect x="150" y="72" width="264.2" height="13" rx="3" style="fill:var(--c2)"/><text class="label" x="422.2" y="83">58.7%</text>
+<text class="name" x="142" y="121" text-anchor="end">緯穎</text>
+<rect x="150" y="102" width="39.9" height="13" rx="3" style="fill:var(--c1)"/><text class="label" x="197.9" y="113">8.87%</text>
+<rect x="150" y="118" width="33.6" height="13" rx="3" style="fill:var(--c2)"/><text class="label" x="191.6" y="129">7.47%</text>
+<text class="name" x="142" y="167" text-anchor="end">鴻海</text>
+<rect x="150" y="148" width="27.1" height="13" rx="3" style="fill:var(--c1)"/><text class="label" x="185.1" y="159">6.02%</text>
+<rect x="150" y="164" width="17.2" height="13" rx="3" style="fill:var(--c2)"/><text class="label" x="175.2" y="175">3.83%</text>
+<text class="name" x="142" y="213" text-anchor="end">緯創</text>
+<rect x="150" y="194" width="26.6" height="13" rx="3" style="fill:var(--c1)"/><text class="label" x="184.6" y="205">5.9%</text>
+<rect x="150" y="210" width="19.1" height="13" rx="3" style="fill:var(--c2)"/><text class="label" x="177.1" y="221">4.24%</text>
+<text class="name" x="142" y="259" text-anchor="end">廣達</text>
+<rect x="150" y="240" width="21.4" height="13" rx="3" style="fill:var(--c1)"/><text class="label" x="179.4" y="251">4.75%</text>
+<rect x="150" y="256" width="13" height="13" rx="3" style="fill:var(--c2)"/><text class="label" x="171" y="267">2.89%</text>
+</svg></div>
+<figcaption>2026 年第三季；Nvidia 是 FY27 Q3（到 2026-10-25）。Nvidia 營業利益率是 775 ÷ 1,158 自己算的。緯穎是緯創的子公司，數字已併在緯創裡。Nvidia 和台積電是公司新聞稿，其餘是媒體報導的公司財報數字。來源：<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx">Nvidia</a>、<a href="https://pr.tsmc.com/chinese/news/3346">台積電</a>、<a href="https://uanalyze.com.tw/articles/9957659357">鴻海（優分析）</a>、<a href="https://www.pocket.tw/school/articles/article-mwcxf765/">廣達（口袋學堂）</a>、<a href="https://uanalyze.com.tw/articles/5597760030">緯創（優分析）</a>、<a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000773924_DR989KQ8332ETV3DSYK47">緯穎（DIGITIMES）</a>。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>公司</th><th class="num">營收</th><th class="num">毛利率</th><th class="num">營業利益</th><th class="num">營業利益率</th></tr></thead><tbody>
+<tr><td>Nvidia</td><td class="num nowrap">1,158 億美元</td><td class="num nowrap">74.8%</td><td class="num nowrap">775 億美元</td><td class="num nowrap">66.9%</td></tr>
+<tr><td>台積電</td><td class="num nowrap">14,942.4 億元</td><td class="num nowrap">66.4%</td><td class="num nowrap">約 8,771 億元（自己算的）</td><td class="num nowrap">58.7%</td></tr>
+<tr><td>緯穎</td><td class="num nowrap">4,346.18 億元</td><td class="num nowrap">8.87%</td><td class="num nowrap">約 325 億元（自己算的）</td><td class="num nowrap">7.47%</td></tr>
+<tr><td>鴻海</td><td class="num nowrap">30,156.34 億元</td><td class="num nowrap">6.02%</td><td class="num nowrap">1,153.5 億元</td><td class="num nowrap">3.83%</td></tr>
+<tr><td>緯創</td><td class="num nowrap">約 11,500 億元</td><td class="num nowrap">5.9%</td><td class="num nowrap">約 488 億元（自己算的）</td><td class="num nowrap">4.24%</td></tr>
+<tr><td>廣達</td><td class="num nowrap">11,155.45 億元</td><td class="num nowrap">4.75%</td><td class="num nowrap">322.04 億元</td><td class="num nowrap">2.89%</td></tr>
+</tbody></table></div></details>
+</figure>
+<p>台積電每 100 元營收留下的營業利益，是鴻海的 15 倍、廣達的 20 倍（自己算的）。</p>
+<h3>營收和利潤擺在一起</h3>
+<p>把三家組裝廠加起來，跟 Nvidia 和台積電比金額。匯率用台積電自己公布的新台幣營收除以美元營收，約 31.98 元兌 1 美元。</p>
+<figure class="wide reveal">
+<p class="title">三家組裝廠賣得比 Nvidia 多四成，營業利益是它的十三分之一</p>
+<div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>營收</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>營業利益</span></div>
+<div class="chart"><svg viewBox="0 0 640 166" role="img" aria-label="鴻海、廣達、緯創合計，與 Nvidia、台積電的單季營收和營業利益，億美元" font-size="12"><title>鴻海、廣達、緯創合計，與 Nvidia、台積電的單季營收和營業利益，億美元</title>
+<line class="grid" x1="150" x2="150" y1="4" y2="160"/>
+<text class="name" x="142" y="24" text-anchor="end">鴻海＋廣達＋緯創</text><text class="name" x="142" y="40" text-anchor="end">三家合計</text>
+<rect x="150" y="10" width="330.2" height="15" rx="3" style="fill:var(--c1)"/><text class="label" x="488.2" y="22">1,651</text>
+<rect x="150" y="28" width="12.3" height="15" rx="3" style="fill:var(--c2)"/><text class="label" x="170.3" y="40">61</text>
+<text class="name" x="142" y="83" text-anchor="end">Nvidia</text>
+<rect x="150" y="62" width="231.6" height="15" rx="3" style="fill:var(--c1)"/><text class="label" x="389.6" y="74">1,158</text>
+<rect x="150" y="80" width="155" height="15" rx="3" style="fill:var(--c2)"/><text class="label" x="313" y="92">775</text>
+<text class="name" x="142" y="135" text-anchor="end">台積電</text>
+<rect x="150" y="114" width="93.4" height="15" rx="3" style="fill:var(--c1)"/><text class="label" x="251.4" y="126">467</text>
+<rect x="150" y="132" width="54.9" height="15" rx="3" style="fill:var(--c2)"/><text class="label" x="212.9" y="144">274</text>
+</svg></div>
+<figcaption>單位：億美元，2026 年第三季。台灣公司用 31.98 換算，自己算的。緯創營收以 1.15 兆元估，營業利益用營業利益率回推。三家都含非 AI 業務，例如鴻海的手機組裝和廣達的筆電。來源同上一張圖。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>公司</th><th class="num">營收（億元）</th><th class="num">營收（億美元）</th><th class="num">營業利益（億元）</th><th class="num">營業利益（億美元）</th></tr></thead><tbody>
+<tr><td>鴻海</td><td class="num nowrap">30,156.34</td><td class="num nowrap">943</td><td class="num nowrap">1,153.5</td><td class="num nowrap">36</td></tr>
+<tr><td>廣達</td><td class="num nowrap">11,155.45</td><td class="num nowrap">349</td><td class="num nowrap">322.04</td><td class="num nowrap">10</td></tr>
+<tr><td>緯創（含緯穎）</td><td class="num nowrap">約 11,500</td><td class="num nowrap">360</td><td class="num nowrap">約 488</td><td class="num nowrap">15</td></tr>
+<tr><td>三家合計</td><td class="num nowrap">約 52,812</td><td class="num nowrap">1,651</td><td class="num nowrap">約 1,963</td><td class="num nowrap">61</td></tr>
+<tr><td>Nvidia</td><td class="num nowrap">—</td><td class="num nowrap">1,158</td><td class="num nowrap">—</td><td class="num nowrap">775</td></tr>
+<tr><td>台積電</td><td class="num nowrap">14,942.4</td><td class="num nowrap">467.2</td><td class="num nowrap">約 8,771</td><td class="num nowrap">274</td></tr>
+<tr><td>三家合計 ÷ Nvidia</td><td class="num nowrap"></td><td class="num nowrap">1.43 倍</td><td class="num nowrap"></td><td class="num nowrap">7.9%</td></tr>
+</tbody></table></div></details>
+</figure>
+<p>台積電一家的營業利益約 274 億美元，是 Nvidia 的 35%，是三家組裝廠合計的四倍半（自己算的）。台積電的客戶不只 Nvidia，所以這個數字比機櫃模型裡的台積電大得多。</p>
+<p class="mark">比利潤率，台灣公司分成兩群：台積電跟 Nvidia 站在一起，組裝廠在另一頭，中間差十五到二十倍。</p>
+</section>
+
+<section class="reveal">
+<p class="eyebrow">頁 03 · 營收為什麼上兆 · 有公司說法</p>
+<h2>營收上兆，是因為晶片的錢從組裝廠帳上經過</h2>
+<p>台灣賺到的那一成，跟組裝廠的兆元營收對不起來，原因在記帳方式。組裝廠接 AI 機櫃的訂單，現在多數是自己買進零件，組好整櫃再賣出去。晶片的價格先進了它的成本，再進它的營收。</p>
+<p>廣達在 11 月的法說會上談到這件事。<a href="https://uanalyze.com.tw/articles/2083959070">優分析</a>和<a href="https://www.pocket.tw/school/articles/article-mwcxf765/">口袋學堂</a>的整理是這樣：Nvidia 平台從 B200 換到 GB200，平均單價接近兩倍，往後更高，組裝廠很難再墊這麼多存貨。廣達正在一個一個專案跟客戶談，改成由客戶自己買 GPU，有的再加上記憶體，交給廣達組裝。這種做法叫客戶供料。廣達預期 2027 年上半年仍以自己採購、整機銷售為主。</p>
+<figure class="wide reveal">
+<p class="title">同一筆生意，兩種記法：營收差五倍，賺的一樣是 5 元</p>
+<div class="chart"><svg viewBox="0 0 640 290" role="img" aria-label="買賣和客戶供料兩種模式下，組裝廠帳上的營收、毛利和毛利率示意" font-size="12"><title>買賣和客戶供料兩種模式下，組裝廠帳上的營收、毛利和毛利率示意</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 Z"/></marker></defs>
+<text class="strong" x="16" y="20">買賣（現在多數專案）</text>
+<rect class="box" x="16" y="34" width="120" height="50" rx="2"/><text class="name" x="76" y="64" text-anchor="middle">晶片和零件廠</text>
+<line class="flow" x1="140" y1="59" x2="246" y2="59" marker-end="url(#ah)"/><text class="label" x="193" y="50" text-anchor="middle">零件賣 80</text>
+<rect class="box" x="250" y="34" width="140" height="50" rx="2"/><text class="name" x="320" y="56" text-anchor="middle">組裝廠</text><text class="label" x="320" y="74" text-anchor="middle">加工成本 15</text>
+<line class="flow" x1="394" y1="59" x2="500" y2="59" marker-end="url(#ah)"/><text class="label" x="447" y="50" text-anchor="middle">整櫃賣 100</text>
+<rect class="box" x="504" y="34" width="120" height="50" rx="2"/><text class="name" x="564" y="64" text-anchor="middle">客戶</text>
+<text class="name" x="16" y="108">組裝廠帳上：營收 100，毛利 5，毛利率 5%。零件的存貨和資金由組裝廠墊。</text>
+<line class="grid" x1="16" x2="624" y1="130" y2="130"/>
+<text class="strong" x="16" y="160">客戶供料（廣達正在逐案談）</text>
+<rect class="box" x="16" y="174" width="120" height="50" rx="2"/><text class="name" x="76" y="204" text-anchor="middle">晶片和零件廠</text>
+<line class="flow" x1="140" y1="199" x2="246" y2="199" marker-end="url(#ah)"/><text class="label" x="193" y="190" text-anchor="middle">零件，客戶付 80</text>
+<rect class="box" x="250" y="174" width="140" height="50" rx="2"/><text class="name" x="320" y="196" text-anchor="middle">組裝廠</text><text class="label" x="320" y="214" text-anchor="middle">加工成本 15</text>
+<line class="flow" x1="394" y1="199" x2="500" y2="199" marker-end="url(#ah)"/><text class="label" x="447" y="190" text-anchor="middle">收加工費 20</text>
+<rect class="box" x="504" y="174" width="120" height="50" rx="2"/><text class="name" x="564" y="204" text-anchor="middle">客戶</text>
+<text class="name" x="16" y="248">組裝廠帳上：營收 20，毛利 5，毛利率 25%。零件不進組裝廠的帳，存貨留在客戶那邊。</text>
+<text class="name" x="16" y="272">如果整體報價跟著調低，毛利率會升，每櫃賺的錢可能變少。</text>
+</svg></div>
+<figcaption>示意圖，數字是口袋學堂舉的假設例子，不是廣達的實際數字。實際怎麼認列要看合約和誰控制零件。來源：<a href="https://www.pocket.tw/school/articles/article-mwcxf765/">口袋學堂 2026-11-12</a>。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>模式</th><th class="num">零件</th><th class="num">加工成本</th><th class="num">組裝廠營收</th><th class="num">毛利</th><th class="num">毛利率</th></tr></thead><tbody>
+<tr><td>買賣</td><td class="num nowrap">組裝廠買 80</td><td class="num nowrap">15</td><td class="num nowrap">100</td><td class="num nowrap">5</td><td class="num nowrap">5%</td></tr>
+<tr><td>客戶供料</td><td class="num nowrap">客戶買 80</td><td class="num nowrap">15</td><td class="num nowrap">20</td><td class="num nowrap">5</td><td class="num nowrap">25%</td></tr>
+</tbody></table></div></details>
+</figure>
+<p>廣達自己的說法是，改成客戶供料以後，全公司營收會比現在低一些，毛利率會提高。市場希望毛利率上升、營收又不下降，公司認為兩者不太可能同時發生。</p>
+<p>這段話等於確認了一件事：現在帳上的兆元營收，有一大塊是晶片的價格。它也說明了組裝廠的營收和毛利率都受記帳方式影響。營業利益的金額不受影響，所以比較要用這一行。</p>
+<h3>墊錢的代價</h3>
+<p>買賣模式還有一個代價是資金。口袋學堂整理廣達第三季的資產負債表：存貨約 8,561 億元，比上季多 8.3%。應收帳款約 9,318 億元，比上季多 21.7%，營收只多 7.6%。</p>
+<figure class="wide reveal">
+<p class="title">廣達倉庫裡的存貨，是它一季營業利益的 27 倍</p>
+<div class="chart"><svg viewBox="0 0 640 170" role="img" aria-label="廣達 2026 年第三季的營收、應收帳款、存貨、營業利益和營業現金流，億元" font-size="12"><title>廣達 2026 年第三季的營收、應收帳款、存貨、營業利益和營業現金流，億元</title>
+<line class="grid" x1="170" x2="170" y1="4" y2="164"/>
+<text class="name" x="162" y="23" text-anchor="end">一季營收</text><rect x="170" y="10" width="334.7" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="512.7" y="23">11,155</text>
+<text class="name" x="162" y="55" text-anchor="end">季底應收帳款</text><rect x="170" y="42" width="279.5" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="457.5" y="55">約 9,318</text>
+<text class="name" x="162" y="87" text-anchor="end">季底存貨</text><rect x="170" y="74" width="256.8" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="434.8" y="87">約 8,561</text>
+<text class="name" x="162" y="119" text-anchor="end">一季營業利益</text><rect x="170" y="106" width="9.7" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="187.7" y="119">322</text>
+<text class="name" x="162" y="151" text-anchor="end">一季營業現金流</text><rect x="170" y="138" width="6.6" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="184.6" y="151">約 221</text>
+</svg></div>
+<figcaption>單位：億元，廣達 2026 年第三季。倍數是自己算的。來源：<a href="https://www.pocket.tw/school/articles/article-mwcxf765/">口袋學堂 2026-11-12</a> 整理的廣達財報（媒體轉述）。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>廣達 2026 Q3</th><th class="num">億元</th><th>備註</th></tr></thead><tbody>
+<tr><td>營收</td><td class="num nowrap">11,155.45</td><td>季增 7.6%，年增 125%</td></tr>
+<tr><td>應收帳款</td><td class="num nowrap">約 9,318</td><td>季增 21.7%</td></tr>
+<tr><td>存貨</td><td class="num nowrap">約 8,561</td><td>季增 8.3%，約 268 億美元（自己算的）</td></tr>
+<tr><td>存貨加應收</td><td class="num nowrap">約 17,879</td><td>等於 1.6 季的營收（自己算的）</td></tr>
+<tr><td>營業利益</td><td class="num nowrap">322.04</td><td>年增 75.3%，比上季 342.44 少約 6%</td></tr>
+<tr><td>營業現金流</td><td class="num nowrap">約 221</td><td>上季約 1,381</td></tr>
+<tr><td>資本支出</td><td class="num nowrap">約 128</td><td>前三季約 346；2027 年初估 400 到 450</td></tr>
+</tbody></table></div></details>
+</figure>
+<p>存貨加應收帳款約 1.79 兆元，等於 1.6 季的營收壓在帳上（自己算的）。公司說現金轉換週期比去年同期短了兩週以上，這一季的營業現金流也還是正的，約 221 億元。</p>
+<p class="mark">組裝廠營收大，是因為替客戶買了晶片，也替客戶墊了錢。這部分錢只是經過，組裝廠留下的是組裝、測試和整合那一段。</p>
+</section>
+
+<section class="reveal">
+<p class="eyebrow">頁 04 · 代工只賺辛苦錢嗎 · 對一半</p>
+<h2>利潤金額漲得快，靠的是省費用和周轉，毛利率沒有變好</h2>
+<p>台灣賺到的那一成雖然薄，金額並不小，而且漲得快。「代工只賺辛苦錢」這句話，看比例是對的，看金額和成長就要打折。</p>
+<p>鴻海這一季營業利益 1,153.5 億元，第一次單季超過 1,000 億元，年增 64%，比營收的年增 46% 快。廣達營業利益年增 75.3%。緯創營收年增 102.4%，營業利益率少 0.54 個百分點，回推營業利益年增約 80%（自己算的）。</p>
+<h3>鴻海多賺的錢從哪來</h3>
+<p>把鴻海多出來的營業利益拆開。<a href="https://uanalyze.com.tw/articles/9957659357">優分析</a>整理的數字是毛利 1,815 億元，年增 39%；營業費用 661 億元，去年同季 602 億元，只多 9.8%。</p>
+<figure class="wide reveal">
+<p class="title">鴻海營業利益多約 450 億元：毛利多 510 億，費用只多 59 億</p>
+<div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>營業利益</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>毛利增加</span><span class="key"><span class="swatch" style="background:var(--c3)"></span>營業費用增加</span></div>
+<div class="chart"><svg viewBox="0 0 640 146" role="img" aria-label="鴻海營業利益從去年第三季到今年第三季的變化拆解，億元" font-size="12"><title>鴻海營業利益從去年第三季到今年第三季的變化拆解，億元</title>
+<line class="grid" x1="190" x2="190" y1="6" y2="140"/>
+<text class="name" x="182" y="25" text-anchor="end">2025 Q3 營業利益</text><rect x="190" y="12" width="196.8" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="394.8" y="25">約 703</text>
+<text class="name" x="182" y="59" text-anchor="end">毛利增加</text><rect x="386.8" y="46" width="142.8" height="18" rx="3" style="fill:var(--c2)"/><text class="label" x="537.6" y="59">＋約 510</text>
+<text class="name" x="182" y="93" text-anchor="end">營業費用增加</text><rect x="513.1" y="80" width="16.5" height="18" rx="3" style="fill:var(--c3)"/><text class="label" x="537.6" y="93">−約 59</text>
+<text class="name" x="182" y="127" text-anchor="end">2026 Q3 營業利益</text><rect x="190" y="114" width="323.1" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="521.1" y="127">1,153.5</text>
+</svg></div>
+<figcaption>單位：億元。去年同季的營業利益和毛利，用今年的金額除以年增率回推，自己算的，所以加總有幾億元的進位差。來源：<a href="https://uanalyze.com.tw/articles/9957659357">優分析 2026-11-12</a>、<a href="https://newtalk.tw/news/view/2026-11-12/1070775">新頭殼</a>、<a href="https://money.udn.com/money/story/5612/9875578">經濟日報</a>（媒體報導的鴻海財報）。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>鴻海</th><th class="num">2025 Q3</th><th class="num">2026 Q3</th><th class="num">變化</th></tr></thead><tbody>
+<tr><td>營收（億元）</td><td class="num nowrap">約 20,655（回推）</td><td class="num nowrap">30,156.34</td><td class="num nowrap">+46%</td></tr>
+<tr><td>毛利（億元）</td><td class="num nowrap">約 1,305（回推）</td><td class="num nowrap">1,815.13</td><td class="num nowrap">+39%</td></tr>
+<tr><td>毛利率</td><td class="num nowrap">6.35%</td><td class="num nowrap">6.02%</td><td class="num nowrap">−0.33 個百分點</td></tr>
+<tr><td>營業費用（億元）</td><td class="num nowrap">602</td><td class="num nowrap">661</td><td class="num nowrap">+9.8%</td></tr>
+<tr><td>費用率</td><td class="num nowrap">2.92%</td><td class="num nowrap">2.19%</td><td class="num nowrap">−0.73 個百分點</td></tr>
+<tr><td>營業利益（億元）</td><td class="num nowrap">約 703（回推）</td><td class="num nowrap">1,153.5</td><td class="num nowrap">+64%</td></tr>
+<tr><td>營業利益率</td><td class="num nowrap">3.43%</td><td class="num nowrap">3.83%</td><td class="num nowrap">+0.40 個百分點</td></tr>
+</tbody></table></div></details>
+</figure>
+<p>鴻海的毛利率其實比去年低，從 6.35% 降到 6.02%，公司歸因於產品組合和原物料漲價。營業利益率會升，是因為營收多了 46%、費用只多一成，費用率從 2.92% 降到 2.19%。多賺的錢來自規模，每一元營收的毛利沒有變厚。</p>
+<h3>AI 這一年，毛利率往哪邊走</h3>
+<figure class="wide reveal">
+<p class="title">同一年，台積電毛利率多 6.9 個百分點，三家組裝廠都往下</p>
+<div class="chart"><svg viewBox="0 0 640 146" role="img" aria-label="台積電、鴻海、緯創、廣達 2026 年第三季毛利率與去年同季相比的變化，百分點" font-size="12"><title>台積電、鴻海、緯創、廣達 2026 年第三季毛利率與去年同季相比的變化，百分點</title>
+<line class="grid" x1="330" x2="330" y1="6" y2="140"/>
+<text class="name" x="8" y="25">台積電 59.5% → 66.4%</text><rect x="330" y="12" width="207" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="545" y="25">+6.9</text>
+<text class="name" x="8" y="59">鴻海 6.35% → 6.02%</text><rect x="320.1" y="46" width="9.9" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="312" y="59" text-anchor="end">−0.33</text>
+<text class="name" x="8" y="93">緯創 7.39% → 5.9%</text><rect x="285.3" y="80" width="44.7" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="277" y="93" text-anchor="end">−1.49</text>
+<text class="name" x="8" y="127">廣達 6.85% → 4.75%</text><rect x="267" y="114" width="63" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="259" y="127" text-anchor="end">−2.1</text>
+</svg></div>
+<figcaption>單位：百分點，2026 年第三季對 2025 年第三季。去年同季的毛利率用報導寫的年減幅度回推，自己算的。廣達的年減 2.1 個百分點出自媒體整理，公司原檔沒有開到。來源：<a href="https://www.stockfeel.com.tw/?p=277770">台積電（股感法說整理）</a>、<a href="https://uanalyze.com.tw/articles/9957659357">鴻海（優分析）</a>、<a href="https://uanalyze.com.tw/articles/5597760030">緯創（優分析）</a>、<a href="https://news.nextapple.com/finance/20261111/91C1B4DEA706FC2949A5F1EA6DE2EBD6">廣達（壹蘋）</a>。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>公司</th><th class="num">2025 Q3 毛利率</th><th class="num">2026 Q3 毛利率</th><th class="num">變化（百分點）</th></tr></thead><tbody>
+<tr><td>台積電</td><td class="num nowrap">59.5%</td><td class="num nowrap">66.4%</td><td class="num nowrap">+6.9</td></tr>
+<tr><td>鴻海</td><td class="num nowrap">6.35%</td><td class="num nowrap">6.02%</td><td class="num nowrap">−0.33</td></tr>
+<tr><td>緯創</td><td class="num nowrap">7.39%</td><td class="num nowrap">5.9%</td><td class="num nowrap">−1.49</td></tr>
+<tr><td>廣達</td><td class="num nowrap">6.85%</td><td class="num nowrap">4.75%</td><td class="num nowrap">−2.1</td></tr>
+</tbody></table></div></details>
+</figure>
+<p>AI 伺服器的比重愈高，組裝廠的毛利率愈低。緯創的 AI 伺服器占營收 83%，2025 年上半年約 69%，毛利率一年少了 1.49 個百分點。這跟頁 03 講的是同一件事：高價晶片從帳上經過，把分母墊大了。</p>
+<h3>換成股東報酬率來比</h3>
+<p>反方最強的一個論點是：利潤率低，但錢轉得快、借得多，股東權益報酬率（淨利除以股東自己出的錢，簡稱 ROE）不一定差很多。</p>
+<p>這一格只查到一部分。台積電的年化 ROE 是 45.5%，上一季 45.9%，出自<a href="https://www.stockfeel.com.tw/?p=277770">股感的法說整理</a>，台積電原檔沒有開到。三家組裝廠的 ROE 沒有查到公司數字。查到的是另外兩樣。<a href="https://www.moneyweekly.com.tw/_Article?AID=261784">理財周刊</a>整理的季底負債占資產比，緯創約 78.6%，廣達約 84.5%，鴻海約 64.4%。廣達在法說會上說，投入資本報酬率維持在 20% 以上。</p>
+<p>用這些可以推一個上限。廣達的存貨加應收帳款約 1.79 兆元，總資產至少這麼多。負債比 84.5%，股東權益就至少約 2,770 億元。近四季淨利約 1,005 億元，除下來 ROE 不會高於約 36%，實際數字會低一些。這是推論，不是廣達公布的。</p>
+<p>所以這個反方成立一大半。廣達每 1 元股東權益撐起 6 元以上的資產，鴻海約 2.8 元，緯創約 4.7 元（自己算的）。利潤率差二十倍，算到股東報酬率，差距可能縮到兩倍以內。差距縮小靠的是槓桿和周轉，代價是頁 03 那一倉庫的存貨。</p>
+<h3>往高毛利的零件移動</h3>
+<p>鴻海在法說會上說，自己做的零組件金額從去年約 1.3 兆元增加到今年超過 1.6 兆元，這部分毛利率高於 15%，自製的機櫃零組件已經超過一半。公司的說法是「我們做越多零組件，平均毛利率就會越高」。這些出自<a href="https://uanalyze.com.tw/articles/9957659357">優分析</a>的轉述，報導沒有標明是全年還是累計到第三季。</p>
+<p>這條路如果走得通，組裝廠在 100 元裡分到的會慢慢變多。目前全公司毛利率還在往下。</p>
+<p class="mark">代工賺的錢變多了，比例沒有變厚。鴻海多賺的 450 億元來自規模和省費用，三家組裝廠的毛利率這一年都往下。</p>
+</section>
+
+<section class="reveal">
+<p class="eyebrow">頁 05 · 台灣那一格 · 集中在一家</p>
+<h2>台灣公司賺到的利潤，八成在台積電一家</h2>
+<p>台灣賺到的那一成，分布很不平均。把台積電、鴻海、緯創、廣達和台達電同一季的營業利益加起來，約 1.1 兆元，台積電占 79%（自己算的）。</p>
+<figure class="wide reveal">
+<p class="title">五家公司一季營業利益約 1.1 兆元，台積電占 79%</p>
+<div class="chart"><svg viewBox="0 0 640 170" role="img" aria-label="台積電、鴻海、緯創、台達電、廣達 2026 年第三季營業利益，億元" font-size="12"><title>台積電、鴻海、緯創、台達電、廣達 2026 年第三季營業利益，億元</title>
+<line class="grid" x1="150" x2="150" y1="4" y2="164"/>
+<text class="name" x="142" y="23" text-anchor="end">台積電</text><rect x="150" y="10" width="350.8" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="508.8" y="23">約 8,771（79%）</text>
+<text class="name" x="142" y="55" text-anchor="end">鴻海</text><rect x="150" y="42" width="46.1" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="204.1" y="55">1,153.5（10%）</text>
+<text class="name" x="142" y="87" text-anchor="end">緯創（含緯穎）</text><rect x="150" y="74" width="19.5" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="177.5" y="87">約 488（4%）</text>
+<text class="name" x="142" y="119" text-anchor="end">台達電</text><rect x="150" y="106" width="13" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="171" y="119">326（3%）</text>
+<text class="name" x="142" y="151" text-anchor="end">廣達</text><rect x="150" y="138" width="12.9" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="170.9" y="151">322（3%）</text>
+</svg></div>
+<figcaption>單位：億元，2026 年第三季。台積電和緯創的金額用營業利益率乘營收，自己算的。這是全公司的營業利益，包含跟 AI 無關的業務。來源：<a href="https://pr.tsmc.com/chinese/news/3346">台積電新聞稿</a>、<a href="https://uanalyze.com.tw/articles/9957659357">鴻海（優分析）</a>、<a href="https://uanalyze.com.tw/articles/5597760030">緯創（優分析）</a>、<a href="https://www.stockfeel.com.tw/?p=278472">台達電（股感法說整理）</a>、<a href="https://www.pocket.tw/school/articles/article-mwcxf765/">廣達（口袋學堂）</a>。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>公司</th><th class="num">營業利益（億元）</th><th class="num">占五家合計</th><th class="num">營業利益率</th></tr></thead><tbody>
+<tr><td>台積電</td><td class="num nowrap">約 8,771</td><td class="num nowrap">79.3%</td><td class="num nowrap">58.7%</td></tr>
+<tr><td>鴻海</td><td class="num nowrap">1,153.5</td><td class="num nowrap">10.4%</td><td class="num nowrap">3.83%</td></tr>
+<tr><td>緯創（含緯穎）</td><td class="num nowrap">約 488</td><td class="num nowrap">4.4%</td><td class="num nowrap">4.24%</td></tr>
+<tr><td>台達電</td><td class="num nowrap">326</td><td class="num nowrap">2.9%</td><td class="num nowrap">16.6%</td></tr>
+<tr><td>廣達</td><td class="num nowrap">322.04</td><td class="num nowrap">2.9%</td><td class="num nowrap">2.89%</td></tr>
+<tr><td>合計</td><td class="num nowrap">約 11,061</td><td class="num nowrap">100%</td><td class="num nowrap">—</td></tr>
+</tbody></table></div></details>
+</figure>
+<p>這裡有兩個口徑，要分開。機櫃模型裡，台積電約占台灣利潤的四成五，因為模型只算它替 Nvidia 做的那一段。公司財報裡，台積電占這五家的八成，因為它還替超微、博通和蘋果做晶片。台積電這一季的高效能運算平台占營收 68%，約 318 億美元（自己算的）。</p>
+<p>零組件廠是中間的一層。台達電第三季營收 1,971 億元，毛利率 34.1%，營業利益率 16.6%，AI 相關的資料中心營收接近五成。它的營業利益率是組裝廠的四到六倍，金額跟廣達差不多。</p>
+<h3>「台灣公司」不等於「台灣」</h3>
+<p>題目的前提是伺服器多半在台灣組裝。這個前提正在鬆動。<a href="https://uanalyze.com.tw/articles/5597760030">優分析</a>整理緯創的法說內容：美國德州 D1 廠投資約 7 億美元，已經在量產 GB300。高雄新廠預計 2027 年第一季量產。2026 年資本支出約 600 億元。董事會也通過台灣和墨西哥的新投資案（<a href="https://ec.ltn.com.tw/article/breakingnews/5637510">自由財經</a>）。</p>
+<p>整櫃組裝有多少比例已經移到美國和墨西哥，沒有找到數字。所以本文算的是台灣公司財報上的錢。在台灣境內發生的附加價值會比這個小，小多少還不知道。</p>
+<p class="mark">「台灣只拿代工錢」不成立，「台灣是最大贏家」也太籠統。比較準的講法是台灣這邊八成的利潤在台積電一家。</p>
+</section>
+
+<section class="reveal">
+<p class="eyebrow">頁 06 · 落到你身上 · 持股和薪水</p>
+<h2>你的 0050 有六成是台積電；兩個行業的薪水差兩成，不是二十倍</h2>
+<p>台灣賺到的那一成，會經過兩條路落到一般人身上：手上的股票，和每個月的薪水。</p>
+<h3>0050 賺的是哪一段</h3>
+<p>元大台灣 50（0050）是台灣最多人持有的指數型基金。口袋證券列的成分股資料（2026 年 11 月 26 日）是台積電占 59.26%，鴻海 2.99%，台達電 2.44%。廣達和緯創不在前十大，各自低於第十名聯電的 1.17%。</p>
+<figure class="wide reveal">
+<p class="title">0050 每 100 元有 59 元是台積電，鴻海約 3 元</p>
+<div class="chart"><svg viewBox="0 0 640 202" role="img" aria-label="元大台灣 50 前五大成分股權重和其他 45 檔合計" font-size="12"><title>元大台灣 50 前五大成分股權重和其他 45 檔合計</title>
+<line class="grid" x1="150" x2="150" y1="4" y2="196"/>
+<text class="name" x="142" y="23" text-anchor="end">台積電</text><rect x="150" y="10" width="325.9" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="483.9" y="23">59.26%</text>
+<text class="name" x="142" y="55" text-anchor="end">聯發科</text><rect x="150" y="42" width="33.9" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="191.9" y="55">6.16%</text>
+<text class="name" x="142" y="87" text-anchor="end">鴻海</text><rect x="150" y="74" width="16.4" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="174.4" y="87">2.99%</text>
+<text class="name" x="142" y="119" text-anchor="end">台達電</text><rect x="150" y="106" width="13.4" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="171.4" y="119">2.44%</text>
+<text class="name" x="142" y="151" text-anchor="end">日月光投控</text><rect x="150" y="138" width="10.6" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="168.6" y="151">1.92%</text>
+<text class="name" x="142" y="183" text-anchor="end">其他 45 檔合計</text><rect x="150" y="170" width="149.8" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="307.8" y="183">27.23%</text>
+</svg></div>
+<figcaption>成分股資料日 2026-11-26。「其他 45 檔」是 100 減前五大，自己算的。來源：<a href="https://www.pocket.tw/main/etf-zone/0050?market=tw">口袋證券 0050 頁</a>（元大投信的持股明細原頁沒有開到）。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>排名</th><th>成分股</th><th class="num">權重</th></tr></thead><tbody>
+<tr><td>1</td><td>台積電</td><td class="num nowrap">59.26%</td></tr><tr><td>2</td><td>聯發科</td><td class="num nowrap">6.16%</td></tr><tr><td>3</td><td>鴻海</td><td class="num nowrap">2.99%</td></tr><tr><td>4</td><td>台達電</td><td class="num nowrap">2.44%</td></tr><tr><td>5</td><td>日月光投控</td><td class="num nowrap">1.92%</td></tr><tr><td>6</td><td>中信金</td><td class="num nowrap">1.38%</td></tr><tr><td>7</td><td>南亞</td><td class="num nowrap">1.36%</td></tr><tr><td>8</td><td>富邦金</td><td class="num nowrap">1.31%</td></tr><tr><td>9</td><td>台光電</td><td class="num nowrap">1.20%</td></tr><tr><td>10</td><td>聯電</td><td class="num nowrap">1.17%</td></tr>
+</tbody></table></div></details>
+</figure>
+<p>台積電在 0050 裡的權重是鴻海的 20 倍（自己算的）。持有 0050 的人，在 AI 這條供應鏈上賺到的主要是晶圓代工那一段，組裝那一段的分量很小。權重跟著市值走，這個比例本身就反映了頁 05 的利潤分布。本文不談股價。</p>
+<h3>在哪一段上班，薪水差多少</h3>
+<p>利潤率差十五到二十倍，直覺會以為薪水也差很多。主計總處的數字不是這樣。</p>
+<p>主計總處的行業分類裡，晶圓代工屬於「電子零組件業」，伺服器和筆電屬於「電腦電子產品及光學製品業」。2025 年 1 到 11 月，平均每人累計總薪資（含年終、獎金和加班費）是電子零組件業 124 萬元，電腦電子光學製品業 102 萬元，全體受僱員工近 70 萬元。數字出自<a href="https://wantrich.chinatimes.com/news/20260112900597-420501">中時</a>轉述的主計總處 2026 年 1 月 12 日發布。</p>
+<figure class="wide reveal">
+<p class="title">兩個行業的總薪資差 22%，都比全體高四成以上</p>
+<div class="chart"><svg viewBox="0 0 640 138" role="img" aria-label="2025 年 1 到 11 月平均每人累計總薪資，四個行業別，萬元" font-size="12"><title>2025 年 1 到 11 月平均每人累計總薪資，四個行業別，萬元</title>
+<line class="grid" x1="200" x2="200" y1="4" y2="132"/>
+<text class="name" x="192" y="23" text-anchor="end">電子零組件業</text><rect x="200" y="10" width="322.4" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="530.4" y="23">124</text>
+<text class="name" x="192" y="55" text-anchor="end">電腦電子光學製品業</text><rect x="200" y="42" width="265.2" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="473.2" y="55">102</text>
+<text class="name" x="192" y="87" text-anchor="end">製造業</text><rect x="200" y="74" width="197.6" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="405.6" y="87">76</text>
+<text class="name" x="192" y="119" text-anchor="end">全體受僱員工</text><rect x="200" y="106" width="182" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="390" y="119">近 70</text>
+</svg></div>
+<figcaption>單位：萬元，2025 年 1 到 11 月平均每人累計總薪資。22% 是 124 ÷ 102 自己算的。只算台灣境內的受僱員工。來源：<a href="https://wantrich.chinatimes.com/news/20260112900597-420501">中時 2026-01-12</a> 轉述主計總處薪資統計；年終數字出自<a href="https://blog.104.com.tw/the-average-year-end-bonus-is-1-7-months-salary-y25/">經濟日報 2026-04-15（104 職場力轉載）</a>。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>行業</th><th class="num">累計總薪資<br>2025 年 1–11 月</th><th class="num">年終獎金月數<br>2025-12 到 2026-02</th><th class="num">年終獎金金額</th></tr></thead><tbody>
+<tr><td>電子零組件業</td><td class="num nowrap">124 萬元</td><td class="num nowrap">2.97 個月</td><td class="num nowrap">171,357 元</td></tr>
+<tr><td>電腦電子產品及光學製品業</td><td class="num nowrap">102 萬元</td><td class="num nowrap">3.54 個月</td><td class="num nowrap">191,177 元</td></tr>
+<tr><td>製造業</td><td class="num nowrap">76 萬元</td><td class="num nowrap">—</td><td class="num nowrap">—</td></tr>
+<tr><td>全體（工業及服務業）</td><td class="num nowrap">近 70 萬元（年增 4.06%）</td><td class="num nowrap">1.7 個月</td><td class="num nowrap">82,753 元</td></tr>
+</tbody></table></div></details>
+</figure>
+<p>年終還反過來。2025 年 12 月到 2026 年 2 月發的年終獎金，電腦電子光學製品業平均 3.54 個月、約 19.1 萬元，是製造業各行業裡最高的。電子零組件業是 2.97 個月、約 17.1 萬元。</p>
+<p>薪水差距比利潤差距小很多，有三個可能的原因，都是推論。第一，這份統計只算台灣境內的員工。組裝廠的產線大多在海外，留在台灣的多是研發和總部人員。第二，電子零組件業除了晶圓廠，還包含面板、電路板和被動元件，平均被拉低。第三，薪水看的是人力市場的行情，跟公司的利潤率沒有固定比例。</p>
+<p>個別公司的差距會比行業平均大。台積電和鴻海年報裡的非主管員工平均薪資，這次沒有查到。</p>
+<p class="mark">利潤集中在哪一家，會直接反映在 0050 的權重上。它反映在行業平均薪水上的幅度小得多，只有兩成。</p>
+</section>
+
+<section class="reveal">
+<p class="eyebrow">頁 07 · 流行說法逐句對帳</p>
+<h2>四句常聽到的話，兩句要拆開，兩句要改數字</h2>
+<p>把「經過的錢多、留下的約一成」這個結論，拿去對四句流行說法。</p>
+<div class="table-scroll"><table class="ledger"><thead><tr><th>大家怎麼說</th><th>數字怎麼說</th><th>判定</th></tr></thead><tbody>
+<tr><td>「台灣是 AI 最大贏家」<span class="sub">每季財報季都會出現</span></td><td>看收入，每 100 元機櫃約有 17 到 30 元是台灣公司真正收進來的，帳面上經過的更多。看利潤，台灣約 9 元，Nvidia 約 53 元。這句話裡的台灣如果是台積電，接近事實；如果是組裝廠，不成立</td><td><span class="tick">要拆成兩句</span></td></tr>
+<tr><td>「毛三到四」<span class="sub">電子代工業流傳多年，指毛利率 3% 到 4%，最早出處沒查到</span></td><td>2026 年第三季鴻海 6.02%、緯創 5.9%、廣達 4.75%，都比三到四高。方向是往下：三家都比去年同季低，廣達少 2.1 個百分點</td><td><span class="tick">數字要改，方向沒錯</span></td></tr>
+<tr><td>「本益比 10 倍，伺服器雙雄委屈？」<span class="sub"><a href="https://n.yam.com/Article/20261113343683">蕃新聞 2026-11-13</a></span></td><td>這句話的情緒是代工廠賺錢卻不被看重。本文不談股價。能對的只有獲利：鴻海營業利益年增 64%，廣達年增 75.3%，成長不慢；每 100 元營收留下的仍是 3 到 4 元</td><td><span class="tick open">只取情緒，不評估值</span></td></tr>
+<tr><td>Wells Fargo 的機櫃成本拆解<span class="sub">X 上的轉貼，約 2026-08-04，原報告沒看到</span></td><td>轉貼列的 GB300 是運算 166 萬、記憶體 113 萬、網通 63 萬、其他 76 萬美元。前三項合計約 81%，落在本文假設的 75 到 85 之間。但記憶體 113 萬占 27%，跟本文用 Nvidia 成本扣出來的 11.6 元對不起來</td><td><span class="tick open">無從核對</span></td></tr>
+</tbody></table></div>
+<p>第四句的原話是這樣，出自 <a href="https://x.com/SemiconductorsX/status/2084641301291733356">@SemiconductorsX</a> 的貼文：</p>
+<blockquote class="en">"The Vera Rubin NVL72 is estimated at $8.34 million per rack. That is a 97% increase from the GB300 NVL72's $4.23 million."</blockquote>
+<p>（Vera Rubin NVL72 估計每櫃 834 萬美元，比 GB300 NVL72 的 423 萬美元高 97%。）分項數字來自另一則轉貼（<a href="https://x.com/pequityresearch/status/2084631439149006849">@pequityresearch</a>）。同一份拆解說，到了下一代 Vera Rubin，記憶體的占比會從約 27% 升到約 31%。社群貼文不能當依據，這裡只呈現流傳的說法。</p>
+<p>記憶體那一格對不起來，有兩種可能。一種是轉貼的分類把客戶另外買的記憶體和儲存也算進去。另一種是本文低估了記憶體。如果是後者，Nvidia 的那一塊會小一些，韓國記憶體廠的那一塊會大一些，台灣的 9 元變動不大。</p>
+<p class="mark">「最大贏家」和「毛三到四」都是把一個數字講成全貌。收入和利潤要分開，台積電和組裝廠要分開。</p>
+</section>
+
+<section class="reveal">
+<p class="eyebrow">頁 08 · 兩邊的證據</p>
+<h2>支持「台灣只分到約一成」的證據比較硬，反方講的是金額和趨勢</h2>
+<h3>支持的</h3>
+<ul class="answer-list">
+<li><b>同季財報。</b>Nvidia 營業利益率 66.9%，鴻海 3.83%，緯創 4.24%，廣達 2.89%。三家組裝廠的營業利益合計是 Nvidia 的 7.9%。</li>
+<li><b>公司自己的說法。</b>廣達說改成客戶供料後營收會下降、毛利率會上升，等於承認現在的營收含晶片價格。</li>
+<li><b>毛利率的方向。</b>AI 伺服器比重升高的這一年，三家組裝廠毛利率都往下。</li>
+<li><b>三種情境。</b>對台灣最有利的假設下，台灣的營業利益是 11 元，Nvidia 是 50 元。</li>
+</ul>
+<h3>反方的</h3>
+<ul class="answer-list">
+<li><b>金額和成長。</b>鴻海營業利益單季破千億元，年增 64%。廣達年增 75.3%。如果問的是「台灣公司有沒有賺到」，答案是有，而且比過去多。</li>
+<li><b>股東報酬率。</b>組裝廠周轉快、槓桿高，ROE 的差距可能在兩倍以內（推論，見頁 04）。</li>
+<li><b>台積電就在高利潤那一端。</b>營業利益率 58.7%，年化 ROE 45.5%（轉述）。台灣五家公司合計的營業利益約 346 億美元，是 Nvidia 的 45%（自己算的）。</li>
+<li><b>組裝廠在往零件移動。</b>鴻海自製零組件超過 1.6 兆元，毛利率高於 15%。</li>
+<li><b>Nvidia 的高毛利不一定維持。</b>它自己給的下一季毛利率是 71% 到 72%，比這一季的 74.8% 低約 3 個百分點。</li>
+</ul>
+<p>最後一條要多看一層。Nvidia 毛利率下降，少掉的錢不一定流向台灣。Nvidia 的展望原文還有一句：</p>
+<blockquote class="en">"NVIDIA is not assuming any Data Center compute revenue from China in its outlook."</blockquote>
+<p>（Nvidia 的展望沒有假設任何來自中國的資料中心運算營收。）下一季營收展望是 1,300 億美元，上下 3%，那一季多一週。</p>
+<p>目前看到的跡象指向記憶體。Nvidia 第二季季報寫的供應和產能承諾是 2,790 億美元，前一季是 1,190 億美元（<a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000075/nvda-20260726.htm">10-Q，到 2026-07-26</a>）。韓國的 SK 海力士同一季營業利益率約 80%，一年前是 47%。它說高頻寬記憶體（HBM，AI 晶片旁邊用的高速記憶體）和其他記憶體已經賣到 2029 年。鴻海和廣達也都說材料成本在漲。</p>
+<figure class="wide reveal">
+<p class="title">記憶體廠的營業利益率一年從 47% 升到 80%，已經高過 Nvidia</p>
+<div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>SK 海力士</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>同一季的對照</span></div>
+<div class="chart"><svg viewBox="0 0 640 170" role="img" aria-label="SK 海力士三個季度的營業利益率，與 Nvidia、台積電同季對照" font-size="12"><title>SK 海力士三個季度的營業利益率，與 Nvidia、台積電同季對照</title>
+<line class="grid" x1="200" x2="200" y1="4" y2="164"/>
+<text class="name" x="192" y="23" text-anchor="end">SK 海力士 2025 Q3</text><rect x="200" y="10" width="186.4" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="394.4" y="23">46.6%</text>
+<text class="name" x="192" y="55" text-anchor="end">SK 海力士 2026 Q2</text><rect x="200" y="42" width="305.2" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="513.2" y="55">76.3%</text>
+<text class="name" x="192" y="87" text-anchor="end">SK 海力士 2026 Q3</text><rect x="200" y="74" width="318.8" height="18" rx="3" style="fill:var(--c1)"/><text class="label" x="526.8" y="87">79.7%</text>
+<text class="name" x="192" y="119" text-anchor="end">Nvidia FY27 Q3</text><rect x="200" y="106" width="267.6" height="18" rx="3" style="fill:var(--c2)"/><text class="label" x="475.6" y="119">66.9%</text>
+<text class="name" x="192" y="151" text-anchor="end">台積電 2026 Q3</text><rect x="200" y="138" width="234.8" height="18" rx="3" style="fill:var(--c2)"/><text class="label" x="442.8" y="151">58.7%</text>
+</svg></div>
+<figcaption>營業利益除以營收，自己算的。SK 海力士 2026 年第三季是初步、未經查核的數字：營收 104.6 兆韓元、營業利益 83.33 兆韓元。2025 年第三季用年增率回推。2026 年第二季的數字只見於搜尋到的摘要，未核實。SK 海力士沒有單獨公布 HBM 的營收。來源：<a href="https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil">Korea Times 2026-10-28</a>、<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx">Nvidia</a>、<a href="https://pr.tsmc.com/chinese/news/3346">台積電</a>。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table class="ledger"><thead><tr><th>公司與季度</th><th class="num">營收</th><th class="num">營業利益</th><th class="num">營業利益率</th></tr></thead><tbody>
+<tr><td>SK 海力士 2025 Q3（回推）</td><td class="num nowrap">約 24.4 兆韓元</td><td class="num nowrap">約 11.4 兆韓元</td><td class="num nowrap">46.6%</td></tr>
+<tr><td>SK 海力士 2026 Q2（未核實）</td><td class="num nowrap">79.3 兆韓元</td><td class="num nowrap">60.5 兆韓元</td><td class="num nowrap">76.3%</td></tr>
+<tr><td>SK 海力士 2026 Q3（初步）</td><td class="num nowrap">104.6 兆韓元</td><td class="num nowrap">83.33 兆韓元</td><td class="num nowrap">79.7%</td></tr>
+<tr><td>Nvidia FY27 Q3</td><td class="num nowrap">1,158 億美元</td><td class="num nowrap">775 億美元</td><td class="num nowrap">66.9%</td></tr>
+<tr><td>台積電 2026 Q3</td><td class="num nowrap">467.2 億美元</td><td class="num nowrap">約 274 億美元</td><td class="num nowrap">58.7%</td></tr>
+</tbody></table></div></details>
+</figure>
+<p>「Nvidia 少掉的毛利流向記憶體」是推論，不是 Nvidia 寫的。如果成立，往後 100 元裡變大的是韓國記憶體廠那一塊。台灣的成數可能持平，也可能變小。</p>
+<p class="mark">反方能推翻「台灣沒賺到」，推翻不了「台灣分到的比例約一成」。兩句話問的是不同的事。</p>
+</section>
+
+<section class="reveal">
+<p class="eyebrow">頁 09 · 查不到的地方，和目前的說法</p>
+<h2>機櫃的成本拆解和三家組裝廠的原始財報，是最弱的兩格</h2>
+<p>「台灣賺約 9 元」這個數字裡，有幾格是推出來的。下面每一格寫了查過哪裡，以及目前比較站得住的說法。</p>
+<ul class="answer-list">
+<li><b>機櫃各零件的成本。</b>查了 Loop Capital、Wolfe Research、Morgan Stanley 的轉引，和 X 上流傳的 Wells Fargo 拆解，都不是一手。券商報告不公開。目前的說法是用財報反推，Nvidia 賣的東西占售價 75% 到 85%。這是整個模型最大的不確定。</li>
+<li><b>Nvidia 的直接客戶是誰、各占多少。</b>Nvidia 的季報開了，營收集中度那一段被截斷。流傳的版本有兩個：第一季三家直接客戶各占 21%、17%、16%，第二季一家占 16%；或是上半年三家各占 16%、15%、13%。總部在美國以外的客戶占營收，第一季 22%、第二季 38%。這些都<span class="unv">未核實</span>。核到的是第二季季底的應收帳款：五家直接客戶各占 22%、14%、13%、11%、10%。推論：台灣組裝廠可能有一部分是透過美國子公司下單，所以海外占比沒有想像中高。</li>
+<li><b>Nvidia 付給台積電多少。</b>兩家都不公布。用台積電 2025 年甲客戶占 19% 推估，約是 Nvidia 營收的 8%。甲客戶是 Nvidia 這件事是法人推估。</li>
+<li><b>三家組裝廠的股東權益報酬率。</b>公開資訊觀測站的資產負債表沒有開到。目前只有負債比和廣達自稱的投入資本報酬率 20% 以上，以及頁 04 的上限推論。</li>
+<li><b>三家組裝廠和緯穎的法說簡報原檔。</b>沒有開到。鴻海、廣達的數字有兩家以上媒體互相對得上，毛利率也用金額回算過。緯創的營收是約數，淨利 184.02 億元和淨利率 1.6% <span class="unv">未核實</span>。廣達的毛利率另有一個 4.15% 的版本，出自鉅亨網標了「AI 摘要」的法說筆記，用毛利除以營收回算是 4.75%，所以採 4.75%。</li>
+<li><b>奇鋐、川湖等零組件廠的同季利潤率。</b>這次只查到台達電的 16.6%。模型用 10% 到 15%，偏保守。</li>
+<li><b>整櫃組裝在台灣和美墨各占多少。</b>查了緯創的法說整理，只有德州廠已經量產這個事實，沒有比例。推論：台灣公司賺的錢，大於在台灣境內發生的附加價值。</li>
+<li><b>台積電的外資持股比例。</b>集保和證交所的資料這次沒有開。台灣公司賺的錢也不等於台灣人賺的錢，差多少本文沒有數字。</li>
+<li><b>2026 年的分行業薪資。</b>查到的最新完整數字是 2025 年 1 到 11 月。台積電和鴻海年報的非主管員工平均薪資沒有查到。目前的說法是行業平均差兩成。</li>
+<li><b>記憶體在一櫃裡占多少、哪一家供應。</b>SK 海力士不單獨公布 HBM 營收。本文的 11.6 元是餘數。</li>
+<li><b>鴻海自製零組件 1.3 兆到 1.6 兆元的期間。</b>報導只寫去年和今年，沒有標是全年還是累計。</li>
+</ul>
+<p class="mark">這些缺口會改變的是 9 元的小數點和區間的寬度。收入多、利潤少、利潤集中在台積電，這三件事在每一種假設下都一樣。</p>
+</section>
+
+<section class="reveal">
+<p class="eyebrow">附錄 · 完整數據</p>
+<h2>完整數據</h2>
+<p class="small">查詢日都是 2026-11-27。標「自己算的」是用同一列或前面列的數字計算。匯率用台積電新台幣營收除以美元營收，約 31.98。</p>
+<div class="table-scroll"><table class="ledger"><thead><tr><th>項目</th><th>數字</th><th>期間</th><th>來源</th></tr></thead><tbody>
+<tr class="group"><td colspan="4">NVIDIA</td></tr>
+<tr><td>營收</td><td>1,158 億美元，年增 103%</td><td class="nowrap">FY27 Q3（到 2026-10-25）</td><td class="src"><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx">Nvidia 新聞稿 2026-11-17</a></td></tr>
+<tr><td>資料中心營收</td><td>1,076 億美元，年增 110%</td><td class="nowrap">FY27 Q3</td><td class="src">同上</td></tr>
+<tr><td>GAAP 毛利率／營業費用／營業利益／淨利</td><td>74.8%／92 億美元／775 億美元／653 億美元（每股 2.70 美元）</td><td class="nowrap">FY27 Q3</td><td class="src">同上</td></tr>
+<tr><td>營業利益率</td><td>約 66.9%（自己算的，775 ÷ 1,158）</td><td class="nowrap">FY27 Q3</td><td class="src">同上</td></tr>
+<tr><td>下一季展望</td><td>營收 1,300 億美元 ±3%（多一週）；毛利率 71%–72%；不假設中國資料中心運算營收</td><td class="nowrap">FY27 Q4</td><td class="src">同上</td></tr>
+<tr><td>直接客戶的定義與應收帳款集中度</td><td>直接客戶包含設計代工廠（ODM）、品牌廠（OEM）和雲端業者等；五家直接客戶占應收帳款 22%、14%、13%、11%、10%</td><td class="nowrap">2026-07-26</td><td class="src"><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000075/nvda-20260726.htm">10-Q FY27 Q2</a></td></tr>
+<tr><td>供應和產能承諾</td><td>2,790 億美元（前一季 1,190 億美元）；各類未來承諾合計 3,660 億美元</td><td class="nowrap">2026-07-26</td><td class="src">同上</td></tr>
+<tr><td>直接客戶占營收（未核實）</td><td>Q1 三家 21%、17%、16%；Q2 一家 16%。另一版本：上半年三家 16%、15%、13%</td><td class="nowrap">FY27 Q1、Q2</td><td class="src"><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000052/nvda-20260426.htm">10-Q Q1</a>、<a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000075/nvda-20260726.htm">10-Q Q2</a>（原頁該段被截斷）</td></tr>
+<tr><td>總部在美國以外的客戶占營收（未核實）</td><td>Q1 22%、Q2 38%</td><td class="nowrap">FY27 Q1、Q2</td><td class="src">同上</td></tr>
+<tr><td>財務長職稱</td><td>新聞稿寫 Colette Kress 是代理執行長（interim CEO）兼財務長。跟本文無關，沒有追查</td><td class="nowrap">2026-11-17</td><td class="src">Nvidia 新聞稿</td></tr>
+<tr class="group"><td colspan="4">台積電</td></tr>
+<tr><td>營收</td><td>1 兆 4,942.4 億元（467.2 億美元），年增 50.9%，季增 17.6%</td><td class="nowrap">2026 Q3</td><td class="src"><a href="https://pr.tsmc.com/chinese/news/3346">台積電新聞稿 2026-10-15</a></td></tr>
+<tr><td>毛利率／營業利益率／純益率</td><td>66.4%／58.7%／51.1%</td><td class="nowrap">2026 Q3</td><td class="src">同上</td></tr>
+<tr><td>稅後純益／每股盈餘</td><td>7,630.6 億元／29.43 元，年增 68.7%</td><td class="nowrap">2026 Q3</td><td class="src">同上</td></tr>
+<tr><td>營業利益</td><td>約 8,771 億元，約 274 億美元（自己算的），是 Nvidia 的 35%</td><td class="nowrap">2026 Q3</td><td class="src">同上</td></tr>
+<tr><td>製程占晶圓銷售</td><td>2 奈米 8%、3 奈米 33%、5 奈米 28%、7 奈米 10%，合計 79%</td><td class="nowrap">2026 Q3</td><td class="src">同上</td></tr>
+<tr><td>下一季展望</td><td>營收 523 億到 543 億美元；毛利率 65%–67%；營業利益率 56.5%–58.5%；匯率假設 31.8</td><td class="nowrap">2026 Q4</td><td class="src">同上</td></tr>
+<tr><td>高效能運算占營收</td><td>68%，約 318 億美元（自己算的）；智慧型手機 21%</td><td class="nowrap">2026 Q3</td><td class="src"><a href="https://www.pocket.tw/school/articles/8136/">口袋學堂</a>、<a href="https://www.stockfeel.com.tw/?p=277770">股感</a></td></tr>
+<tr><td>毛利率前期</td><td>上季 67.7%，去年同季 59.5%；營業利益率上季 60.3%</td><td class="nowrap">2026 Q2、2025 Q3</td><td class="src"><a href="https://www.stockfeel.com.tw/?p=277770">股感法說整理</a></td></tr>
+<tr><td>年化 ROE（轉述）</td><td>45.5%；上季 45.9%，去年同季 37.8%</td><td class="nowrap">2026 Q3</td><td class="src">股感、方格子（台積電原檔未開）</td></tr>
+<tr><td>主要客戶</td><td>甲客戶 7,269.74 億元，占 19%（前一年 12%）；乙客戶 6,451.78 億元，占 17%（前一年 22%）；全年營收 3 兆 8,090 億元。法人推估甲客戶是 Nvidia</td><td class="nowrap">2025 全年</td><td class="src"><a href="https://www.ctee.com.tw/news/20260227700496-430501">工商時報 2026-02-27</a></td></tr>
+<tr><td>版本差異</td><td>股感、方格子把季營收寫成 1,494.24 億元、46.7 億美元，少一位。正確是 1 兆 4,942 億元、467 億美元。<a href="https://udn.com/news/story/7252/9816898">聯合報</a>的整理與新聞稿一致</td><td class="nowrap">2026 Q3</td><td class="src">台積電新聞稿</td></tr>
+<tr class="group"><td colspan="4">鴻海</td></tr>
+<tr><td>營收／毛利／毛利率</td><td>3 兆 156.34 億元（年增 46%）／1,815.13 億元（年增 39%）／6.02%（年減 0.33 個百分點）</td><td class="nowrap">2026 Q3</td><td class="src"><a href="https://newtalk.tw/news/view/2026-11-12/1070775">新頭殼</a>、<a href="https://money.udn.com/money/story/5612/9875578">經濟日報</a>、<a href="https://uanalyze.com.tw/articles/9957659357">優分析</a></td></tr>
+<tr><td>營業利益／營業利益率</td><td>1,153.5 億元，年增 64%，季增 22%／3.83%（年增 0.40 個百分點）</td><td class="nowrap">2026 Q3</td><td class="src">同上；<a href="https://www.bnext.com.tw/article/93040/2026-foxconn--earnings-call-">數位時代</a></td></tr>
+<tr><td>營業費用／費用率</td><td>661 億元／2.19%；去年同季 602 億元／2.92%</td><td class="nowrap">2026 Q3</td><td class="src">優分析</td></tr>
+<tr><td>稅後淨利／淨利率／每股盈餘</td><td>775.24 億元（年增 34%）／2.57%／5.51 元；前三季每股 13.35 元</td><td class="nowrap">2026 Q3</td><td class="src">優分析、新頭殼</td></tr>
+<tr><td>業外</td><td>收益 34 億元，比去年同季少約 130 億元</td><td class="nowrap">2026 Q3</td><td class="src">優分析</td></tr>
+<tr><td>產品組合</td><td>雲端網路產品占營收 54%，消費智能產品 29%</td><td class="nowrap">2026 Q3</td><td class="src">優分析、數位時代</td></tr>
+<tr><td>自製零組件</td><td>去年約 1.3 兆元，今年超過 1.6 兆元；毛利率高於 15%；自製機櫃零組件超過一半</td><td class="nowrap">2025、2026（期間未標明）</td><td class="src">優分析</td></tr>
+<tr><td>目標</td><td>前三季營業利益率 3.73%；中長期維持 3% 以上</td><td class="nowrap">2026</td><td class="src">優分析</td></tr>
+<tr class="group"><td colspan="4">廣達</td></tr>
+<tr><td>營收／毛利／毛利率</td><td>1 兆 1,155.45 億元（年增 125%，季增 7.6%）／530.24 億元／4.75%，年減 2.1 個百分點；法人共識 5.1%</td><td class="nowrap">2026 Q3</td><td class="src"><a href="https://news.nextapple.com/finance/20261111/91C1B4DEA706FC2949A5F1EA6DE2EBD6">壹蘋</a>、<a href="https://uanalyze.com.tw/articles/2083959070">優分析</a></td></tr>
+<tr><td>營業利益／營業利益率</td><td>322.04 億元，年增 75.3%／2.89%；上季 342.44 億元／3.30%</td><td class="nowrap">2026 Q3</td><td class="src"><a href="https://www.pocket.tw/school/articles/article-mwcxf765/">口袋學堂</a></td></tr>
+<tr><td>歸屬母公司淨利／每股盈餘</td><td>284.22 億元，年增 73.0%／7.08 元</td><td class="nowrap">2026 Q3</td><td class="src">口袋學堂</td></tr>
+<tr><td>前三季營業利益</td><td>894.7 億元，年增 41.2%；營業費用年增 21.9%</td><td class="nowrap">2026 前三季</td><td class="src">優分析</td></tr>
+<tr><td>存貨／應收帳款／營業現金流</td><td>約 8,561 億元／約 9,318 億元／約 221 億元（上季約 1,381 億元）</td><td class="nowrap">2026 Q3</td><td class="src">口袋學堂</td></tr>
+<tr><td>資本支出</td><td>單季約 128 億元，前三季約 346 億元；2027 年初估 400 億到 450 億元</td><td class="nowrap">2026–2027</td><td class="src">口袋學堂</td></tr>
+<tr><td>客戶供料</td><td>逐案洽談，集中在 GPU，有的加上記憶體；2027 上半年仍以自購、整機銷售為主；投入資本報酬率 20% 以上</td><td class="nowrap">2026-11 法說</td><td class="src">優分析、口袋學堂</td></tr>
+<tr><td>版本差異</td><td>鉅亨網法說筆記寫毛利率 4.15%，回算是 4.75%</td><td class="nowrap">2026 Q3</td><td class="src">自己回算</td></tr>
+<tr class="group"><td colspan="4">緯創、緯穎</td></tr>
+<tr><td>緯創營收</td><td>約 1.15 兆元，首度單季破兆，季增 28.3%，年增 102.4%</td><td class="nowrap">2026 Q3</td><td class="src"><a href="https://uanalyze.com.tw/articles/5597760030">優分析 2026-11-18</a>、<a href="https://www.ctee.com.tw/news/20261112700177-439901">工商時報</a></td></tr>
+<tr><td>緯創毛利率／營業利益率</td><td>5.9%（年減 1.49 個百分點）／4.24%（年減 0.54 個百分點）；營業利益約 488 億元（自己算的）</td><td class="nowrap">2026 Q3</td><td class="src">同上</td></tr>
+<tr><td>緯創淨利（未核實）</td><td>184.02 億元，淨利率 1.6%</td><td class="nowrap">2026 Q3</td><td class="src">工商時報</td></tr>
+<tr><td>緯創產品組合</td><td>AI 伺服器占營收 83%（2025 上半年約 69%）；筆電約 12%</td><td class="nowrap">2026 Q3</td><td class="src">優分析</td></tr>
+<tr><td>緯創擴產</td><td>德州 D1 廠投資約 7 億美元，已量產 GB300；高雄新廠 2027 Q1 量產；2026 資本支出約 600 億元；董事會通過台灣和墨西哥投資案</td><td class="nowrap">2026</td><td class="src">優分析、<a href="https://ec.ltn.com.tw/article/breakingnews/5637510">自由財經</a></td></tr>
+<tr><td>緯穎</td><td>營收 4,346.18 億元；毛利率 8.87%；營業利益率 7.47%，約 325 億元（自己算的）；淨利 233.64 億元，淨利率 5.4%</td><td class="nowrap">2026 Q3</td><td class="src"><a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000773924_DR989KQ8332ETV3DSYK47">DIGITIMES</a></td></tr>
+<tr class="group"><td colspan="4">三家組裝廠合計與財務結構</td></tr>
+<tr><td>三家營收合計</td><td>約 5.28 兆元，約 1,651 億美元，是 Nvidia 的 1.43 倍（自己算的）</td><td class="nowrap">2026 Q3</td><td class="src">上列各家</td></tr>
+<tr><td>三家營業利益合計</td><td>約 1,963 億元，約 61 億美元，是 Nvidia 的 7.9%（自己算的）</td><td class="nowrap">2026 Q3</td><td class="src">上列各家</td></tr>
+<tr><td>近四季歸屬母公司淨利</td><td>緯創約 510.26 億元；廣達約 1,004.63 億元；鴻海約 2,326.29 億元</td><td class="nowrap">2025 Q4–2026 Q3</td><td class="src"><a href="https://www.moneyweekly.com.tw/_Article?AID=261784">理財周刊 2026-11-13</a></td></tr>
+<tr><td>負債占資產比</td><td>緯創約 78.6%；廣達約 84.5%；鴻海約 64.4%。資產是權益的 4.7、6.5、2.8 倍（自己算的）</td><td class="nowrap">2026 Q3 季底</td><td class="src">理財周刊</td></tr>
+<tr class="group"><td colspan="4">零組件與記憶體</td></tr>
+<tr><td>台達電</td><td>營收 1,971 億元（年增 31%）；毛利率 34.1%；營業利益 326 億元（16.6%）；淨利 235 億元；AI 相關資料中心營收近五成；存貨跌價損失約 39 億元</td><td class="nowrap">2026 Q3</td><td class="src"><a href="https://www.stockfeel.com.tw/?p=278472">股感法說整理</a></td></tr>
+<tr><td>SK 海力士</td><td>營收 104.6 兆韓元（年增 328%）；營業利益 83.33 兆韓元（年增 632%）；營業利益率約 80%；記憶體賣到 2029 年</td><td class="nowrap">2026 Q3（初步）</td><td class="src"><a href="https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil">Korea Times 2026-10-28</a></td></tr>
+<tr class="group"><td colspan="4">機櫃售價（三手，只當量級）</td></tr>
+<tr><td>GB300 NVL72 售價</td><td>Loop Capital 370 萬到 400 萬美元（2025-03）；Wolfe Research 約 430 萬美元（2026-01）；Data Gravity 小量採購單略低於 500 萬美元，不含櫃內冷卻單元（2026-08）</td><td class="nowrap">2025-03 到 2026-08</td><td class="src"><a href="https://www.ancapex.io/gb300-nvl72-price">ancapex</a>、<a href="https://aircloud.dev/blog/gb300-nvl72-cost">aircloud</a></td></tr>
+<tr><td>液冷零件</td><td>Morgan Stanley 估每櫃約 4.99 萬美元，約占 400 萬美元的 1.2%（自己算的）</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr><td>X 上流傳的拆解（社群貼文，不當依據）</td><td>GB300 每櫃 423 萬美元：運算 166 萬、記憶體 113 萬、網通 63 萬、其他 76 萬。Vera Rubin 每櫃 834 萬美元，記憶體占比約 27% 升到約 31%</td><td class="nowrap">約 2026-08-04</td><td class="src"><a href="https://x.com/SemiconductorsX/status/2084641301291733356">@SemiconductorsX</a>、<a href="https://x.com/pequityresearch/status/2084631439149006849">@pequityresearch</a></td></tr>
+<tr class="group"><td colspan="4">每 100 元模型（推估，自己算的）</td></tr>
+<tr><td>Nvidia 賣的東西占售價</td><td>低 85／中 80／高 75</td><td class="nowrap">—</td><td class="src">假設</td></tr>
+<tr><td>台積電收入</td><td>6.0／6.6／7.5；營業利益 3.5／3.9／4.4</td><td class="nowrap">—</td><td class="src">甲客戶 19% 推估</td></tr>
+<tr><td>組裝廠毛利／營業利益</td><td>4／2.5；5／3.5；6／4.5</td><td class="nowrap">—</td><td class="src">三家財報範圍</td></tr>
+<tr><td>台灣零組件收入／營業利益</td><td>5.5／0.55；9／1.1；13.3／2.0</td><td class="nowrap">—</td><td class="src">假設</td></tr>
+<tr><td>台灣合計收入／營業利益</td><td>16.5／6.7；22.6／8.7；29.8／11.2</td><td class="nowrap">—</td><td class="src">加總</td></tr>
+<tr><td>Nvidia 營業利益／營業費用／成本</td><td>中情境 53.5／6.3／20.2；低 56.9、高 50.2</td><td class="nowrap">—</td><td class="src">Nvidia 全公司比率</td></tr>
+<tr class="group"><td colspan="4">持股與薪資</td></tr>
+<tr><td>0050 成分股權重</td><td>台積電 59.26%；聯發科 6.16%；鴻海 2.99%；台達電 2.44%；日月光投控 1.92%</td><td class="nowrap">2026-11-26</td><td class="src"><a href="https://www.pocket.tw/main/etf-zone/0050?market=tw">口袋證券</a></td></tr>
+<tr><td>平均每人累計總薪資</td><td>電子零組件業 124 萬元；電腦電子光學製品業 102 萬元；製造業 76 萬元；服務業 66 萬元；全體近 70 萬元（年增 4.06%，實質 2.34%）</td><td class="nowrap">2025 年 1–11 月</td><td class="src"><a href="https://wantrich.chinatimes.com/news/20260112900597-420501">中時 2026-01-12</a>（主計總處）</td></tr>
+<tr><td>年終獎金</td><td>電腦電子產品及光學製品業 3.54 個月、191,177 元；電子零組件業 2.97 個月、171,357 元；全體 1.7 個月、82,753 元</td><td class="nowrap">2025-12 到 2026-02</td><td class="src"><a href="https://blog.104.com.tw/the-average-year-end-bonus-is-1-7-months-salary-y25/">經濟日報 2026-04-15（104 轉載）</a>（主計總處）</td></tr>
+</tbody></table></div>
+</section>
+</article>
+</main>
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById('theme-toggle');
+  let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  btn.textContent = 'theme · ' + (dark ? 'dark' : 'light');
+  btn.addEventListener('click', () => {
+    dark = !dark; root.dataset.theme = dark ? 'dark' : 'light';
+    btn.textContent = 'theme · ' + (dark ? 'dark' : 'light'); btn.setAttribute('aria-pressed', 'true');
+  });
+})();
+</script>
+</body>
+</html>

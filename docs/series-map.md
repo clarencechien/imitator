@@ -1,6 +1,6 @@
 # 系列地圖
 
-更新：2026-11-25。目的：進 thread 讀一次就知道該開哪幾個 slug，不用在三百多個檔名裡 grep。
+更新：2026-11-29。目的：進 thread 讀一次就知道該開哪幾個 slug，不用在三百多個檔名裡 grep。
 每筆報告一句話只是主軸，細節看原文。**標「推測」的是從標題與 debugafterdark 的
 `docs/report-candidates.md` 對出來的，沒有逐篇讀過，用之前先確認。**
 
@@ -98,6 +98,10 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `ai-power-which-segment`（2026-11-26，Q41 v2；原稿在 `research/ai-power-which-segment/`）：說「AI 缺電」之前，先問缺的是哪一段電（電網到晶片七段，機房外用年算、機房內用季算；含 NVIDIA DSX Ready、固態變壓器）。v1 以台達為主角，Clarence 要求主軸重來，v1 留在原稿資料夾沒上線。
 - `ai-19-percent-40-hours`（2026-11-26，Q23 v2；原稿在 `research/ai-19-percent-40-hours/`）：「AI 讓工程師慢 19%」和「AI 能做 40 小時的工作」是同一家說的（METR 兩把尺、2025–2026 改過幾次數字、你的工作先問是哪一種題）。v1 沒上線，留在原稿資料夾。
 - `ai-built-it-few-users`（2026-11-27，Q24 v3；原稿在 `research/ai-built-it-few-users/`）：AI 幫你做出來了，一開始很順是因為人還少（方法夠你做出來，省不掉的是驗證、權限、回復、上限四件事；有背景的人都會撞）。接 `ai-19-percent-40-hours`（METR）、`funclass-cost-case-study` 和 `reef-chart`（撞礁案例）。v1、v2 沒上線，留在原稿資料夾。
+- `ai-rack-taiwan-share`（2026-11-29，Q32；原稿在 `research/ai-rack-taiwan-share/`）：一台 AI 機櫃賣 100 元，台灣賺約 9 元（中間情境；鴻海、廣達、緯創毛利率 4.75%–6.02%，五家台灣大廠的營業利益近八成在台積電）。
+- `export-boom-jobs`（2026-11-29，Q33；原稿在 `research/export-boom-jobs/`）：出口多了快六成，多出來的工作大半不在新聞裡（國人製造業就業在減，增加的是移工和常住口徑）。下篇是 Q60（AI 把工廠帶回台灣了嗎），排隊中。
+- `ai-fewer-junior-bootcamps`（2026-11-29，Q01；原稿在 `research/ai-fewer-junior-bootcamps/`）：轉職班少近七成，大半掉在 ChatGPT 之前（產業新尖兵數位資訊類、訓後就業率、資策會 Java 班的 AI 時數、AppWorks School 與 ALPHA Camp 收場）。
+- `quartz-ai-work`（2026-11-29，R06；原稿在 `research/quartz-ai-work/`）：別拿瑞士錶活回來這件事安慰自己（量剩一半、價錢兩倍半、人剩七成，長大的只有最貴那一段）。取代 2025 的 `quartz-crisis`、`paradigm-shifts`。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
@@ -109,7 +113,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 軟體知識失傳 | `jonathan-blow`、`kent-back` | 研究完成，待寫 |
 | 致命三要素 | `fowler-vs-willison` | 同上 |
 | AI 電力 | `ai-power`、`ai-power-revolution`、`megapack-vs-bess`、`delta` | 同上 |
-| 石英危機 | `quartz-crisis`、`paradigm-shifts` | 同上 |
+| 石英危機 | `quartz-crisis`、`paradigm-shifts` | 已重製：`quartz-ai-work`（2026-11-29） |
 | Apple 中國 | `apple-in-china`、`apple-at-cn` | 同上 |
 | Altman 對帳 | `gentle-singularity`、`openai-next`、`ai-generation-with-openai` | 同上 |
 | Robotaxi 對帳 | `elonmusk`、`tesla-vs-waymo`、`ray-on-robotaxi` | 同上 |
