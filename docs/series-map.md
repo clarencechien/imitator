@@ -106,6 +106,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `ai-lab-internal-models`（2026-11-29，Q36 v2；原稿在 `research/ai-lab-internal-models/`）：AI 公司藏的模型只早你幾個月，差的是用量和名單（METR 對 Anthropic 的評估、METR 是誰；v2 補 OpenAI、Google 內部模型的時間差和分級存取）。METR 相關口徑見研究專案 `research/topics/METR.md`；接 `ai-19-percent-40-hours`（METR 兩把尺）。v1 沒上線，留在原稿資料夾。
 - `vietnam-goods-not-money`（2026-12-01，Q61，上篇；原稿在 `research/vietnam-goods-not-money/`）：都說去越南設廠，貨去了，錢沒有跟上（越南占美國進口比重八年近四倍，到位外資每年只多一成上下；外資工廠每出口 100 元同時進口 94 元；馬來西亞、泰國接到資料中心，越南接到組裝）。下篇 `flying-geese-servers-back`。
 - `flying-geese-servers-back`（2026-12-01，Q62，下篇；原稿在 `research/flying-geese-servers-back/`）：日本→台灣→東南亞的轉移鏈只在成衣和鞋成立，電子從一開始就沒排隊，伺服器的進口來源往回走（2025 年美國進口的處理單元 HS 8471.50，按金額九成來自墨西哥和台灣，越南 0.8%；東南亞接到的是零件）。只補了 `ai-rack-taiwan-share` 的進口來源；AI 整櫃最後在哪裡組裝仍待查。2026-12-01 修正措辭：進口金額占比不等於整櫃組裝占比，舊版存 `research/flying-geese-servers-back/report-v1.html`。
+- `sms-otp-who-pays`（2026-12-01，Q49；原稿在 `research/sms-otp-who-pays/`）：換掉簡訊驗證碼，補到的是最小的那個洞：網銀的錢被轉走誰賠（盜轉、木馬、被騙轉三條路各對到哪條法規、誰舉證；11 月 165 財損 52.7 億、假投資約四成；英國被騙轉退款 61% 對照；金管會 14 項自評與簡訊 OTP 退場時程）。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
