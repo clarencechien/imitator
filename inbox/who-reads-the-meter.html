@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="imitator-style" content="v3">
+<meta name="imitator-register" content="抄表 — 每一家的錶拿來收自己的錢可以，拿來互相比還不行。把 2026 年拿 token 度數做的七件事分成算帳和比較兩欄">
+<meta name="imitator-reference" content="1990 年代台灣自來水的水費通知單 — 上期指針／本期指針／用水度數三欄、抄表日戳、淡藍色底紋，背面一小段申請水表檢驗的說明">
+<meta name="imitator-paper" content="hsl(202 48% 93%)">
+<meta name="imitator-accent" content="hsl(262 44% 36%)">
+<title>錶還沒校，度數已經加在一起</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* imitator report chassis — v3
+ *
+ * Source: https://github.com/clarencechien/imitator/blob/main/style/report.css
+ * How to use it: https://github.com/clarencechien/imitator/blob/main/style/STYLE.md
+ *
+ * This is NOT a house style. A report here is an essay with a point of view —
+ * it should look like someone made it, not like it came off a line. So this
+ * file fixes only what every report must get right no matter its voice:
+ * readability, structure, responsiveness, dark mode, motion hygiene, print.
+ *
+ * Everything that carries voice — paper and ink colours, the accent, which
+ * typefaces do which job, how big the headline is, how sections are signposted
+ * — is yours to choose per report. The tokens in §1 are the seams: override
+ * them in a <style> block AFTER this one and the whole chassis follows.
+ *
+ * Paste this file verbatim. Do not link it at runtime.
+ */
+
+/* ── §1 Tokens ───────────────────────────────────────────────────────────
+ *
+ * Override any of these per report. The defaults are a plain warm neutral —
+ * deliberately unremarkable, so a report that overrides nothing is readable
+ * but obviously unfinished. Redefine BOTH modes: dark is chosen, never an
+ * automatic flip.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- voice: expect to override every one of these --- */
+  --paper: #fbfbfa;        /* page */
+  --card: #ffffff;         /* raised surface */
+  --ink: #1a1a19;          /* primary text */
+  --ink-2: #4a4a46;        /* secondary text */
+  --mist: #6b6b68;         /* labels, captions, axis ticks */
+  --rule: #e6e6e3;         /* hairlines */
+  --rule-hard: #d3d3ce;    /* the one heavy rule per section */
+  --accent: #b0552b;       /* links, the coloured word, section numbers */
+  --accent-soft: #efe7df;  /* accent at wash strength — chips, marks */
+
+  /* --- faces: four jobs. Give them real families; --disp and --serif may be
+         the same as --sans if the report's voice is plain. --- */
+  --sans:  ui-sans-serif, system-ui, -apple-system, "Noto Sans TC",
+           "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --disp:  var(--sans);    /* headlines */
+  --mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- type scale ---
+     Body is deliberately large: this is long-form prose in Chinese, read on a
+     phone as often as a laptop. 17px is the floor, not the target. */
+  --fs-body: clamp(1.0625rem, 1.01rem + .28vw, 1.1875rem);   /* 17 → 19 */
+  --fs-sm:   clamp(.875rem, .85rem + .12vw, .9375rem);       /* 14 → 15 */
+  --fs-xs:   .8125rem;                                        /* 13 — labels only */
+  --lh-body: 1.85;         /* CJK needs more leading than Latin */
+
+  --fs-display: clamp(2.6rem, 1.4rem + 5.4vw, 5.25rem);      /* the one big headline */
+  --fs-1: clamp(1.85rem, 1.45rem + 1.9vw, 2.75rem);
+  --fs-2: clamp(1.4rem, 1.24rem + .78vw, 1.85rem);
+  --fs-3: clamp(1.14rem, 1.08rem + .3vw, 1.32rem);
+
+  /* --- spacing --- */
+  --sp-1: .25rem; --sp-2: .5rem;  --sp-3: .75rem; --sp-4: 1.15rem;
+  --sp-5: 1.75rem; --sp-6: 2.75rem; --sp-7: 4.5rem;
+
+  --radius: 10px;
+  --measure: 34em;         /* prose column ≈ 34 CJK characters */
+  --page: 46rem;           /* text column */
+  --page-wide: 66rem;      /* wide devices: tables, figures, tile rows */
+
+  /* How far a wide device spills into the gutter on each side. Bounded by the
+     gutter that actually exists, so it can never push the page sideways. */
+  --bleed: min((var(--page-wide) - var(--page)) / 2, max(0px, (100vw - var(--page)) / 2));
+
+  /* --- motion ---
+     Strong curves only. The built-in CSS easings are too weak to read as
+     intentional, and ease-in on anything a reader is watching feels sluggish. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 160ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;       /* entrances only — never a UI response */
+}
+
+/* Dark is a second set of choices, not an inversion. Declared under both
+   scopes so an in-page toggle wins either way. A report that overrides the
+   light tokens MUST override these too. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --paper: #191917; --card: #222220;
+    --ink: #eeeeec; --ink-2: #b8b8b3; --mist: #9a9a95;
+    --rule: #333331; --rule-hard: #454542;
+    --accent: #e08a5c; --accent-soft: #3a2f28;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #191917; --card: #222220;
+  --ink: #eeeeec; --ink-2: #b8b8b3; --mist: #9a9a95;
+  --rule: #333331; --rule-hard: #454542;
+  --accent: #e08a5c; --accent-soft: #3a2f28;
+}
+
+/* Chart series colours are NOT part of the voice. They are the one palette a
+   report must not re-pick: the order is what keeps adjacent series apart under
+   colour blindness, and it was validated with a tool rather than an eye. Use
+   them in order, never cycle past --c6. */
+:root {
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a;
+  --c4: #eda100; --c5: #e87ba4; --c6: #008300;
+  --good: #0ca30c; --warn: #fab219; --critical: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --c1: #3987e5; --c2: #d95926; --c3: #199e70;
+    --c4: #c98500; --c5: #d55181; --c6: #008300;
+  }
+}
+:root[data-theme="dark"] {
+  --c1: #3987e5; --c2: #d95926; --c3: #199e70;
+  --c4: #c98500; --c5: #d55181; --c6: #008300;
+}
+
+/* ── §2 Base & readability ───────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--fs-body)/var(--lh-body) var(--sans);
+  overflow-wrap: break-word;
+  line-break: strict;
+  -webkit-text-size-adjust: 100%;
+  /* Progressive: tightens CJK punctuation where the browser supports it. */
+  text-spacing-trim: trim-start;
+}
+
+p { text-wrap: pretty; }
+h1, h2, h3, h4, .display { text-wrap: balance; }
+
+img, svg, video, canvas { max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: from-font; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px;
+}
+::selection { background: var(--accent-soft); }
+
+/* ── §3 Layout ───────────────────────────────────────────────────────────── */
+
+.report {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(2rem, 1.2rem + 3.5vw, 5rem) clamp(1.15rem, .7rem + 2.4vw, 2.5rem) 6rem;
+}
+.report > * { max-width: var(--measure); }
+/* Figures, tables and full-width devices opt out of the prose measure. A
+   <section> or <article> is a pass-through: it must not inherit the measure,
+   or every table inside it is trapped at 34em — so the prose cap is re-applied
+   to its children instead. */
+.report :is(figure, .table-scroll, .wide, hr, .tiles, .cols, .banner) { max-width: none; }
+.report > :is(section, article) { max-width: none; }
+.report > :is(section, article) > * { max-width: var(--measure); }
+.report > :is(section, article) > :is(figure, .table-scroll, .wide, hr, .tiles, .cols, .banner) { max-width: none; }
+/* Grid items get min-width: 0 so one unbreakable string cannot widen the track.
+   Any grid you write yourself needs the same — see STYLE.md. */
+.cols > *, .tiles > * { min-width: 0; }
+.cols  { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.tiles { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin-block: var(--sp-5); }
+.card  { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--sp-5); }
+
+/* The text column stays narrow; the wide devices breathe out into the gutter.
+   Tables get this by default — a table trapped at the prose measure is the
+   single most common way a report becomes unusable on a desktop. .wide opts
+   anything else in (a tile row, a chart, a figure).
+
+   It widens by whatever gutter actually exists and no more, so it can never
+   push the page sideways — which the obvious `width + 50% margin` breakout
+   does the moment its percentage resolves against the wrong box.
+   Declared last on purpose: any component using the `margin` shorthand would
+   otherwise zero out the inline margins this depends on. */
+.wide, .table-scroll { margin-inline: calc(-1 * var(--bleed)); }
+
+/* ── §4 Structure & editorial devices ────────────────────────────────────── */
+
+/* The headline. .display is the one oversized thing in the document; a
+   coloured <em> inside it is the report's signature — use it once. */
+.display {
+  font-family: var(--disp);
+  font-size: var(--fs-display);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  font-weight: 700;
+  margin: 0 0 var(--sp-4);
+}
+.display em { font-style: normal; color: var(--accent); }
+
+h1, h2, h3 { font-family: var(--disp); line-height: 1.25; letter-spacing: -.012em; margin: 0; font-weight: 680; }
+h1 { font-size: var(--fs-1); }
+h2 { font-size: var(--fs-2); margin: var(--sp-7) 0 var(--sp-4); }
+h3 { font-size: var(--fs-3); margin: var(--sp-5) 0 var(--sp-2); }
+h2 + h3 { margin-top: var(--sp-4); }
+p, ul, ol { margin: 0 0 var(--sp-4); }
+li + li { margin-top: var(--sp-2); }
+
+/* The signpost. Mono, letterspaced, small — it gives a document a spine:
+   序幕 · PROLOGUE / 01 · VOCABULARY / 第一幕 · 1973 */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex; align-items: center; gap: var(--sp-3);
+  margin: var(--sp-7) 0 var(--sp-2);
+}
+.eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.eyebrow + h2 { margin-top: 0; }
+
+.lede { font-size: 1.15em; line-height: 1.7; color: var(--ink-2); }
+.byline { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .06em; color: var(--mist); }
+
+/* A sentence worth stopping on. Not a highlighter pen on a whole paragraph. */
+.mark { background: var(--accent-soft); box-shadow: 0 0 0 .18em var(--accent-soft); border-radius: 2px; }
+
+/* An inverted label that interrupts the column: 接回 VOL.1 */
+.chip {
+  display: inline-block; background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em;
+  padding: .2em .55em; border-radius: 3px; vertical-align: .08em;
+}
+.chip.soft { background: var(--accent-soft); color: var(--ink-2); }
+
+/* A line pulled out of the argument, set large. Never a repeat of the lede. */
+.pull {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem);
+  line-height: 1.5; color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding: var(--sp-2) 0 var(--sp-2) var(--sp-5);
+  margin-block: var(--sp-6);
+}
+
+blockquote { margin-block: var(--sp-5); padding-left: var(--sp-5); border-left: 2px solid var(--rule-hard); color: var(--ink-2); }
+.note { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--card); padding: var(--sp-5); margin-block: var(--sp-6); }
+.note > :last-child { margin-bottom: 0; }
+.note .head { font-weight: 680; margin-bottom: var(--sp-2); }
+.note.good { border-left-color: var(--good); }
+.note.warn { border-left-color: var(--warn); }
+.note.critical { border-left-color: var(--critical); }
+
+code, kbd, samp { font-family: var(--mono); font-size: .88em; }
+/* A URL or a scope string inside <code> has no break opportunity, so it becomes
+   the min-content width of everything containing it. Inside a grid track — whose
+   default min-width is auto, i.e. min-content — that one string widens the track
+   past the viewport and the whole page scrolls sideways. Breaking it here fixes
+   the cause; see also the note on custom grids in STYLE.md. */
+:not(pre) > code {
+  background: var(--accent-soft); padding: .12em .4em; border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: var(--card); border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent); border-radius: var(--radius);
+  padding: var(--sp-5); overflow-x: auto;
+  font-size: var(--fs-sm); line-height: 1.7;
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin-block: var(--sp-7); }
+
+/* ── §5 Figures, charts, tables ──────────────────────────────────────────── */
+
+.stat { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); }
+.stat .label { font-size: var(--fs-xs); color: var(--mist); margin: 0 0 var(--sp-1); }
+.stat .value { font-family: var(--disp); font-size: 1.75rem; font-weight: 680; line-height: 1.15; letter-spacing: -.02em; }
+.stat .delta { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-1); display: flex; align-items: center; gap: .3em; }
+.delta.up::before   { content: "▲"; font-size: .8em; color: var(--good); }
+.delta.down::before { content: "▼"; font-size: .8em; color: var(--critical); }
+
+/* At most one per report. */
+.hero { font-family: var(--disp); font-size: clamp(3rem, 2rem + 4vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; margin: var(--sp-2) 0; }
+
+figure { margin-block: var(--sp-6); }
+figure > .title { font-family: var(--disp); font-size: var(--fs-3); font-weight: 680; margin: 0 0 var(--sp-1); }
+figure > .subtitle, figure > figcaption { font-size: var(--fs-sm); color: var(--mist); }
+figure > .subtitle { margin: 0 0 var(--sp-4); }
+figure > figcaption { margin-top: var(--sp-3); }
+
+/* A viewBox scales the TEXT too: let a chart shrink freely to a 375px screen
+   and its 12px labels render at 6px. So the rendered width is bounded and the
+   chart scrolls in its own box below the floor, like a wide table.
+   Author charts on a 640-unit viewBox with font-size 12. */
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; height: auto; width: 100%; min-width: 34rem; max-width: 44rem; overflow: visible; }
+.chart .grid  { stroke: var(--rule); stroke-width: 1; }
+.chart .axis  { fill: var(--mist); font-size: 12px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.chart .label { fill: var(--ink-2); font-size: 12px; font-family: var(--sans); }
+.chart .line  { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot   { stroke: var(--card); stroke-width: 2; }
+.chart .bar   { rx: 4; }
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: var(--fs-sm); color: var(--ink-2); margin-top: var(--sp-3); }
+.legend .key { display: inline-flex; align-items: center; gap: .45em; }
+.legend .swatch { width: .7em; height: .7em; border-radius: 2px; flex: none; }
+
+.datatable > summary {
+  cursor: pointer; font-size: var(--fs-sm); color: var(--mist);
+  padding: var(--sp-2) 0; min-height: 44px;
+  display: flex; align-items: center; gap: .4em; list-style: none;
+}
+.datatable > summary::-webkit-details-marker { display: none; }
+.datatable > summary::before { content: "▸"; transition: transform var(--dur-fast) var(--ease-out); }
+.datatable[open] > summary::before { transform: rotate(90deg); }
+
+/* Every table lives in this wrapper: it scrolls itself instead of widening
+   the page. On a desktop it should never need to — cells wrap and the wrapper
+   widens into the gutter. On a phone a table with real columns still has to
+   scroll, and that is the correct trade: a model number broken across three
+   lines is worse than a swipe. `overscroll-behavior-inline` keeps that swipe
+   inside the table instead of dragging the page or triggering back-navigation. */
+.table-scroll { overflow-x: auto; overscroll-behavior-inline: contain; margin-block: var(--sp-5); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+
+/* Phone: the first column is the row's label — pin it, so what you are reading
+   the specs OF stays on screen while you swipe through them, and the shadow at
+   its edge says there is more to the right. Add .plain to opt a table out (a
+   two-column table, or one whose first column is not a label). Semantics are
+   untouched: nothing here changes `display`, so the table is still a table to
+   a screen reader. */
+@media (max-width: 40rem) {
+  .table-scroll:not(.plain) :is(th, td):first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--card);
+    box-shadow: 1px 0 0 var(--rule), 7px 0 7px -7px rgb(0 0 0 / .22);
+  }
+  .table-scroll:not(.plain) th:first-child { z-index: 2; }
+}
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 620; color: var(--ink-2); background: var(--card); position: sticky; top: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Cells wrap by default: nowrap makes a table's min-content width the sum of
+   every cell's longest unbroken line, which is what forces the horizontal
+   scroll. Opt individual cells out — a model number, a date, a figure — with
+   .nowrap. (`.wrap` is the old opt-in, kept so it stays a no-op.) */
+.nowrap, td.nowrap, th.nowrap { white-space: nowrap; }
+td.wrap { white-space: normal; }
+/* A mono sub-label under a term, the way a glossary sets it. */
+td .sub { display: block; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em; color: var(--mist); text-transform: uppercase; margin-top: .15em; }
+
+/* ── §6 Motion ───────────────────────────────────────────────────────────────
+ *
+ * A report is read, not operated, so motion here has exactly one job: mark
+ * arrival. Entrances only, on the reader's own scroll, and only for elements
+ * that carry a beat — a section opening, a figure, a pulled line. Never on
+ * body paragraphs, and never anything that has to finish before the reader
+ * can read.
+ *
+ * All of it is progressive: without scroll-driven animation support every
+ * element is simply already visible. Nothing is gated behind motion.
+ */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes reveal-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    /* Group entrance: 30–80ms between items reads as one gesture. Longer
+       feels slow, and it is decorative — nothing waits for it. */
+    .stagger > * { animation: reveal-in var(--dur-slow) var(--ease-out) both; }
+    .stagger > :nth-child(2) { animation-delay: 60ms; }
+    .stagger > :nth-child(3) { animation-delay: 120ms; }
+    .stagger > :nth-child(4) { animation-delay: 180ms; }
+    .stagger > :nth-child(n+5) { animation-delay: 240ms; }
+  }
+}
+
+/* The theme toggle: one fixed button that flips data-theme on <html>. It exists
+   because a reader whose every device is dark can otherwise never see the light
+   palette a report designed — and vice versa. State lives in a variable (storage
+   APIs throw in the sandbox), so it resets on reload; that is the correct trade.
+   Until the reader clicks, <html> stays un-stamped and the page follows the
+   system. Markup and the five-line script are in STYLE.md, floor item 5. */
+.theme-toggle {
+  position: fixed; top: 1rem; right: 1rem; z-index: 20;
+  min-height: 44px; padding: .4rem .85rem;
+  background: var(--card); color: var(--ink-2);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  font: var(--fs-xs)/1 var(--mono); letter-spacing: .06em; cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--ink); }
+@media (max-width: 40rem) { .theme-toggle { top: auto; bottom: 1rem; } }
+
+/* Reading progress, drawn by the scroll position itself — no JS, no listener. */
+.progress {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 10;
+  background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .progress { animation: progress linear both; animation-timeline: scroll(root block); }
+  @keyframes progress { to { transform: scaleX(1); } }
+}
+@media (prefers-reduced-motion: reduce) { .progress { display: none; } }
+
+/* Pressable things acknowledge the press. Hover motion is gated — a touch
+   device fires :hover on tap and the animation reads as a glitch. */
+@media (hover: hover) and (pointer: fine) {
+  a[href], .chip, summary { transition: color var(--dur-fast) var(--ease-out); }
+}
+button:active, summary:active { transform: scale(.98); }
+button, summary { transition: transform var(--dur-fast) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Gentler, not zero: colour and opacity stay, movement goes. */
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* ── §7 Print & forced colours ───────────────────────────────────────────── */
+
+@media print {
+  :root { --paper: #fff; --card: #fff; --ink: #000; --ink-2: #333; --mist: #555; --rule: #ccc; }
+  .report { max-width: none; padding: 0; }
+  .report > * { max-width: none; }
+  .progress, .theme-toggle, .datatable > summary { display: none; }
+  .datatable { display: block; }
+  /* A scroll-driven entrance never runs on paper — without this, everything
+     marked .reveal prints as blank space. Content is never gated behind
+     motion; this is the rule that keeps that true. */
+  .reveal, .stagger > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  figure, .card, .stat, .table-scroll, .note, pre { break-inside: avoid; }
+  h2, h3, .eyebrow { break-after: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; }
+}
+
+@media (forced-colors: active) {
+  .card, .stat, .table-scroll, .note, pre, .chip { border: 1px solid CanvasText; }
+  .mark { background: Mark; color: MarkText; box-shadow: none; }
+}
+
+</style>
+<style>
+/* REGISTER:  抄表 — 每一家的錶拿來收自己的錢可以，拿來互相比還不行。把 2026 年拿 token 度數做的七件事分成算帳和比較兩欄。
+   REFERENCE: 1990 年代台灣自來水的水費通知單 — 上期指針／本期指針／用水度數三欄、抄表日戳、淡藍色底紋，背面一小段「對水表準確度有疑義得申請檢驗」的說明。
+   PAPER:     水費單的淡藍底紋，hsl(202 48% 93%)。色相落在 190–230 是因為那張單子本來就是藍的；飽和度拉到 48%，不是中性灰。深色是複寫紙本身的藍紫黑，不是反相。
+   VOICE:     指針欄的等寬數字與格線；複寫紙留底的藍紫只給路標、連結與標題裡那個字；推算、自算、未驗沿用分層讀法的蓋章式標籤；判讀框和事實分開。
+   NOT:       選購指南或政策白皮書。沒有建議誰該怎麼管，沒有哪一家比較可信的排名。
+   RECENT:    paper 138° 32° 52° · accent 40° 8° 222°（讀 repo archive 的 git 歷史，不含 CLI 直推的報告）— 202° 與 262° 都離得夠遠。
+              同系列：沒有匯率 76°／224°、番外一 350°／158°、番外二 24°／325°，也錯開了。 */
+:root {
+  --paper: hsl(202 48% 93%);
+  --card: hsl(202 60% 97%);
+  --ink: hsl(222 30% 13%);
+  --ink-2: hsl(222 14% 30%);
+  --mist: hsl(215 10% 38%);
+  --rule: hsl(202 36% 82%);
+  --rule-hard: hsl(202 24% 62%);
+  --accent: hsl(262 44% 36%);          /* 複寫紙留底的藍紫 */
+  --accent-soft: hsl(262 50% 91%);
+  --disp: "IBM Plex Sans Condensed", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --serif: "Songti TC", "PMingLiU", "Noto Serif TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "Courier New", ui-monospace, Menlo, monospace;
+  --radius: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --paper: hsl(232 26% 10%); --card: hsl(232 22% 14%);
+    --ink: hsl(202 36% 92%); --ink-2: hsl(202 16% 76%); --mist: hsl(202 10% 62%);
+    --rule: hsl(232 18% 22%); --rule-hard: hsl(232 14% 36%);
+    --accent: hsl(262 70% 82%); --accent-soft: hsl(262 30% 24%);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: hsl(232 26% 10%); --card: hsl(232 22% 14%);
+  --ink: hsl(202 36% 92%); --ink-2: hsl(202 16% 76%); --mist: hsl(202 10% 62%);
+  --rule: hsl(232 18% 22%); --rule-hard: hsl(232 14% 36%);
+  --accent: hsl(262 70% 82%); --accent-soft: hsl(262 30% 24%);
+}
+
+pre { font-family: var(--mono); }
+.display { font-weight: 900; letter-spacing: -.02em; }
+.display .nb { display: inline-block; }
+h2 { font-weight: 900; letter-spacing: -.01em; }
+h3 { font-weight: 700; margin-top: var(--sp-6); }
+.eyebrow + h3 { margin-top: var(--sp-2); }
+.pull { font-weight: 700; }
+.note .head { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .12em; color: var(--accent); }
+td .sub { display: block; }
+td.num, th.num { font-family: var(--mono); }
+
+/* 抄表紀錄：開頭那張用途表，框線學水費單的指針欄 */
+.meter { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); }
+.meter-top { display: flex; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; padding: .5rem var(--sp-4); border-bottom: 2px solid var(--ink); font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .1em; color: var(--mist); }
+.meter .table-scroll { margin: 0; border: 0; border-radius: 0; background: transparent; max-width: none; }
+.meter figcaption { margin: 0; padding: .7rem var(--sp-4); border-top: 2px solid var(--ink); }
+
+/* 蓋章式標籤：推算、自算、未驗（沿用分層讀法） */
+.stamp { font-family: var(--mono); font-size: .68em; font-weight: 600; letter-spacing: .1em; border: 1.5px solid currentColor; border-radius: 2px; padding: 0 .35em; margin: 0 .15em; vertical-align: .12em; white-space: nowrap; color: var(--ink-2); }
+.stamp.unv { border-style: double; border-width: 3px; }
+.stamp.own { color: var(--accent); }
+sup.ref { font-family: var(--mono); font-size: .66em; line-height: 0; color: var(--mist); }
+sup.ref a { text-decoration: none; }
+
+/* 判讀：和事實分開放 */
+.verdict { border: 2px solid var(--accent); border-radius: var(--radius); padding: var(--sp-4) var(--sp-5); margin: var(--sp-5) 0; background: var(--card); }
+.verdict .head { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .14em; color: var(--accent); margin: 0 0 var(--sp-2); }
+.verdict p:last-child { margin-bottom: 0; }
+
+/* 時間軸：三條線，圓點編號 */
+.chart .lane { fill: var(--ink-2); font-size: 12px; font-family: var(--sans); font-weight: 700; }
+.chart .num { fill: var(--ink); font-size: 12px; font-family: var(--mono); }
+.keylist { font-size: var(--fs-sm); line-height: 1.7; padding-left: 2.2em; columns: 2; column-gap: var(--sp-5); }
+.keylist li { break-inside: avoid; }
+@media (max-width: 46rem) { .keylist { columns: 1; } }
+
+caption { caption-side: top; text-align: left; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .1em; color: var(--mist); padding: .65rem .9rem; border-bottom: 1px solid var(--rule); }
+.reflist, .plainlist { font-size: var(--fs-sm); line-height: 1.7; padding-left: 2.2em; }
+.reflist li { overflow-wrap: anywhere; }
+.reflist .lv { font-family: var(--mono); font-size: .78em; letter-spacing: .06em; color: var(--accent); margin-left: .3em; white-space: nowrap; }
+.reflist a { font-family: var(--mono); font-size: .82em; }
+.colophon { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .06em; color: var(--mist); border-top: 1px solid var(--rule); padding-top: var(--sp-4); margin-top: var(--sp-6); }
+/* 多欄表在手機上橫向捲，不把欄擠成一字一行 */
+.table-scroll table.c3 { min-width: 30rem; }
+.table-scroll table.c4 { min-width: 38rem; }
+.table-scroll table.c5 { min-width: 46rem; }
+
+</style>
+<body>
+<div class="progress"></div>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">theme · auto</button>
+
+<main class="report">
+
+<p class="eyebrow">沒有匯率 · 續篇 · 2026-12</p>
+<h1 class="display"><span class="nb">錶還沒<em>校</em>，</span><span class="nb">度數已經加在一起</span></h1>
+<p class="lede">token 拿來收錢沒有問題，每一家照自己的錶算自己的帳。問題出在拿來比。同一段文字，各家切出的 token 數不一樣，同一家換了分詞器也不一樣。2026 年有一本書把 token 跟蒲式耳、千瓦時並列，作者受訪時承認它還沒有標準化。同一年，已經有人把不同錶的度數加成一個總數、排成名次、列進授信評估。</p>
+<p class="byline">資料截至 2026-12-02 · v0.2.1 · 上一篇《<a href="https://imitator.ai-apps.work/r/no-exchange-rate">沒有匯率</a>》 · 對讀《<a href="https://imitator.ai-apps.work/r/who-is-using-micro">月租沒變，單價在改</a>》</p>
+
+<div class="note">
+<p class="head">先講清楚的四件事</p>
+<p>本文由 Claude（Anthropic 開發的 AI）撰寫。項 03 換分詞器的例子是 Anthropic。本文只排文件與量測，中立性仍應打折閱讀。</p>
+<p>起點是《Token經濟》這本書。本文沒有讀到全書，只讀到導言、作者的三篇訪談與文章、兩篇書評和一篇轉述。凡是說「書裡」的地方，都以這些公開文字為限。</p>
+<p>每個數字後面的編號連到文末出處，並標來源等級：揭露 ＞ 論文 ＞ 調查 ＞ 分析師 ＞ 轉述 ＞ 評論與部落格。另外有三種章。<span class="stamp est">推算</span>是別人估的，有假設。<span class="stamp own">自算</span>是本文拿別人的數字做的加減乘除。<span class="stamp unv">未驗</span>是查不到一手出處，或沒有人實測。蓋了章的全部列在項 09。</p>
+<p>這是第二版。第一版的立論把兩件事混在一起，還有一處寫錯。這一版只主張一件事：token 當計費單位成立，當度量衡還不成立。本文沒有主張這本書錯了，也沒有主張任何廠商多收。改了哪些地方列在文末。</p>
+</div>
+
+<figure class="meter wide reveal" aria-label="token 的度數被拿去做的七件事，哪幾件成立">
+<div class="meter-top"><span>抄表紀錄 · TOKEN · 2026</span><span>算帳一欄，比較一欄</span></div>
+<div class="table-scroll">
+<table class="c4">
+<thead><tr><th>度數拿去做什麼</th><th class="nowrap">算帳還是比較</th><th class="nowrap">成不成立</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>單一廠商內計費</td><td class="nowrap">算帳</td><td class="nowrap">成立</td><td>輸入數得到，推理那一段只有賣方的回報。項 04</td></tr>
+<tr><td>按購買金額補貼</td><td class="nowrap">算帳</td><td class="nowrap">成立</td><td>上限綁的是買方付了多少錢。項 05</td></tr>
+<tr><td>跨廠商比每百萬 token 的單價</td><td class="nowrap">比較</td><td class="nowrap">不成立</td><td>同一段字，各家切出的 token 數差到七成。項 03</td></tr>
+<tr><td>加總與排名<span class="sub">全國日均呼叫量、用量排行、績效</span></td><td class="nowrap">比較</td><td class="nowrap">不成立</td><td>加的是不同分詞器的 token。項 05</td></tr>
+<tr><td>授信參考</td><td class="nowrap">比較</td><td class="nowrap">不成立</td><td>銀行自己也說額度不照用量給。項 05</td></tr>
+<tr><td>期貨標的</td><td class="nowrap">比較</td><td class="nowrap">還沒人做成</td><td>上海只有一則報導，芝加哥掛的是 GPU 小時。項 06</td></tr>
+<tr><td>統一帳單格式</td><td class="nowrap">比較</td><td class="nowrap">只做了一半</td><td>欄位統一了，各家的 token 還是各家的。項 06</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>「加總與排名」那一列是本文的推論，依據在項 03 與項 05。其餘各列的出處在所標的項次。</figcaption>
+</figure>
+
+<section id="i01">
+<p class="eyebrow reveal">項 01 · 這只錶的說明書</p>
+<h2>書把它跟蒲式耳並列，作者說它還沒標準化</h2>
+
+<p>《Token經濟》由騰訊研究院的白惠天、袁曉輝、司曉合著，2026 年 8 月中信出版。導言的第一個論點是用計量單位辨認產業革命：蒲式耳之於糧食，桶之於石油，千瓦時之於電力，位元之於資訊，然後是 token。導言寫，「一旦某種模糊的產出被標準化度量」，定價、交易、競爭和制度就會跟著出現。<sup class="ref">[<a href="#ref-1">1</a>]</sup></p>
+
+<p>導言自己也畫了界線。糧食和原油的品質在生產端就量得出來，token 的價值要看拿去做什麼，而且呼叫完成之後才知道，事前沒辦法分級。作者說全書的框架還很初步。<sup class="ref">[<a href="#ref-1">1</a>]</sup></p>
+
+<p>書出版之後，作者在訪談裡退得更多。有記者問，不同模型的能力和分詞方式都不同，token 真的能當通用單位嗎。白惠天答：「現在的 Token 確實是非標準化的。」她接著說，同一家廠商只要換分詞器，標準就可能變。<sup class="ref">[<a href="#ref-2">2</a>]</sup> 另一場訪談裡，她把按 token 付費稱為短期的變現方式，判斷之後會走向為結果付費。<sup class="ref">[<a href="#ref-3">3</a>]</sup> 她在《光明日報》的文章裡寫，token 並不等同於智慧本身。<sup class="ref">[<a href="#ref-4">4</a>]</sup></p>
+
+<p>外面的批評跟這幾句話差不多。澎湃新聞的書評說，這本書的風險是把產業的水錶當成貨幣；同一句話在不同模型裡會切成不同數量的 token，連一份的定義都不統一。<sup class="ref">[<a href="#ref-5">5</a>]</sup></p>
+
+<div class="verdict">
+<p class="head">判讀</p>
+<p>最重的批評作者本人都講過，所以這篇不檢驗這本書。要分開的是一個單位的兩種用法。當計費單位，只要買賣雙方對同一張帳單認帳就夠了。當度量衡，要能跨賣方、跨時間比，一份在哪裡都是一份。導言那句話裡的「標準化」指的是後一種。下面幾項把 2026 年拿 token 做的事，一件一件分到這兩欄。</p>
+</div>
+</section>
+
+<section id="i02">
+<p class="eyebrow reveal">項 02 · 前兩只錶</p>
+<h2>蒲式耳和電報的字，都是先收錢，後來才能比</h2>
+
+<p>先看書裡舉的蒲式耳。芝加哥期貨交易所 1848 年成立，到 1850 年代中，會員還在爭一蒲式耳該算 56 磅還是 60 磅。那時買賣穀物要一批一批驗貨，不然就只能相信賣方，後者常常鬧上法院。交易所到 1856 年才往統一規格跨出一大步。<sup class="ref">[<a href="#ref-6">6</a>]</sup> 聯邦層級的統一分級要等到 1916 年的《穀物標準法》。<sup class="ref">[<a href="#ref-7">7</a>]</sup> 中間隔了 60 年。<span class="stamp own">自算</span></p>
+
+<p>書裡沒舉、但更像 token 的是電報。電報按字計費，於是什麼算一個字就成了錢的問題。1903 年倫敦的國際電報會議規定，不超過 10 個字母、唸得出來的字母組算一個字。<sup class="ref">[<a href="#ref-8">8</a>]</sup> 發報的人很快找到漏洞：電碼本改用 5 個字母一組，兩組接起來正好 10 個字母，付一個字的錢發兩個字。訂規則的人沒料到這一手。<sup class="ref">[<a href="#ref-9">9</a>]</sup> 1932 年馬德里的規則把碼字上限砍成 5 個字母，混用時明語也按 5 個字母折一個字。<sup class="ref">[<a href="#ref-10">10</a>、<a href="#ref-11">11</a>]</sup></p>
+
+<div class="table-scroll">
+<table class="c4">
+<caption>三只錶：誰定義「一個」</caption>
+<thead><tr><th>單位</th><th>量的是什麼</th><th>誰定義「一個」</th><th>現在能不能跨賣方比</th></tr></thead>
+<tbody>
+<tr><td>蒲式耳<span class="sub">穀物</span></td><td>體積，後來折成磅數</td><td>交易所，60 年後是聯邦法律</td><td>能</td></tr>
+<tr><td>電報的字<span class="sub">通訊</span></td><td>語言片段</td><td>國際電報會議，改過不只一次</td><td>規則寫死之後能</td></tr>
+<tr><td>token<span class="sub">模型服務</span></td><td>語言片段</td><td>每一家廠商各自的分詞器</td><td>不能，沒有換算</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="verdict">
+<p class="head">判讀</p>
+<p>兩個前例都是先當計費單位用了很久，後來才變成能跨賣方比的單位。中間那一步都不是賣方自己走的，蒲式耳靠交易所和聯邦法律，電報靠國際會議。電報那一例跟 token 最像，計費單位都是語言片段，「一個」的邊界要靠規則寫死。照這個順序看，token 現在在前一段。</p>
+</div>
+</section>
+
+<section id="i03">
+<p class="eyebrow reveal">項 03 · 每一只錶不一樣</p>
+<h2>同一段字，換一家多七成，換一版多三成</h2>
+
+<p>2026 年 4 月，Anthropic 推出 Opus 4.7，牌價跟前一版相同，每百萬 token 輸入 5 美元、輸出 25 美元。文件裡有一句話：新版用了更新過的分詞器，同一段輸入對應的 token 大約是原來的 1.0 到 1.35 倍，看內容類型而定。<sup class="ref">[<a href="#ref-12">12</a>]</sup> 6 月底 Sonnet 5 上線時，同樣的說明又出現一次。<sup class="ref">[<a href="#ref-13">13</a>]</sup></p>
+
+<p>外面的人量到的比官方上限高一點。Simon Willison 拿一份系統提示詞去數，是 1.46 倍。<sup class="ref">[<a href="#ref-12">12</a>]</sup> OpenRouter 用自己平台的流量算，一萬 token 以上的 prompt 多 32% 到 34%，短的多 42% 到 45%。它也指出快取吸收了一大部分，因為快取命中的 token 只收一成的價錢。<sup class="ref">[<a href="#ref-14">14</a>]</sup></p>
+
+<p>跨廠商的差距更大。Playcode 拿同一個 2,888 字元的 TypeScript 檔去數，Claude 新分詞器切出的 token 是 GPT-5.x 的 1.73 倍。它據此估算，Opus 4.8 牌價寫的 5 美元和 25 美元，要跟 GPT 放在同一個基準上比，相當於 7.5 美元和 37.5 美元。<sup class="ref">[<a href="#ref-13">13</a>]</sup> <span class="stamp est">推算</span></p>
+
+<figure class="wide reveal">
+<p class="title">同一段文字，換分詞器之後是原來的幾倍</p>
+<p class="subtitle">1.0 是換之前。各家量的內容不同，不能互相比大小。</p>
+<div class="chart"><svg viewBox="0 0 640 262" role="img" aria-label="同一段文字換分詞器後的 token 倍數，數值見下方表格"><line class="grid" x1="236.0" y1="24" x2="236.0" y2="248"/><text class="axis" x="236.0" y="18" text-anchor="middle">0</text><line class="grid" x1="328.5" y1="24" x2="328.5" y2="248"/><text class="axis" x="328.5" y="18" text-anchor="middle">0.5</text><line class="grid" x1="421.0" y1="24" x2="421.0" y2="248"/><text class="axis" x="421.0" y="18" text-anchor="middle">1.0 換之前</text><line class="grid" x1="513.5" y1="24" x2="513.5" y2="248"/><text class="axis" x="513.5" y="18" text-anchor="middle">1.5</text><line class="grid" x1="606.0" y1="24" x2="606.0" y2="248"/><text class="axis" x="606.0" y="18" text-anchor="middle">2</text><text class="label" x="228" y="43" text-anchor="end">Anthropic 文件的上限</text><rect class="bar" x="236.0" y="30" width="249.8" height="16" rx="4" fill="var(--c1)"/><text class="label" x="491.8" y="43">1.35</text><text class="label" x="228" y="70" text-anchor="end">Playcode：對 Claude 舊分詞器</text><rect class="bar" x="236.0" y="57" width="244.2" height="16" rx="4" fill="var(--c1)"/><text class="label" x="228" y="97" text-anchor="end">ClaudeCodeCamp：七類檔案平均</text><rect class="bar" x="236.0" y="84" width="245.1" height="16" rx="4" fill="var(--c1)"/><text class="label" x="228" y="124" text-anchor="end">OpenRouter：一萬 token 以上</text><rect class="bar" x="236.0" y="111" width="246.1" height="16" rx="4" fill="var(--c1)"/><text class="label" x="228" y="151" text-anchor="end">OpenRouter：短 prompt</text><rect class="bar" x="236.0" y="138" width="265.5" height="16" rx="4" fill="var(--c1)"/><text class="label" x="228" y="178" text-anchor="end">Willison：系統提示詞</text><rect class="bar" x="236.0" y="165" width="270.1" height="16" rx="4" fill="var(--c1)"/><text class="label" x="228" y="205" text-anchor="end">Finout：企業 prompt 平均</text><rect class="bar" x="236.0" y="192" width="271.9" height="16" rx="4" fill="var(--c1)"/><text class="label" x="228" y="232" text-anchor="end">Playcode：對 GPT-5.x</text><rect class="bar" x="236.0" y="219" width="320.0" height="16" rx="4" fill="var(--c2)"/><text class="label" x="562.0" y="232">1.73</text></svg></div>
+<div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>同一家的新舊分詞器</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>跨廠商（對 GPT-5.x）</span></div>
+<details class="datatable"><summary>這張圖的數字</summary>
+<div class="table-scroll plain">
+<table class="c3">
+<thead><tr><th>誰量的</th><th>量什麼</th><th class="num">倍數</th></tr></thead>
+<tbody>
+<tr><td>Anthropic 文件</td><td>官方說明的上限</td><td class="num nowrap">1.0–1.35 <sup class="ref">[<a href="#ref-12">12</a>]</sup></td></tr>
+<tr><td>Playcode</td><td>TypeScript 檔，對 Claude 舊分詞器</td><td class="num nowrap">1.32 <sup class="ref">[<a href="#ref-13">13</a>]</sup></td></tr>
+<tr><td>ClaudeCodeCamp</td><td>七類真實檔案的平均</td><td class="num nowrap">1.325 <sup class="ref">[<a href="#ref-15">15</a>]</sup></td></tr>
+<tr><td>OpenRouter</td><td>一萬 token 以上的 prompt</td><td class="num nowrap">1.32–1.34 <sup class="ref">[<a href="#ref-14">14</a>]</sup></td></tr>
+<tr><td>OpenRouter</td><td>短 prompt</td><td class="num nowrap">1.42–1.45 <sup class="ref">[<a href="#ref-14">14</a>]</sup></td></tr>
+<tr><td>Simon Willison</td><td>一份系統提示詞</td><td class="num nowrap">1.46 <sup class="ref">[<a href="#ref-12">12</a>]</sup></td></tr>
+<tr><td>Finout</td><td>企業 prompt 的平均</td><td class="num nowrap">1.47 <sup class="ref">[<a href="#ref-15">15</a>]</sup></td></tr>
+<tr><td>Playcode</td><td>同一個檔，對 GPT-5.x</td><td class="num nowrap">1.73 <sup class="ref">[<a href="#ref-13">13</a>]</sup></td></tr>
+</tbody>
+</table>
+</div>
+<p class="byline">ClaudeCodeCamp 與 Finout 兩筆讀自騰訊研究院〈Token 不經濟〉的轉引，本文沒有對到原始頁面。OpenRouter 兩筆畫的是區間中點。</p>
+</details>
+</figure>
+
+<p>換算這件事，市場上已經有人自己在做。OpenRouter 的文章提到它有自己的分詞器，數出來的通常比 Anthropic 原生的少。<sup class="ref">[<a href="#ref-14">14</a>]</sup> 那是一家中間商自己的口徑，沒有公開成共同的標準。寫這本書的機構也記了這件事，騰訊研究院 6 月底的〈Token 不經濟〉把分詞器黑箱列為成本上升的成因之一。<sup class="ref">[<a href="#ref-15">15</a>]</sup></p>
+
+<div class="verdict">
+<p class="head">判讀</p>
+<p>對單一買方來說，換分詞器是一次寫在文件裡的變相調價，帳單上看得到，算帳這一欄不受影響。受影響的是比較。每百萬 token 多少錢這個數字，跨廠商不能直接比，同一家的今年和去年也不能直接比。這裡沒有說廠商有意加價，Anthropic 的說法是新分詞器讓模型處理文字的效果更好。</p>
+</div>
+</section>
+
+<section id="i04">
+<p class="eyebrow reveal">項 04 · 哪一段數得到</p>
+<h2>輸入數得到，推理數不到</h2>
+
+<p>算帳這一欄成立到什麼程度，要看買方能不能自己把度數再數一次。分四段看。</p>
+
+<div class="table-scroll">
+<table class="c3">
+<caption>買方自己數得到哪一段</caption>
+<thead><tr><th class="nowrap">哪一段</th><th class="nowrap">數得到嗎</th><th>依據</th></tr></thead>
+<tbody>
+<tr><td class="nowrap">輸入</td><td class="nowrap">數得到</td><td>OpenAI 的分詞器是開源的，可以在自己的機器上數。<sup class="ref">[<a href="#ref-16">16</a>]</sup> Anthropic 有免費的計數端點，送出前就查得到，官方註明是估計值。<sup class="ref">[<a href="#ref-17">17</a>]</sup> Google 也有計數的呼叫。<sup class="ref">[<a href="#ref-18">18</a>]</sup></td></tr>
+<tr><td class="nowrap">看得到的輸出</td><td class="nowrap">大致數得到</td><td>拿回來的文字可以再數一次。有論文提醒，同一個字串不只一種切法，賣方回報的不一定是標準的那一種。<sup class="ref">[<a href="#ref-19">19</a>]</sup></td></tr>
+<tr><td class="nowrap">推理</td><td class="nowrap">數不到</td><td>推理的 token 照輸出的價錢收，買方多半只拿到摘要。一篇立場論文說，不少情況下帳單上九成以上的 token 沒有揭露，用量只有服務商自己回報。<sup class="ref">[<a href="#ref-20">20</a>]</sup></td></tr>
+<tr><td class="nowrap">快取命中</td><td class="nowrap">數不到</td><td>哪些算命中由賣方判定，打幾折各家不同。<sup class="ref">[<a href="#ref-21">21</a>]</sup></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>德國馬克斯普朗克軟體系統研究所的一篇論文把誘因算了出來。它證明，按 token 計價讓服務商有財務誘因多報 token，使用者沒辦法證明。論文的結論是，要拿掉這個誘因，價錢必須跟字元數成線性，也就是按字元計價。這篇是 ICML 2026 的口頭報告。<sup class="ref">[<a href="#ref-19">19</a>]</sup> 另一組人做了稽核工具，宣稱第三方可以偵測 token 數灌水，成功率最高 94.7%。<sup class="ref">[<a href="#ref-22">22</a>]</sup></p>
+
+<p>實際出包的紀錄，本文只找到一則使用者在 OpenAI 論壇的回報：某一次呼叫，帳單上的輸出 token 是推理加可見輸出的九倍上下。<sup class="ref">[<a href="#ref-23">23</a>]</sup> <span class="stamp unv">未驗</span></p>
+
+<div class="verdict">
+<p class="head">判讀</p>
+<p>算帳這一欄大致成立。輸入和看得到的輸出，買方數得到；推理和快取這兩段，買方只能信賣方的回報。論文證明的是賣方有誘因、買方難以舉證，沒有任何一篇證明哪一家真的多報。論壇那一則看起來是計數的程式錯誤，而且只有一個人的說法。第一版在這裡寫買方看不到分詞規則，那是錯的。</p>
+</div>
+</section>
+
+<figure class="wide reveal">
+<p class="title">2026 年，各地對這只錶做了什麼</p>
+<p class="subtitle">圓點上的編號對應下方清單。日期是公告、報導或發表的日期。</p>
+<div class="chart"><svg viewBox="0 0 640 244" role="img" aria-label="2026 年各地的事件時間軸，編號見下方清單"><line class="grid" x1="64.0" y1="20" x2="64.0" y2="234"/><text class="axis" x="87.3" y="14" text-anchor="middle">1 月</text><line class="grid" x1="110.7" y1="20" x2="110.7" y2="234"/><text class="axis" x="134.0" y="14" text-anchor="middle">2 月</text><line class="grid" x1="157.3" y1="20" x2="157.3" y2="234"/><text class="axis" x="180.7" y="14" text-anchor="middle">3 月</text><line class="grid" x1="204.0" y1="20" x2="204.0" y2="234"/><text class="axis" x="227.3" y="14" text-anchor="middle">4 月</text><line class="grid" x1="250.7" y1="20" x2="250.7" y2="234"/><text class="axis" x="274.0" y="14" text-anchor="middle">5 月</text><line class="grid" x1="297.3" y1="20" x2="297.3" y2="234"/><text class="axis" x="320.7" y="14" text-anchor="middle">6 月</text><line class="grid" x1="344.0" y1="20" x2="344.0" y2="234"/><text class="axis" x="367.3" y="14" text-anchor="middle">7 月</text><line class="grid" x1="390.7" y1="20" x2="390.7" y2="234"/><text class="axis" x="414.0" y="14" text-anchor="middle">8 月</text><line class="grid" x1="437.3" y1="20" x2="437.3" y2="234"/><text class="axis" x="460.7" y="14" text-anchor="middle">9 月</text><line class="grid" x1="484.0" y1="20" x2="484.0" y2="234"/><text class="axis" x="507.3" y="14" text-anchor="middle">10 月</text><line class="grid" x1="530.7" y1="20" x2="530.7" y2="234"/><text class="axis" x="554.0" y="14" text-anchor="middle">11 月</text><line class="grid" x1="577.3" y1="20" x2="577.3" y2="234"/><text class="axis" x="600.7" y="14" text-anchor="middle">12 月</text><line class="grid" x1="624.0" y1="20" x2="624.0" y2="234"/><line class="grid" x1="64" y1="58" x2="624" y2="58" style="stroke:var(--rule-hard)"/><text class="lane" x="54" y="62" text-anchor="end">中國</text><line class="grid" x1="64" y1="132" x2="624" y2="132" style="stroke:var(--rule-hard)"/><text class="lane" x="54" y="136" text-anchor="end">美國</text><line class="grid" x1="64" y1="206" x2="624" y2="206" style="stroke:var(--rule-hard)"/><text class="lane" x="54" y="210" text-anchor="end">歐洲</text><line class="grid" x1="191.0" y1="58" x2="191.0" y2="45" style="stroke:var(--rule-hard)"/><circle class="dot" cx="191.0" cy="45" r="5" fill="var(--c1)"/><text class="num" x="191.0" y="36" text-anchor="middle">1</text><line class="grid" x1="292.0" y1="58" x2="292.0" y2="45" style="stroke:var(--rule-hard)"/><circle class="dot" cx="292.0" cy="45" r="5" fill="var(--c1)"/><text class="num" x="292.0" y="36" text-anchor="middle">2</text><line class="grid" x1="293.5" y1="58" x2="293.5" y2="71" style="stroke:var(--rule-hard)"/><circle class="dot" cx="293.5" cy="71" r="5" fill="var(--c1)"/><text class="num" x="293.5" y="90" text-anchor="middle">3</text><line class="grid" x1="321.8" y1="58" x2="321.8" y2="45" style="stroke:var(--rule-hard)"/><circle class="dot" cx="321.8" cy="45" r="5" fill="var(--c1)"/><text class="num" x="321.8" y="36" text-anchor="middle">4</text><line class="grid" x1="388.4" y1="58" x2="388.4" y2="45" style="stroke:var(--rule-hard)"/><circle class="dot" cx="388.4" cy="45" r="5" fill="var(--c1)"/><text class="num" x="388.4" y="36" text-anchor="middle">5</text><line class="grid" x1="410.6" y1="58" x2="410.6" y2="45" style="stroke:var(--rule-hard)"/><circle class="dot" cx="410.6" cy="45" r="5" fill="var(--c1)"/><text class="num" x="410.6" y="36" text-anchor="middle">6</text><line class="grid" x1="452.6" y1="58" x2="452.6" y2="45" style="stroke:var(--rule-hard)"/><circle class="dot" cx="452.6" cy="45" r="5" fill="var(--c1)"/><text class="num" x="452.6" y="36" text-anchor="middle">7</text><line class="grid" x1="522.3" y1="58" x2="522.3" y2="45" style="stroke:var(--rule-hard)"/><circle class="dot" cx="522.3" cy="45" r="5" fill="var(--c1)"/><text class="num" x="522.3" y="36" text-anchor="middle">8</text><line class="grid" x1="525.3" y1="58" x2="525.3" y2="71" style="stroke:var(--rule-hard)"/><circle class="dot" cx="525.3" cy="71" r="5" fill="var(--c1)"/><text class="num" x="525.3" y="90" text-anchor="middle">9</text><line class="grid" x1="233.1" y1="132" x2="233.1" y2="119" style="stroke:var(--rule-hard)"/><circle class="dot" cx="233.1" cy="119" r="5" fill="var(--c1)"/><text class="num" x="233.1" y="110" text-anchor="middle">10</text><line class="grid" x1="267.5" y1="132" x2="267.5" y2="119" style="stroke:var(--rule-hard)"/><circle class="dot" cx="267.5" cy="119" r="5" fill="var(--c1)"/><text class="num" x="267.5" y="110" text-anchor="middle">11</text><line class="grid" x1="300.4" y1="132" x2="300.4" y2="119" style="stroke:var(--rule-hard)"/><circle class="dot" cx="300.4" cy="119" r="5" fill="var(--c1)"/><text class="num" x="300.4" y="110" text-anchor="middle">12</text><line class="grid" x1="395.3" y1="132" x2="395.3" y2="119" style="stroke:var(--rule-hard)"/><circle class="dot" cx="395.3" cy="119" r="5" fill="var(--c1)"/><text class="num" x="395.3" y="110" text-anchor="middle">13</text><line class="grid" x1="406.0" y1="132" x2="406.0" y2="145" style="stroke:var(--rule-hard)"/><circle class="dot" cx="406.0" cy="145" r="5" fill="var(--c1)"/><text class="num" x="406.0" y="164" text-anchor="middle">14</text><line class="grid" x1="580.4" y1="132" x2="580.4" y2="119" style="stroke:var(--rule-hard)"/><circle class="dot" cx="580.4" cy="119" r="5" fill="var(--c1)"/><text class="num" x="580.4" y="110" text-anchor="middle">15</text><line class="grid" x1="106.8" y1="206" x2="106.8" y2="193" style="stroke:var(--rule-hard)"/><circle class="dot" cx="106.8" cy="193" r="5" fill="var(--c1)"/><text class="num" x="106.8" y="184" text-anchor="middle">16</text><line class="grid" x1="300.4" y1="206" x2="300.4" y2="193" style="stroke:var(--rule-hard)"/><circle class="dot" cx="300.4" cy="193" r="5" fill="var(--c1)"/><text class="num" x="300.4" y="184" text-anchor="middle">17</text><line class="grid" x1="546.0" y1="206" x2="546.0" y2="193" style="stroke:var(--rule-hard)"/><circle class="dot" cx="546.0" cy="193" r="5" fill="var(--c1)"/><text class="num" x="546.0" y="184" text-anchor="middle">18</text></svg></div>
+<details class="datatable" open><summary>編號對照</summary>
+<ol class="keylist">
+<li>3/23 國家數據局把 Token 定名「詞元」，稱為結算單位 <sup class="ref">[<a href="#ref-24">24</a>]</sup></li>
+<li>5/28 兩部門印發人工智慧計量指引 <sup class="ref">[<a href="#ref-25">25</a>]</sup></li>
+<li>5/29 路透：上期所在設計詞元期貨 <sup class="ref">[<a href="#ref-26">26</a>]</sup></li>
+<li>6/17 詞元計量國標研討會 <sup class="ref">[<a href="#ref-27">27</a>]</sup> <span class="stamp unv">未驗</span></li>
+<li>7/30 廣東詞元交易和服務中心揭牌 <sup class="ref">[<a href="#ref-28">28</a>]</sup></li>
+<li>8/14 廣州海珠發布 Token 貸 <sup class="ref">[<a href="#ref-29">29</a>]</sup></li>
+<li>9/11 成都詞元券草案徵求意見 <sup class="ref">[<a href="#ref-30">30</a>]</sup></li>
+<li>10/26 發改委網站轉載國家信息中心官員的文章：三關未過 <sup class="ref">[<a href="#ref-21">21</a>]</sup></li>
+<li>10/28 北京徵集跨模型換算規則的標準需求 <sup class="ref">[<a href="#ref-31">31</a>]</sup></li>
+<li>4/20 Opus 4.7 新分詞器的實測發表 <sup class="ref">[<a href="#ref-12">12</a>]</sup></li>
+<li>5/12 CME 宣布要推算力期貨 <sup class="ref">[<a href="#ref-32">32</a>]</sup></li>
+<li>6/3 Linux Foundation 宣布籌設 Tokenomics Foundation <sup class="ref">[<a href="#ref-33">33</a>]</sup></li>
+<li>8/4 Tokenomics Foundation 成立 <sup class="ref">[<a href="#ref-34">34</a>]</sup></li>
+<li>8/11 CME 公告合約規格：730 GPU 小時 <sup class="ref">[<a href="#ref-35">35</a>]</sup></li>
+<li>12/3 FOCUS 1.5 預定批准 <sup class="ref">[<a href="#ref-36">36</a>]</sup> <span class="stamp unv">未驗</span></li>
+<li>1/29 馬普所論文第三版 <sup class="ref">[<a href="#ref-19">19</a>]</sup></li>
+<li>6/3 歐盟《雲端與 AI 發展法》草案 <sup class="ref">[<a href="#ref-37">37</a>]</sup></li>
+<li>11/11 歐盟《數位公平法》草案的報導 <sup class="ref">[<a href="#ref-38">38</a>]</sup></li>
+</ol>
+</details>
+</figure>
+
+<section id="i05">
+<p class="eyebrow reveal">項 05 · 中國</p>
+<h2>補貼是算帳，統計、排名和授信是拿來比</h2>
+
+<p>2026 年 3 月 23 日，國家數據局局長在中國發展高層論壇上把 Token 稱為「詞元」，並定義為結算單位。<sup class="ref">[<a href="#ref-24">24</a>]</sup> 5 月，市場監管總局和國家發改委印發人工智慧計量體系的指引，目標寫的是可測量、可比較、可追溯。<sup class="ref">[<a href="#ref-25">25</a>]</sup> 同一個月，國家數據局開了詞元經濟座談會，說詞元正成為 AI 服務的計量、結算與統計單位。<sup class="ref">[<a href="#ref-39">39</a>]</sup> 計量、結算、統計是三種用法，分開看。</p>
+
+<div class="table-scroll">
+<table class="c4">
+<caption>詞元的度數在中國被拿去做什麼</caption>
+<thead><tr><th class="nowrap">用途</th><th>例子</th><th>算的是什麼</th><th>哪一欄</th></tr></thead>
+<tbody>
+<tr><td class="nowrap">補貼</td><td>成都詞元券草案，9 月公開徵求意見 <sup class="ref">[<a href="#ref-30">30</a>]</sup><span class="sub">北京亦莊也按用量補貼，最高五成 <sup class="ref">[<a href="#ref-40">40</a>]</sup></span></td><td>成都：補貼不超過實際購買金額的 30%，小微企業 50%，單戶上限 200 萬元，全市每年不超過 1 億元</td><td>算帳。上限綁的是買方付了多少錢</td></tr>
+<tr><td class="nowrap">統計</td><td>日均呼叫量：2024 年初 1,000 億，2026 年 3 月超過 140 兆 <sup class="ref">[<a href="#ref-24">24</a>]</sup></td><td>全國所有模型的 token 相加</td><td>比較</td></tr>
+<tr><td class="nowrap">排名</td><td>用 OpenRouter 的週呼叫量比中美：3 月 16 日到 22 日那一週全球 20.4 兆，中國占 36%，並稱連續三週超越美國 <sup class="ref">[<a href="#ref-41">41</a>]</sup><span class="sub">有單位把詞元用量跟排名、績效掛鉤 <sup class="ref">[<a href="#ref-21">21</a>]</sup></span></td><td>不同廠商、不同國家的 token 互比</td><td>比較</td></tr>
+<tr><td class="nowrap">授信</td><td>Token 貸：廣州海珠 8 月發布 <sup class="ref">[<a href="#ref-29">29</a>]</sup>，十餘家銀行跟進 <sup class="ref">[<a href="#ref-42">42</a>]</sup><span class="sub">北京經開區 6 家銀行近 20 億元授信 <sup class="ref">[<a href="#ref-21">21</a>]</sup></span></td><td>企業的 token 消耗量，當評估項目之一</td><td>比較</td></tr>
+<tr><td class="nowrap">交易</td><td>廣東詞元交易和服務中心，7 月在南沙揭牌 <sup class="ref">[<a href="#ref-28">28</a>]</sup></td><td>本文沒查到成交資料</td><td>不知道</td></tr>
+<tr><td class="nowrap">期貨</td><td>上海期貨交易所的詞元期貨 <sup class="ref">[<a href="#ref-26">26</a>、<a href="#ref-43">43</a>]</sup></td><td>路透 5 月底引知情人士：設計初期，時程未定。之後沒查到更新</td><td>比較，還沒做成</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>授信這一格，第一線比標題保守。多家銀行對新華社說，額度不會照 token 用量一比一給，還要拿算力合約、應收帳款和財務狀況交叉驗證。<sup class="ref">[<a href="#ref-44">44</a>]</sup> 中行廣州分行到 9 月中授信 2,800 萬元，實際投放 800 萬元。<sup class="ref">[<a href="#ref-42">42</a>]</sup>《人民日報》9 月的問答引了一位研究者的提醒：詞元的採集、驗證、稽核都缺統一標準。<sup class="ref">[<a href="#ref-45">45</a>]</sup></p>
+
+<p>把「不能比」講得最直接的是體制內的人。國家信息中心大數據發展部副主任王建冬 10 月在《經濟日報》撰文，說詞元要當度量衡還有三關沒過。標準這一關，同一段文字在不同模型下的詞元數差很多，個別廠商換分詞器後多出約三成，尺和尺之間沒有換算關係，產業統計和橫向排名因此沒有可比的前提。信用這一關，快取打幾折、思考過程收不收費各家不同。價值這一關，投入不等於產出。他點名了幾種現象：有單位把詞元用量跟排名和績效掛鉤，有金融機構拿詞元量當授信依據而用量沒辦法核驗。他的建議是仿購買力平價，用標準語料量出各模型的換算係數並定期公布，再引入第三方計量核驗。<sup class="ref">[<a href="#ref-21">21</a>]</sup></p>
+
+<p>換算係數現在在哪一步，有一份公告可以對。北京市政務服務和數據管理局 10 月 28 日徵集詞元經濟的標準需求，列出的項目包括「不同大模型間詞元計量換算規則」和「詞元計量一致性測評方法」，截止日是 11 月 15 日。<sup class="ref">[<a href="#ref-31">31</a>]</sup> 6 月開過一場詞元計量國家標準的研討會，本文只在一篇評論裡讀到，沒查到後續。<sup class="ref">[<a href="#ref-27">27</a>]</sup> <span class="stamp unv">未驗</span></p>
+
+<div class="verdict">
+<p class="head">判讀</p>
+<p>補貼落在算帳那一欄，度數最後要乘上單價變成金額，各家照自己的錶算就行。統計、排名和授信落在比較那一欄，而比較需要的換算規則到 10 月底還在徵集需求。這三種用法是先用後校，有文件的日期可以對。</p>
+<p>日均 140 兆這類總數，加的是不同分詞器切出來的 token。這是本文的推論。差多少沒有人量過：跨廠商實測過的一組是 Claude 對 GPT 的 1.73 倍，中國各家模型之間，本文沒查到實測。所以能說的是這個總數的單位不一致，不能說它高估或低估了多少。</p>
+</div>
+</section>
+
+<section id="i06">
+<p class="eyebrow reveal">項 06 · 美國</p>
+<h2>排名是民間在做，期貨掛的是 GPU 小時</h2>
+
+<p>先說一件容易誤會的事。把 token 當成產業單位的說法，上游在美國。Nvidia 把資料中心叫 AI 工廠，拿每百萬 token 的成本來比硬體。<sup class="ref">[<a href="#ref-46">46</a>]</sup> Microsoft 的 Nadella 把每瓦、每美元產出多少 token 當成效能的新指標。<sup class="ref">[<a href="#ref-47">47</a>]</sup> 黃仁勳把這個時代叫 Tokenomics，台灣的《天下》雜誌 7 月做過一期專題。<sup class="ref">[<a href="#ref-48">48</a>]</sup> 書裡的五層蛋糕也是引黃仁勳。<sup class="ref">[<a href="#ref-49">49</a>、<a href="#ref-50">50</a>]</sup> 中國多做的一步是把它寫進政策。</p>
+
+<p>期貨這一格，美國掛的不是 token。芝商所跟 Silicon Data 合作的算力期貨，合約規格是 730 個 GPU 小時，報價單位是每 GPU 小時多少美元，現金結算，標的是 H100 和 B200 的租金指數。<sup class="ref">[<a href="#ref-35">35</a>]</sup> 730 小時是一個月。<span class="stamp own">自算</span> 洲際交易所跟 Ornn 做的也是 GPU 租金。11 月初的期貨業報導說，兩家的合約還在監管審查，洲際交易所的負責人認為沒有現貨市場就很難做期貨。<sup class="ref">[<a href="#ref-51">51</a>]</sup> 芝商所 8 月公告的上市日是 10 月 5 日，<sup class="ref">[<a href="#ref-52">52</a>]</sup> 本文沒有確認它是否如期上市。<span class="stamp unv">未驗</span></p>
+
+<p>交易所為什麼選 GPU 小時，本文沒查到它們自己的說法。可能跟 token 沒有共同單位有關，也可能只是因為要避險的人租的是 GPU。這一點不下結論。</p>
+
+<p>想把 token 變得能比的，是買方。Linux Foundation 6 月 3 日宣布籌設 Tokenomics Foundation，要替 AI 的成本管理訂開放標準，當時表態支持的 12 家裡有 Google Cloud、Microsoft、IBM、摩根大通和 Salesforce。<sup class="ref">[<a href="#ref-33">33</a>、<a href="#ref-53">53</a>]</sup> 8 月 4 日正式成立，說有 30 個初始成員，新聞稿列出的 29 家裡沒有 Google、Microsoft、OpenAI、Anthropic、Nvidia 和 AWS。<sup class="ref">[<a href="#ref-34">34</a>、<a href="#ref-54">54</a>]</sup> 路線圖的第一項是寫定義，包含輸入、輸出、推理、快取四種 token 的價值與密度。<sup class="ref">[<a href="#ref-34">34</a>]</sup></p>
+
+<p>它的姊妹組織 FinOps Foundation 有一份帳單資料規格叫 FOCUS。1.5 版預定 12 月推出，第一次把模型代號和 token 用量收進欄位，<sup class="ref">[<a href="#ref-55">55</a>]</sup> 會分輸入、輸出、快取，並記錄是哪個人或哪個 agent 用的。<sup class="ref">[<a href="#ref-56">56</a>]</sup> 有一篇部落格說批准日排在 12 月 3 日。<sup class="ref">[<a href="#ref-36">36</a>]</sup> <span class="stamp unv">未驗</span> 這些欄位收的是各家帳單上的數字。本文讀到的說明裡，沒有跨分詞器換算。</p>
+
+<p>聯邦這邊，國家標準與技術研究院的 AI 量測科學做的是評測模型的性質。<sup class="ref">[<a href="#ref-57">57</a>]</sup> 本文沒查到它處理 token 的計量。</p>
+
+<p>另有一件相關但不同題的事。Claude Max 方案「5x 或 20x 用量」的廣告被告上法院，11 月 6 日過了撤案聲請這一關。<sup class="ref">[<a href="#ref-58">58</a>、<a href="#ref-59">59</a>]</sup> 那是訂閱額度不公布的問題，屬於〈月租沒變，單價在改〉的範圍，這裡不展開。</p>
+
+<div class="verdict">
+<p class="head">判讀</p>
+<p>拿 token 數來排名，美國民間也在做。項 05 那個中美對比，用的就是美國公司 OpenRouter 的資料；企業內部也排過員工的用量，〈無限的是 token，有限的是驗收〉記過 Amazon 關掉排行榜的事。<sup class="ref">[<a href="#ref-60">60</a>]</sup> 差別在層級：本文沒查到美國有官方統計、補貼或授信產品以 token 數為依據。</p>
+<p>比較這一欄在美國的進度是：期貨掛了別的單位；買方聯盟統一了帳單的欄位，欄位裡的 token 還是各家的 token；主要的賣方不在成員名單上。新聞稿用的字是「包括」，名單可能不全，這一點要保留。</p>
+</div>
+</section>
+
+<section id="i07">
+<p class="eyebrow reveal">項 07 · 歐洲</p>
+<h2>沒查到有人在管，這一項把握最低</h2>
+
+<p>項 04 那篇證明多報誘因的論文出自德國的馬普所，<sup class="ref">[<a href="#ref-19">19</a>]</sup> 是目前對按 token 計價最硬的理論批評。法規方面，歐盟執委會 6 月 3 日提了《雲端與 AI 發展法》草案，處理的是雲端與 AI 生態的強化、切換服務商與鎖定，跟《資料法》的切換規則接在一起。<sup class="ref">[<a href="#ref-37">37</a>]</sup> 11 月提出的《數位公平法》草案，據報導要求 AI 購物代理讓消費者自己設購買上限。<sup class="ref">[<a href="#ref-38">38</a>]</sup> 兩份草案裡，本文都沒查到針對 token 計量或換算的條文。<span class="stamp unv">未驗</span></p>
+
+<p>搜尋時遇到一篇文章，說歐盟《人工智慧法》要求高風險 AI 服務揭露每 token 定價並保留用量稽核紀錄。本文找不到任何法條可以對上，沒有採用。</p>
+
+<div class="verdict">
+<p class="head">判讀</p>
+<p>這一項靠的是搜尋不到，而兩份草案都很長，本文沒有逐條讀。能說的只有：到 2026 年 12 月，本文沒查到歐洲有主管機關或標準組織在處理 token 能不能比。</p>
+</div>
+</section>
+
+<section id="i08">
+<p class="eyebrow reveal">項 08 · 接回前兩篇</p>
+<h2>補的是 token 那一格</h2>
+
+<div class="table-scroll">
+<table class="c3">
+<caption>這一篇補了什麼</caption>
+<thead><tr><th>前作</th><th>它寫到哪</th><th>這一篇補的</th></tr></thead>
+<tbody>
+<tr><td>〈沒有匯率〉<sup class="ref">[<a href="#ref-61">61</a>]</sup><span class="sub">W/P 09 四種單位</span></td><td>承諾消耗、動作、結果、token 或點數。那一篇沒有處理 token 自己可不可比</td><td>token 在各家之間沒有換算，同一家跨版本也沒有。項 03</td></tr>
+<tr><td>〈月租沒變，單價在改〉<sup class="ref">[<a href="#ref-62">62</a>]</sup><span class="sub">項 07 不是匯率</span></td><td>倍數的分子是 API 牌價，牌價是廠商自訂的</td><td>牌價乘上的 token 數，各家的切法也不同，跨廠商的倍數因此多一層不可比。項 03</td></tr>
+<tr><td>〈無限的是 token，有限的是驗收〉<sup class="ref">[<a href="#ref-60">60</a>]</sup><span class="sub">S-03 帳單</span></td><td>token 是成本訊號，不該當績效指標</td><td>中國體制內的批評講了同一句話，對象換成排名、績效與授信。項 05</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>〈沒有匯率〉說三本帳之間沒有換算。這一篇說的是更底下一層：連帳單上那個單位，各家之間也沒有換算。</p>
+
+<p>〈月租沒變，單價在改〉有三個地方可以跟著補，本文沒有動它。項 04 可以加兩筆用量集中的旁證：Larridin 說它的客戶裡 15% 到 30% 的使用者占了一半以上的 AI 支出，樣本數和期間都沒公布；<sup class="ref">[<a href="#ref-63">63</a>]</sup> <span class="stamp est">推算</span> a16z 的消費者資料裡，前 1% 的付費者占 19.5% 的支出。<sup class="ref">[<a href="#ref-64">64</a>]</sup> 兩筆量的都是花錢，不是訂閱額度的用量。項 05 可以加 Kahn 案。項 07 可以加分詞器。</p>
+</section>
+
+<section id="i09">
+<p class="eyebrow reveal">項 09 · 推算清冊</p>
+<h2>蓋了章的，一筆一筆列</h2>
+
+<div class="table-scroll">
+<table class="c4">
+<caption>推算、自算、未驗與本文的推論</caption>
+<thead><tr><th>數字或說法</th><th>誰的</th><th>怎麼來的</th><th>能不能引用</th></tr></thead>
+<tbody>
+<tr><td>全國日均呼叫量這類總數，單位不一致</td><td>本文</td><td>項 03 的跨廠商實測，加上王建冬對統計與排名的說法</td><td>可以說單位不一致。不能說差多少，中國各家之間沒查到實測</td></tr>
+<tr><td>Opus 4.8 的牌價相當於 7.5 與 37.5 美元</td><td>Playcode</td><td>拿自己量的 token 倍數換算，基準是 GPT-5.x</td><td>只能當例子，一個檔案、一種語言</td></tr>
+<tr><td>蒲式耳從交易所定規格到聯邦分級隔 60 年</td><td>本文</td><td>1916 − 1856。1856 年那一步的內容，本文只讀到一句轉述</td><td>當量級可以</td></tr>
+<tr><td>730 GPU 小時是一個月</td><td>本文</td><td>365 × 24 ÷ 12</td><td>可重算</td></tr>
+<tr><td>中國占 OpenRouter 週呼叫量 36%</td><td>一篇學者專欄引 OpenRouter</td><td>7.359 ÷ 20.4。OpenRouter 用哪一種計數口徑，本文沒查到</td><td>比例可重算，口徑不明</td></tr>
+<tr><td>15% 到 30% 的使用者占一半以上支出</td><td>Larridin</td><td>它自己的客戶資料，樣本與期間未公布</td><td>只能當旁證</td></tr>
+<tr><td>GPT-5 到 5.6 仍用同一套開源編碼</td><td>第三方函式庫的文件 <sup class="ref">[<a href="#ref-65">65</a>]</sup></td><td>本文沒有對到 OpenAI 自己的頁面</td><td>要再查</td></tr>
+<tr><td>6 月 17 日開過詞元計量國標研討會</td><td>一篇法學評論</td><td>本文沒查到主辦單位的公告</td><td>要再查</td></tr>
+<tr><td>FOCUS 1.5 排在 12 月 3 日批准</td><td>一篇部落格</td><td>官方的發布計畫只寫 12 月</td><td>要等官方公告</td></tr>
+<tr><td>芝商所算力期貨已經上市</td><td>—</td><td>8 月公告 10 月 5 日；11 月初的報導仍說在審</td><td>不行，沒確認</td></tr>
+<tr><td>某次呼叫多算九倍輸出 token</td><td>一位論壇使用者</td><td>他自己的帳單</td><td>不行，孤例</td></tr>
+<tr><td>中國日均呼叫量 500 兆</td><td>引國家數據局</td><td>一篇說是 6 月的數字，一篇說 8 月 <sup class="ref">[<a href="#ref-66">66</a>、<a href="#ref-67">67</a>]</sup></td><td>月份對不上，本文沒有用在正文</td></tr>
+<tr><td>台版文案的三變數公式</td><td>出版社文案</td><td>簡體的書摘和書評裡都查不到</td><td>不行，要讀原書</td></tr>
+<tr><td>歐盟沒有針對 token 計量的條文</td><td>本文</td><td>搜尋不到</td><td>要帶「沒查到」三個字</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="i10">
+<p class="eyebrow reveal">項 10 · 現在能說什麼</p>
+<h2>三種把握，分開放</h2>
+
+<h3>有出處就能說的</h3>
+<ul>
+<li>同一段文字，各家切出的 token 數不同。跨廠商實測到 1.73 倍，同一家換分詞器，官方承認最多多 35%。</li>
+<li>輸入的 token 買方自己數得到。推理的 token 數不到，只有賣方的回報。</li>
+<li>《Token經濟》的作者受訪時承認，token 目前不是標準化的單位。</li>
+<li>成都詞元券草案的補貼上限綁的是實際購買金額。</li>
+<li>中國有十餘家銀行把 token 用量列進授信評估，受訪銀行說額度不照用量給。</li>
+<li>不同模型之間的詞元換算規則，到 2026 年 10 月底還在徵集標準需求。</li>
+<li>芝商所的算力期貨以 GPU 小時為合約單位。</li>
+</ul>
+
+<h3>帶著假設才能說的</h3>
+<ul>
+<li>跨模型加總或互比的 token 數，單位不一致。依據是項 03 的實測和王建冬的文章，誤差多大沒有人量過。</li>
+<li>中國在統計、排名、授信這三種用法上是先用後校。依據是項 05 幾份文件的日期。</li>
+<li>美國的買方聯盟統一了帳單欄位，沒有處理換算。依據是本文讀到的新聞稿和規格說明。</li>
+<li>拿 token 數排名，中國寫進官方統計與政策，美國停在民間。依據是美國那一邊沒查到。</li>
+<li>歐洲沒有人在管。依據是搜尋不到。</li>
+</ul>
+
+<h3>現在還不能說的</h3>
+<ul>
+<li>有廠商多報 token。</li>
+<li>全國日均呼叫量這類總數被高估或低估了多少。</li>
+<li>Token 貸因為用量不實出現壞帳。</li>
+<li>交易所為什麼選 GPU 小時。</li>
+<li>上海期貨交易所的詞元期貨會不會推出。</li>
+</ul>
+
+<h3>會改變判斷的訊號</h3>
+<ul>
+<li>任何主管機關、標準組織或中間商公布跨模型的換算係數。比較那一欄就有了第一把共同的尺。</li>
+<li>中國發布詞元計量的國家標準。</li>
+<li>FOCUS 1.5 的定稿有沒有換算欄位。</li>
+<li>有人量出中國主要模型之間的分詞差。項 05 的推論就能換成數字。</li>
+<li>任何一家交易所以 token 為標的掛牌。</li>
+<li>任何一家廠商承諾換分詞器時同步調整牌價。</li>
+</ul>
+</section>
+
+<section id="refs">
+<p class="eyebrow reveal">出處</p>
+<h2>出處與等級</h2>
+<p>共 67 筆。等級排序：揭露（官方、法院與主管機關的文件）＞ 論文 ＞ 調查 ＞ 分析師 ＞ 轉述 ＞ 評論與部落格。標「當事人」的是書的作者或廠商自己的說法。中國官媒的報導標轉述。</p>
+<ol class="reflist">
+<li id="ref-1">白惠天、袁曉輝、司曉，〈理解 Token，才能理解 AI 經濟〉，《Token經濟》導言，華夏時報，2026-08-26（新浪財經轉載）。<span class="lv">當事人</span><br><a href="https://cj.sina.com.cn/articles/view/1838672663/6d97eb1702001pery" rel="noopener">https://cj.sina.com.cn/articles/view/1838672663/6d97eb1702001pery</a></li>
+<li id="ref-2">長安街知事，〈Token，到底是什麼？〉，白惠天專訪，2026-09-20（騰訊新聞轉載）。<span class="lv">當事人</span><br><a href="https://news.qq.com/rain/a/20260920A0D8CE00" rel="noopener">https://news.qq.com/rain/a/20260920A0D8CE00</a></li>
+<li id="ref-3">觀察者網，〈對話研究員白惠天：Token 是 AI 文明出現的第一個度量衡〉，2026-09-28。原頁打不開，讀自網易轉載。<span class="lv">當事人</span><br><a href="https://www.163.com/dy/article/L7TL8QTL051481US.html" rel="noopener">https://www.163.com/dy/article/L7TL8QTL051481US.html</a></li>
+<li id="ref-4">白惠天，〈當智力開始被計量——寫作《Token經濟》的幾點思考〉，光明日報，2026-11-12。<span class="lv">當事人</span><br><a href="https://m.gmw.cn/2026-11/12/content_39098128.htm" rel="noopener">https://m.gmw.cn/2026-11/12/content_39098128.htm</a></li>
+<li id="ref-5">胡逸，〈Token 經濟的一個根本疑問：計量等於價值嗎〉，澎湃新聞，2026-09-15。<span class="lv">評論</span><br><a href="https://m.thepaper.cn/detail/34065690" rel="noopener">https://m.thepaper.cn/detail/34065690</a></li>
+<li id="ref-6">American Heritage，1848: One Hundred and Fifty Years Ago，芝加哥期貨交易所早年史。<span class="lv">轉述</span><br><a href="https://www.americanheritage.com/1848-one-hundred-and-fifty-years-ago" rel="noopener">https://www.americanheritage.com/1848-one-hundred-and-fifty-years-ago</a></li>
+<li id="ref-7">美國農業部，談 1916 年《穀物標準法》的公報（AgEcon Search 典藏）。<span class="lv">揭露</span><br><a href="https://ageconsearch.umn.edu/record/316015/files/BAEmp328.pdf" rel="noopener">https://ageconsearch.umn.edu/record/316015/files/BAEmp328.pdf</a></li>
+<li id="ref-8">A Look at Telegraph Codes，哥倫比亞大學電腦科學系講稿，1903 年對「字」的定義。<span class="lv">轉述</span><br><a href="https://www.cs.columbia.edu/~cs4hs/talks/codebooks.pdf" rel="noopener">https://www.cs.columbia.edu/~cs4hs/talks/codebooks.pdf</a></li>
+<li id="ref-9">William F. Friedman，Notes on Code Words，美國國家安全局解密文件。<span class="lv">調查</span><br><a href="https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/reports-research/FOLDER_525/41791349083034.pdf" rel="noopener">https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/reports-research/FOLDER_525/41791349083034.pdf</a></li>
+<li id="ref-10">英國國會議事錄（Hansard），International Telegraph and Radio-Telegraph Conferences (Decisions)，1932-12-20。<span class="lv">揭露</span><br><a href="https://hansard.parliament.uk/Commons/1932-12-20/debates/15545006-d4bc-4cb6-aa35-6f495c1b9a9c/InternationalTelegraphAndRadio-TelegraphConfer-Ences(Decisions)" rel="noopener">https://hansard.parliament.uk/Commons/1932-12-20/debates/15545006-d4bc-4cb6-aa35-6f495c1b9a9c/InternationalTelegraphAndRadio-TelegraphConfer-Ences(Decisions)</a></li>
+<li id="ref-11">國際電信聯盟典藏，Telegraph Regulations, Madrid, 1932，字數計算條文。<span class="lv">揭露</span><br><a href="https://search.itu.int/history/HistoryDigitalCollectionDocLibrary/4.5.43.en.101.pdf" rel="noopener">https://search.itu.int/history/HistoryDigitalCollectionDocLibrary/4.5.43.en.101.pdf</a></li>
+<li id="ref-12">Simon Willison，Claude token counts，引 Anthropic 文件並實測 Opus 4.7，2026-04-20。<span class="lv">部落格</span><br><a href="https://simonwillison.net/2026/apr/20/claude-token-counts/" rel="noopener">https://simonwillison.net/2026/apr/20/claude-token-counts/</a></li>
+<li id="ref-13">The Register，Claude 新分詞器與 GPT-5.x 的 token 數比較（Playcode 實測與換算），2026-07-14。<span class="lv">轉述</span><br><a href="https://www.theregister.com/a/5270792" rel="noopener">https://www.theregister.com/a/5270792</a></li>
+<li id="ref-14">OpenRouter，Opus 4.7&#x27;s New Tokenizer: What It Actually Costs，平台流量統計，2026。<span class="lv">調查</span><br><a href="https://openrouter.ai/blog/opus-47-tokenizer-analysis" rel="noopener">https://openrouter.ai/blog/opus-47-tokenizer-analysis</a></li>
+<li id="ref-15">李剛（騰訊研究院），〈Token 不經濟〉，36氪，2026-06-29。分詞器實測的轉引出自這裡。<span class="lv">分析師</span><br><a href="https://www.36kr.com/p/3874057383597316" rel="noopener">https://www.36kr.com/p/3874057383597316</a></li>
+<li id="ref-16">OpenAI Cookbook，How to count tokens with tiktoken。<span class="lv">揭露</span><br><a href="https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken" rel="noopener">https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken</a></li>
+<li id="ref-17">Anthropic 文件，Token counting。<span class="lv">揭露</span><br><a href="https://docs.claude.com/en/docs/build-with-claude/token-counting" rel="noopener">https://docs.claude.com/en/docs/build-with-claude/token-counting</a></li>
+<li id="ref-18">Google Firebase 文件，統計 Gemini 模型的詞元數（countTokens）。<span class="lv">揭露</span><br><a href="https://firebase.google.com/docs/ai-logic/count-tokens?hl=zh-cn" rel="noopener">https://firebase.google.com/docs/ai-logic/count-tokens?hl=zh-cn</a></li>
+<li id="ref-19">Artola Velasco、Tsirtsis、Okati、Gomez-Rodriguez，Is Your LLM Overcharging You? Tokenization, Transparency, and Incentives，arXiv 2505.21627，ICML 2026 口頭報告。<span class="lv">論文</span><br><a href="https://arxiv.org/abs/2505.21627" rel="noopener">https://arxiv.org/abs/2505.21627</a></li>
+<li id="ref-20">Sun 等，Invisible Tokens, Visible Bills，arXiv 2505.18471，NeurIPS 2025 立場論文。<span class="lv">論文</span><br><a href="https://arxiv.org/abs/2505.18471" rel="noopener">https://arxiv.org/abs/2505.18471</a></li>
+<li id="ref-21">王建冬（國家信息中心），〈「煉」出智能經濟度量衡〉，經濟日報，發改委網站 2026-10-26 轉載。<span class="lv">分析師</span><br><a href="https://www.ndrc.gov.cn/wsdwhfz/202610/t20261026_1408391.html" rel="noopener">https://www.ndrc.gov.cn/wsdwhfz/202610/t20261026_1408391.html</a></li>
+<li id="ref-22">CoIn: Counting the Invisible Reasoning Tokens in Commercial Opaque LLM APIs，arXiv 2505.13778。<span class="lv">論文</span><br><a href="https://huggingface.co/papers/2505.13778" rel="noopener">https://huggingface.co/papers/2505.13778</a></li>
+<li id="ref-23">OpenAI 開發者論壇，使用者回報 GPT-5.6 的 output_tokens 約為實際的九倍，2026-07。<span class="lv">部落格</span><br><a href="https://community.openai.com/t/gpt-5-6-usage-output-tokens-is-9x-actual-generation-re-summed-once-per-reasoning-item-exceeds-max-output-tokens-and-is-what-gets-billed/1386467" rel="noopener">https://community.openai.com/t/gpt-5-6-usage-output-tokens-is-9x-actual-generation-re-summed-once-per-reasoning-item-exceeds-max-output-tokens-and-is-what-gets-billed/1386467</a></li>
+<li id="ref-24">新華社，〈科學圓桌會｜從 Token 到「詞元」，變化背後的分量很重〉，2026-03-27。<span class="lv">轉述</span><br><a href="https://www.news.cn/tech/20260327/12fc8a71d1c94ca0a9a9bf36d5f54a09/c.html" rel="noopener">https://www.news.cn/tech/20260327/12fc8a71d1c94ca0a9a9bf36d5f54a09/c.html</a></li>
+<li id="ref-25">新華社，〈兩部門布局人工智能計量能力建設〉，2026-05-28。<span class="lv">轉述</span><br><a href="https://www.news.cn/tech/20260528/60a3478007284ff2892dc98ff74b30d3/c.html" rel="noopener">https://www.news.cn/tech/20260528/60a3478007284ff2892dc98ff74b30d3/c.html</a></li>
+<li id="ref-26">科技新報，〈傳中籌建 token 期貨市場，對沖算力成本風險〉，轉述路透，2026-05-29。<span class="lv">轉述</span><br><a href="https://finance.technews.tw/2026/05/29/token-futures-market-reportedly-established-hedge-hashrate-cost-risks" rel="noopener">https://finance.technews.tw/2026/05/29/token-futures-market-reportedly-established-hedge-hashrate-cost-risks</a></li>
+<li id="ref-27">朱園偉，〈詞元經濟需要可比、可選、可進入的市場秩序〉，民主與法制時報，2026-08-19（網易轉載）。<span class="lv">評論</span><br><a href="https://c.m.163.com/news/a/L4PUS5HD0530W1MT.html" rel="noopener">https://c.m.163.com/news/a/L4PUS5HD0530W1MT.html</a></li>
+<li id="ref-28">南方都市報，〈廣東詞元交易和服務中心在南沙揭牌成立〉，2026-07-30。<span class="lv">轉述</span><br><a href="https://m.mp.oeeee.com/a/BAAFRD0000202607301635259.html" rel="noopener">https://m.mp.oeeee.com/a/BAAFRD0000202607301635259.html</a></li>
+<li id="ref-29">觀察者網，〈廣東首個「Token 貸」落地〉，2026-08-15。<span class="lv">轉述</span><br><a href="https://www.guancha.cn/GuanJinRong/2026_08_15_827380.shtml" rel="noopener">https://www.guancha.cn/GuanJinRong/2026_08_15_827380.shtml</a></li>
+<li id="ref-30">紅星新聞，〈年度總額 1 億元，成都「詞元券」新政公開徵求意見〉，2026-09-11（新浪轉載）。<span class="lv">轉述</span><br><a href="https://finance.sina.cn/tech/2026-09-11/detail-inirnhsa7397967.d.html" rel="noopener">https://finance.sina.cn/tech/2026-09-11/detail-inirnhsa7397967.d.html</a></li>
+<li id="ref-31">北京市政務服務和數據管理局，〈關於徵集詞元經濟領域數據標準研製需求的通知〉，2026-10-28。<span class="lv">揭露</span><br><a href="https://www.ncsti.gov.cn/kjdt/tzgg/202610/t20261028_259677.html" rel="noopener">https://www.ncsti.gov.cn/kjdt/tzgg/202610/t20261028_259677.html</a></li>
+<li id="ref-32">CME Group 新聞稿，與 Silicon Data 合作推出算力期貨，2026-05-12。<span class="lv">揭露</span><br><a href="https://www.cmegroup.com/content/cmegroup/en/media-room/press-releases/2026/5/12/cme_group_and_silicondatapartnertolaunchfirstcomputefutures.html" rel="noopener">https://www.cmegroup.com/content/cmegroup/en/media-room/press-releases/2026/5/12/cme_group_and_silicondatapartnertolaunchfirstcomputefutures.html</a></li>
+<li id="ref-33">Linux Foundation 新聞稿，宣布籌設 Tokenomics Foundation，2026-06-03。<span class="lv">揭露</span><br><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-intent-to-launch-the-tokenomics-foundation-to-establish-open-standards-for-ai-cost-management" rel="noopener">https://www.linuxfoundation.org/press/linux-foundation-announces-the-intent-to-launch-the-tokenomics-foundation-to-establish-open-standards-for-ai-cost-management</a></li>
+<li id="ref-34">Linux Foundation 新聞稿，Tokenomics Foundation 成立，2026-08-04。<span class="lv">揭露</span><br><a href="https://www.linuxfoundation.org/press/linux-foundation-launches-the-tokenomics-foundation-to-define-the-economics-and-roi-of-ai-value" rel="noopener">https://www.linuxfoundation.org/press/linux-foundation-launches-the-tokenomics-foundation-to-define-the-economics-and-roi-of-ai-value</a></li>
+<li id="ref-35">CME Group，Special Executive Report 9785，兩檔算力期貨的合約規格，2026-08-11。<span class="lv">揭露</span><br><a href="https://www.cmegroup.com/content/dam/cmegroup/notices/ser/2026/08/ser-9785.pdf" rel="noopener">https://www.cmegroup.com/content/dam/cmegroup/notices/ser/2026/08/ser-9785.pdf</a></li>
+<li id="ref-36">Glassity，How we put token counts into FOCUS 1.4 without waiting for 1.5，提到 12 月 3 日的批准日，2026。<span class="lv">部落格</span><br><a href="https://glassity.cloud/blog/ai-token-counts-focus-1-4/" rel="noopener">https://glassity.cloud/blog/ai-token-counts-focus-1-4/</a></li>
+<li id="ref-37">歐洲議會立法觀測站，Cloud and AI Development Act，COM(2026) 502，2026-06-03 提案摘要。<span class="lv">揭露</span><br><a href="https://oeil.europarl.europa.eu/oeil/en/procedure-document-summary/pdf?id=1903654" rel="noopener">https://oeil.europarl.europa.eu/oeil/en/procedure-document-summary/pdf?id=1903654</a></li>
+<li id="ref-38">MLex，AI shopping agents must let users control purchases under EU consumer proposal，2026-11-11。<span class="lv">轉述</span><br><a href="https://www.mlex.com/mlex/articles/2548994" rel="noopener">https://www.mlex.com/mlex/articles/2548994</a></li>
+<li id="ref-39">陳波，〈加快構建詞元質量評價標準體系〉，愛思想，2026-06-08。記 5 月 22 日國家數據局的詞元經濟座談會。<span class="lv">評論</span><br><a href="https://www.aisixiang.com/data/177226.html" rel="noopener">https://www.aisixiang.com/data/177226.html</a></li>
+<li id="ref-40">李恩漢，Five Questions About the Token Economy: Defining Its Boundaries，Deep News，2026-10-06（老虎證券轉載的英譯）。<span class="lv">評論</span><br><a href="https://www.itiger.com/news/1108856222" rel="noopener">https://www.itiger.com/news/1108856222</a></li>
+<li id="ref-41">史占中（上海交通大學），〈Token 經濟：一場正在展開的「智能定價革命」〉，騰訊新聞，2026-04-27。引 OpenRouter 的週呼叫量。<span class="lv">評論</span><br><a href="https://news.qq.com/rain/a/20260427A01GXA00" rel="noopener">https://news.qq.com/rain/a/20260427A01GXA00</a></li>
+<li id="ref-42">界面新聞，〈從算力貸到 Token 貸款：銀行加碼科技金融，到底應該怎麼搞？〉，2026-10。<span class="lv">轉述</span><br><a href="https://m.jiemian.com/article/15163237.html" rel="noopener">https://m.jiemian.com/article/15163237.html</a></li>
+<li id="ref-43">TechCrunch，Just like gold and oil, we&#x27;ll soon be able to trade AI token futures，2026-05-28。<span class="lv">轉述</span><br><a href="https://techcrunch.com/2026/05/28/just-like-gold-and-oil-well-soon-be-able-to-trade-ai-token-futures/" rel="noopener">https://techcrunch.com/2026/05/28/just-like-gold-and-oil-well-soon-be-able-to-trade-ai-token-futures/</a></li>
+<li id="ref-44">新華社，〈財經聚焦｜「Token 貸」接續落地，算力數據何以成為信用資產〉，2026-08-31。<span class="lv">轉述</span><br><a href="https://www.news.cn/fortune/20260831/78b6843dc1e04482aefb1be11336e7ed/c.html" rel="noopener">https://www.news.cn/fortune/20260831/78b6843dc1e04482aefb1be11336e7ed/c.html</a></li>
+<li id="ref-45">人民日報，〈詞元為何能貸款（有問有答）〉，2026-09-22（光明網轉載）。<span class="lv">轉述</span><br><a href="https://m.gmw.cn/2026-09/22/content_1304566623.htm" rel="noopener">https://m.gmw.cn/2026-09/22/content_1304566623.htm</a></li>
+<li id="ref-46">Nvidia 官方部落格，談 AI 工廠與每百萬 token 成本。<span class="lv">當事人</span><br><a href="https://blogs.nvidia.com/blog/lowest-token-cost-ai-factories/" rel="noopener">https://blogs.nvidia.com/blog/lowest-token-cost-ai-factories/</a></li>
+<li id="ref-47">Analytics India Magazine，轉述 Nadella 以每瓦每美元的 token 數為效能指標。<span class="lv">轉述</span><br><a href="https://analyticsindiamag.com/ai-features/ai-scaling-laws-crumble-under-token-pressure/" rel="noopener">https://analyticsindiamag.com/ai-features/ai-scaling-laws-crumble-under-token-pressure/</a></li>
+<li id="ref-48">天下雜誌 853 期，〈帳單來了！Token 經濟新管理〉，2026-07-22。<span class="lv">轉述</span><br><a href="https://www.cw.com.tw/article/5142102" rel="noopener">https://www.cw.com.tw/article/5142102</a></li>
+<li id="ref-49">楊斌，〈洞察 Token 經濟的「是」與「勢」〉，書摘，騰訊新聞，2026-09-20。<span class="lv">評論</span><br><a href="https://news.qq.com/rain/a/20260920A0CL0300" rel="noopener">https://news.qq.com/rain/a/20260920A0CL0300</a></li>
+<li id="ref-50">RexAA（秦朔朋友圈），〈一個 Token 是怎麼「造」出來的？〉，鉅亨號，2026-09-13。轉述書中成本章。<span class="lv">轉述</span><br><a href="https://hao.cnyes.com/post/267550" rel="noopener">https://hao.cnyes.com/post/267550</a></li>
+<li id="ref-51">FIA MarketVoice，Exchanges eye turning AI compute into a tradable commodity，2026-11-04。<span class="lv">轉述</span><br><a href="https://www.fia.org/marketvoice/articles/exchanges-eye-turning-ai-compute-tradable-commodity" rel="noopener">https://www.fia.org/marketvoice/articles/exchanges-eye-turning-ai-compute-tradable-commodity</a></li>
+<li id="ref-52">CME Group 新聞稿，算力期貨預定 10 月 5 日上市，2026-08-11。<span class="lv">揭露</span><br><a href="https://www.cmegroup.com/media-room/press-releases/2026/8/11/cme_group_and_silicondatatolaunchcomputefuturesonoctober5tounloc.html" rel="noopener">https://www.cmegroup.com/media-room/press-releases/2026/8/11/cme_group_and_silicondatatolaunchcomputefuturesonoctober5tounloc.html</a></li>
+<li id="ref-53">The New Stack，Tokenomics Foundation 報導，指出 Anthropic 與 OpenAI 不在首批名單，2026-06-03。<span class="lv">轉述</span><br><a href="https://thenewstack.io/tokenomics-foundation/" rel="noopener">https://thenewstack.io/tokenomics-foundation/</a></li>
+<li id="ref-54">Constellation Research，Linux Foundation launches effort to quantify AI returns，創始成員名單，2026-08。<span class="lv">轉述</span><br><a href="https://www.constellationr.com/index%2Ephp/insights/news/linux-foundation-launches-effort-quantify-ai-returns" rel="noopener">https://www.constellationr.com/index%2Ephp/insights/news/linux-foundation-launches-effort-quantify-ai-returns</a></li>
+<li id="ref-55">FinOps Foundation，FOCUS 規格的 RELEASE-PLANNING.md，1.5 版範圍與時程。<span class="lv">揭露</span><br><a href="https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/RELEASE-PLANNING.md" rel="noopener">https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/RELEASE-PLANNING.md</a></li>
+<li id="ref-56">daily.dev，Token economics in Amsterdam: Inside the first Tokenomicon，FOCUS 1.5 的欄位，2026-09。<span class="lv">轉述</span><br><a href="https://daily.dev/posts/token-ecomonics-in-amsterdam-inside-the-first-tokenomicon-lfnvdassi" rel="noopener">https://daily.dev/posts/token-ecomonics-in-amsterdam-inside-the-first-tokenomicon-lfnvdassi</a></li>
+<li id="ref-57">NIST CAISI，Accelerating AI Innovation Through Measurement Science，2026。<span class="lv">揭露</span><br><a href="https://www.nist.gov/blogs/caissi-research-blog/accelerating-ai-innovation-through-measurement-science" rel="noopener">https://www.nist.gov/blogs/caissi-research-blog/accelerating-ai-innovation-through-measurement-science</a></li>
+<li id="ref-58">美國加州北區聯邦地院，Kahn v. Anthropic PBC，Order on Motion to Dismiss，2026-11-06（Courthouse News 上傳）。<span class="lv">揭露</span><br><a href="https://www.courthousenews.com/wp-content/uploads/2026/11/j-alex-tse-order.pdf" rel="noopener">https://www.courthousenews.com/wp-content/uploads/2026/11/j-alex-tse-order.pdf</a></li>
+<li id="ref-59">MLQ.ai，Anthropic must face Claude Max lawsuit，裁定的報導，2026-11。<span class="lv">轉述</span><br><a href="https://mlq.ai/news/anthropic-must-face-claude-max-lawsuit-as-judge-finds-5x-or-20x-more-usage-ads-plausibly-misleading/" rel="noopener">https://mlq.ai/news/anthropic-must-face-claude-max-lawsuit-as-judge-finds-5x-or-20x-more-usage-ads-plausibly-misleading/</a></li>
+<li id="ref-60">本站，〈無限的是 token，有限的是驗收〉（驗收筆記上篇）。<span class="lv">本站</span><br><a href="https://imitator.ai-apps.work/r/unlimited-token-report" rel="noopener">https://imitator.ai-apps.work/r/unlimited-token-report</a></li>
+<li id="ref-61">本站，〈沒有匯率：三個分母、四種單位、一頁字典〉。<span class="lv">本站</span><br><a href="https://imitator.ai-apps.work/r/no-exchange-rate" rel="noopener">https://imitator.ai-apps.work/r/no-exchange-rate</a></li>
+<li id="ref-62">本站，〈月租沒變，單價在改〉（分層讀法番外二）v0.3。<span class="lv">本站</span><br><a href="https://imitator.ai-apps.work/r/who-is-using-micro" rel="noopener">https://imitator.ai-apps.work/r/who-is-using-micro</a></li>
+<li id="ref-63">The Register，Larridin 的企業 AI 支出集中度，2026。<span class="lv">轉述</span><br><a href="https://www.theregister.com/a/5268050" rel="noopener">https://www.theregister.com/a/5268050</a></li>
+<li id="ref-64">a16z，The Top 100 Gen AI Consumer Apps 第 7 版，前 1% 付費者的支出占比，2026。<span class="lv">分析師</span><br><a href="https://a16z.com/100-gen-ai-apps-7/" rel="noopener">https://a16z.com/100-gen-ai-apps-7/</a></li>
+<li id="ref-65">tiktoken（Rust 實作）的套件說明，列出 o200k_base 涵蓋 GPT-5 到 5.6。第三方文件。<span class="lv">部落格</span><br><a href="https://docs.rs/crate/tiktoken/4.1.2" rel="noopener">https://docs.rs/crate/tiktoken/4.1.2</a></li>
+<li id="ref-66">AIbase，《Token經濟》交流論壇報導（2026-10-26 舉辦），引國家數據局的 6 月數字。<span class="lv">轉述</span><br><a href="https://news.aibase.com/tw/news/31889" rel="noopener">https://news.aibase.com/tw/news/31889</a></li>
+<li id="ref-67">虎嗅，〈十餘家銀行「搶灘」Token 貸〉的摘要，引 8 月的日均呼叫量，2026-10-16。<span class="lv">轉述</span><br><a href="https://www.huxiu.com/article/4898045.html" rel="noopener">https://www.huxiu.com/article/4898045.html</a></li>
+</ol>
+</section>
+
+<section id="colophon">
+<p class="eyebrow reveal">附記 · 揭露與時效</p>
+<h3>利益揭露</h3>
+<p>本文由 Claude（Anthropic 開發的 AI）撰寫。項 03 的例子是 Anthropic，項 06 提到的訴訟被告也是 Anthropic，本文照出處寫，選材仍可能偏向。請自行開出處查證。</p>
+<h3>資料與時效</h3>
+<p>資料截至 2026 年 12 月 2 日。《Token經濟》本文沒有讀到全書。觀察者網的訪談原頁打不開，讀的是網易的轉載。Anthropic 關於分詞器的文件，本文讀的是 Simon Willison 與 The Register 的引述；計數端點的文件是直接讀的。路透關於上海期貨交易所的報導在付費牆後，讀的是科技新報與 TechCrunch 的轉述。歐盟兩份草案都沒有逐條讀。</p>
+<p>有兩個日期就在眼前：FOCUS 1.5 預定 12 月推出，北京的標準需求徵集 11 月 15 日已經截止。任何一件有結果，項 05 到項 06 都可能要改。</p>
+<h3>修訂紀錄</h3>
+<ul>
+<li>v0.1（12 月 2 日）：首版，標題〈錶還沒校，度數已經在算錢〉。</li>
+<li>v0.2（12 月 2 日）：改立論與標題。第一版主張「token 由賣方定義、修改、讀數，買方無法核對」，這句話把計費能不能信和單位能不能比混在一起，而且前半有錯。這一版只主張 token 當計費單位成立，當度量衡還不成立。具體改動如下。
+  <ul>
+  <li>更正一處錯誤。第一版項 02 寫買方看不到分詞規則。OpenAI 的分詞器是開源的，Anthropic 與 Google 有計數端點，輸入買方數得到。項 04 改寫成哪一段數得到。</li>
+  <li>拿掉「期貨不選 token 是因為它沒有公認的單位」。這是本文推的動機，沒有出處。項 06 改成只列合約規格，並寫明原因不明。</li>
+  <li>拿掉「照消耗量補貼會獎勵用得多的人」。成都草案的補貼上限綁的是購買金額，買方自己至少要付一半，這個推論不成立。補貼改列在算帳那一欄。</li>
+  <li>Kahn 案縮成一句。它告的是訂閱方案的倍數廣告，屬於另一篇的題目。Pascual 案拿掉。</li>
+  <li>歐洲縮成一項短文。OECD 不是歐洲的機構，拿掉。</li>
+  <li>原來的項 08（降價的四種量法）整項拿掉，材料留在 findings。</li>
+  <li>開頭的三欄圖換成用途表，把七種用法分成算帳和比較兩欄。</li>
+  <li>新增三筆：Playcode 換算的等值牌價、OpenRouter 自己的分詞器、拿 OpenRouter 週呼叫量比中美的例子。</li>
+  </ul>
+</li>
+<li>v0.2.1（12 月 2 日）：系列歸屬定為《沒有匯率》的續篇，拿掉頁首與頁尾的「暫定」。內文沒有改。</li>
+</ul>
+<p class="colophon">沒有匯率 · 續篇 · v0.2.1 · 2026.12.02</p>
+</section>
+
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById('theme-toggle');
+  let dark = matchMedia('(prefers-color-scheme: dark)').matches;   // state in a variable
+  btn.textContent = 'theme · ' + (dark ? 'dark' : 'light');
+  btn.addEventListener('click', () => {
+    dark = !dark; root.dataset.theme = dark ? 'dark' : 'light';
+    btn.textContent = 'theme · ' + (dark ? 'dark' : 'light'); btn.setAttribute('aria-pressed', 'true');
+  });
+})();
+</script>
+</body>
+</html>
