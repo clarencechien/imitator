@@ -77,7 +77,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 
 **分散筆記**：`winners-win-themselves`（贏家會自己贏）→ `not-extra-money`（股息不是多出來的錢）。後續 `winners-on-the-list`（11-22 v0.2）：贏家是名單上的台積電
 
-**AI 平台地形**：`ai-platform-2026-10`（上，Zeabur 之後每一層都要能說不）→ `ai-platform-2026-11`（下，帳單印著誰的名字）→ `ai-platform-2026-12`（第三篇，12-02 v0.3.2：抄本人手一份、正本只有一扇門，既有系統的讀與寫分兩個窗口；對讀 `incumbents-are-coming`、`layers-melting`）。上、下篇頁首有 NEXT 連到後面幾篇；`ai-platform-2026-11-cf`、`workers-ai-appendix` 是選 Cloudflare 的實戰帳與番外
+**AI 平台地形**：`ai-platform-2026-10`（上，Zeabur 之後每一層都要能說不）→ `ai-platform-2026-11`（下，帳單印著誰的名字）→ `ai-platform-2026-12`（第三篇，12-02 v0.3.3：抄本人手一份、正本只有一扇門，既有系統的讀與寫分兩個窗口；對讀 `incumbents-are-coming`、`layers-melting`）。上、下篇頁首有 NEXT 連到後面幾篇；`ai-platform-2026-11-cf`、`workers-ai-appendix` 是選 Cloudflare 的實戰帳與番外
 
 **驗收筆記**：`unlimited-token-report`（無限的是 token、有限的是驗收）→ `million-cores-report`（下篇：百萬 CPU 是用來驗的）→ `fomo-flyer`（番外，推測）
 
