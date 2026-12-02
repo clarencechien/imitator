@@ -1,6 +1,6 @@
 # 系列地圖
 
-更新：2026-12-01。目的：進 thread 讀一次就知道該開哪幾個 slug，不用在三百多個檔名裡 grep。
+更新：2026-12-02。目的：進 thread 讀一次就知道該開哪幾個 slug，不用在三百多個檔名裡 grep。
 每筆報告一句話只是主軸，細節看原文。**標「推測」的是從標題與 debugafterdark 的
 `docs/report-candidates.md` 對出來的，沒有逐篇讀過，用之前先確認。**
 
@@ -63,9 +63,11 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 
 **分層讀法**
 - `layers-of-llm`（上）：不是誰追上誰，而是哪一層（美中 AI 與半導體）
-- `no-exchange-rate`（下）：AI 支出的三本帳、四種單位
+- `no-exchange-rate`（下）：AI 支出的三本帳、四種單位。同時是「AI × 企業軟體」那條線的第三篇
 - `who-is-using`（番外一）：貨到哪、票開給誰、誰在用
 - `who-is-using-micro`（番外二）：月租沒變，單價在改
+
+**AI × 企業軟體**（紀錄系統這條線）：`incumbents-are-coming`（主篇，工作比紀錄大：a16z 四級梯子與既有大廠往上爬，12-02 v0.2.1）→ `layers-melting`（番外，分層融化：SoR／SoE 這些詞的來歷，哪幾層先融，12-02 v3.1）→ `no-exchange-rate`（第三篇，見上）。對讀 `ai-platform-2026-12`：剩下的紀錄層怎麼開門，四家廠商怎麼對外部 agent 計費。三篇頁首都有「這個系列」連結，12 月的補記只加不改原文
 
 **知行筆記**：`dankoe-one-day`（有效成分三樣）→ `knowing-is-dear`（行變便宜、知還貴）→ `practice-on-purpose`（實作篇：順便學會的要另外練）
 
@@ -75,7 +77,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 
 **分散筆記**：`winners-win-themselves`（贏家會自己贏）→ `not-extra-money`（股息不是多出來的錢）。後續 `winners-on-the-list`（11-22 v0.2）：贏家是名單上的台積電
 
-**AI 平台地形**：`ai-platform-2026-10`（上，Zeabur 之後每一層都要能說不）→ `ai-platform-2026-11`（下，帳單印著誰的名字）→ `ai-platform-2026-12`（第三篇，12-01 v0.3.1：抄本人手一份、正本只有一扇門，既有系統的讀與寫分兩個窗口）；`ai-platform-2026-11-cf`、`workers-ai-appendix` 是選 Cloudflare 的實戰帳與番外
+**AI 平台地形**：`ai-platform-2026-10`（上，Zeabur 之後每一層都要能說不）→ `ai-platform-2026-11`（下，帳單印著誰的名字）→ `ai-platform-2026-12`（第三篇，12-02 v0.3.2：抄本人手一份、正本只有一扇門，既有系統的讀與寫分兩個窗口；對讀 `incumbents-are-coming`、`layers-melting`）。上、下篇頁首有 NEXT 連到後面幾篇；`ai-platform-2026-11-cf`、`workers-ai-appendix` 是選 Cloudflare 的實戰帳與番外
 
 **驗收筆記**：`unlimited-token-report`（無限的是 token、有限的是驗收）→ `million-cores-report`（下篇：百萬 CPU 是用來驗的）→ `fomo-flyer`（番外，推測）
 
