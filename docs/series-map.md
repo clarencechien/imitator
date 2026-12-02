@@ -68,7 +68,9 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `who-is-using-micro`（番外二）：月租沒變，單價在改
 - `who-reads-the-meter`（續篇，接 `no-exchange-rate`，12-02 v0.2.1）：錶還沒校，度數已經加在一起。token 當計費單位成立，當度量衡還不成立；從《Token經濟》一書出發，中國、美國、歐洲對照。對讀 `who-is-using-micro`
 
-**AI × 企業軟體**（紀錄系統這條線）：`incumbents-are-coming`（主篇，工作比紀錄大：a16z 四級梯子與既有大廠往上爬，12-02 v0.2.3，第 13 節有一則 12 月補記，含 Wilkinson 長文的對讀）→ `layers-melting`（番外，分層融化：SoR／SoE 這些詞的來歷，哪幾層先融，12-02 v3.1）→ `no-exchange-rate`（第三篇，見上）。對讀 `ai-platform-2026-12`：剩下的紀錄層怎麼開門，四家廠商怎麼對外部 agent 計費。三篇頁首都有「這個系列」連結，12 月的補記只加不改原文
+**AI × 企業軟體**（紀錄系統這條線）：`incumbents-are-coming`（主篇，工作比紀錄大：a16z 四級梯子與既有大廠往上爬，12-02 v0.2.4，第 13 節有一則 12 月補記，含 Wilkinson 長文的對讀，連到 `wealth-ladder-6`）→ `layers-melting`（番外，分層融化：SoR／SoE 這些詞的來歷，哪幾層先融，12-02 v3.1）→ `no-exchange-rate`（第三篇，見上）。對讀 `ai-platform-2026-12`：剩下的紀錄層怎麼開門，四家廠商怎麼對外部 agent 計費。三篇頁首都有「這個系列」連結，12 月的補記只加不改原文
+
+**財富階梯**（Debug 人生，以《財富階梯》的六階當索引）：`wealth-ladder-6`（第六階個案，12-02 v0.3：還在梯子上的人說，梯子要斷了。Andrew Wilkinson 與 Tiny 的帳按年份拆開）。對讀 `incumbents-are-coming` 第 13 節（他那篇軟體末日長文的論點查核）、`winners-win-themselves`（集中與分散）。其餘各階還沒寫
 
 **知行筆記**：`dankoe-one-day`（有效成分三樣）→ `knowing-is-dear`（行變便宜、知還貴）→ `practice-on-purpose`（實作篇：順便學會的要另外練）
 
