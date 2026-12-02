@@ -63,7 +63,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 
 **分層讀法**
 - `layers-of-llm`（上）：不是誰追上誰，而是哪一層（美中 AI 與半導體）
-- `no-exchange-rate`（下）：AI 支出的三本帳、四種單位。同時是「AI × 企業軟體」那條線的第三篇
+- `no-exchange-rate`（下）：AI 支出的三本帳、四種單位。同時是「AI × 企業軟體」那條線的第三篇。12-02 頁首加一行 NEXT 連到續篇，原文未動
 - `who-is-using`（番外一）：貨到哪、票開給誰、誰在用
 - `who-is-using-micro`（番外二）：月租沒變，單價在改
 - `who-reads-the-meter`（續篇，接 `no-exchange-rate`，12-02 v0.2.1）：錶還沒校，度數已經加在一起。token 當計費單位成立，當度量衡還不成立；從《Token經濟》一書出發，中國、美國、歐洲對照。對讀 `who-is-using-micro`
