@@ -113,6 +113,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `flying-geese-servers-back`（2026-12-01，Q62，下篇；原稿在 `research/flying-geese-servers-back/`）：日本→台灣→東南亞的轉移鏈只在成衣和鞋成立，電子從一開始就沒排隊，伺服器的進口來源往回走（2025 年美國進口的處理單元 HS 8471.50，按金額九成來自墨西哥和台灣，越南 0.8%；東南亞接到的是零件）。只補了 `ai-rack-taiwan-share` 的進口來源；AI 整櫃最後在哪裡組裝仍待查。2026-12-01 修正措辭：進口金額占比不等於整櫃組裝占比，舊版存 `research/flying-geese-servers-back/report-v1.html`。
 - `sms-otp-who-pays`（2026-12-01，Q49；原稿在 `research/sms-otp-who-pays/`）：換掉簡訊驗證碼，補到的是最小的那個洞：網銀的錢被轉走誰賠（盜轉、木馬、被騙轉三條路各對到哪條法規、誰舉證；11 月 165 財損 52.7 億、假投資約四成；英國被騙轉退款 61% 對照；金管會 14 項自評與簡訊 OTP 退場時程）。
 - `ai-crypto-one-missing-bit`（2026-12-02，Q71；原稿在 `research/ai-crypto-one-missing-bit/`）：AI 沒算開你的網銀，逼台灣換證的是少 1 個位元（Anthropic 格密碼論文與 CIRG 評估：對 ML-KEM／ML-DSA 不實用；RSA 公開紀錄 896 位元；TWCA 5.3 萬張憑證撤換；後量子遷移時程；三個網路說法查證）。延伸 `zkp-report`。
+- `founder-came-back`（2026-12-03，Q64 v2；原稿在 `research/founder-came-back/`）：創辦人回來了，不等於沒事了（黃仁勳辭職 11 天又復職、回鍋執行長平均成績比新人差、Nvidia 年報不點名、Tesla 點名 Musk 卻沒有接班人、SpaceX 招股書、被踢走回不去的 CEO、12/1 證詞的 EAR「知情」分階、美超微與上海機櫃案）。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
