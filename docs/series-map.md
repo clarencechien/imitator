@@ -120,7 +120,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `starbucks-15-dollar-still-there`（2026-12-05，Q70；兩輪 Opus 查核＋Fable 立論審；同日 v1.1 第二輪 Fable 立論審；原稿在 `research/starbucks-15-dollar-still-there/`）：罵了七週，那 15 元還在（去冰補滿收費沒改、常態優惠早就綁在統一集團的卡和點數、統一超營收照不到星巴克、股價沒有證據）。
 - `rate-hike-principal-month`（2026-12-05，Q58；Opus 查核；同日 v1.1 Fable 立論審，補逐題答案、標題適用範圍、斷頭潮量級；原稿在 `research/rate-hike-principal-month/`）：該怕的不是央行升息，是開始還本金那個月（新青安「3+3」補貼退場、寬限期到期時間表、半碼月付試算、存款族與房貸族）。央行 12/17 理監事會後可能更新。
 - `factory-back-not-jobs`（2026-12-05，Q60，接 `export-boom-jobs`（Q33）的下篇；GPT 初稿，Fable 查＋Opus 補查＋Fable 立論審；原稿在 `research/factory-back-not-jobs/`）：別把「工廠回台」當成工作回來了（在台生產比重算的是訂單金額；搬線的是貿易戰、拉高比重的是 AI 訂單；電子資訊業僱用 +2.9% 但被其他行業蓋過；愈新的投資案愈吃資本）。
-- `account-locked-everything`（2026-12-05，Q68；Opus 補查＋Fable 立論審；原稿在 `research/account-locked-everything/`）：帳號被鎖，停的是全部，先留一條後路（Google 停用一級影響整個帳號；EU DSA 透明度報告的停權與申訴推翻數；誤判率沒有數字）。
+- `account-locked-everything`（2026-12-05，Q68；v1.1 2026-12-07 重整並加入樂高 YouTuber 被告案例；舊版 `research/account-locked-everything/report-v1.html`）：帳號被鎖，停的是全部，先留一條後路（Google 停用一級影響整個帳號；EU DSA 透明度報告的停權與申訴推翻數；誤判率沒有數字）。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
