@@ -126,6 +126,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `factory-back-not-jobs`（2026-12-05，Q60，接 `export-boom-jobs`（Q33）的下篇；v1.2 2026-12-07 拿掉製作痕跡；舊版 `research/factory-back-not-jobs/report-v1.1.html`）：別把「工廠回台」當成工作回來了（在台生產比重算的是訂單金額；搬線的是貿易戰、拉高比重的是 AI 訂單；電子資訊業僱用 +2.9% 但被其他行業蓋過；愈新的投資案愈吃資本）。
 - `account-locked-everything`（2026-12-05，Q68；v1.1 2026-12-07 重整並加入樂高 YouTuber 被告案例；舊版 `research/account-locked-everything/report-v1.html`）：帳號被鎖，停的是全部，先留一條後路（Google 停用一級影響整個帳號；EU DSA 透明度報告的停權與申訴推翻數；誤判率沒有數字）。
 - `globalization-cheap-only-shippable`（2026-12-07，Q101 v1.2；原稿在 `research/globalization-cheap-only-shippable/`）：全球化只讓裝得上船的東西變便宜，而且是 19 世紀才開始（香料價差三種時期、貨櫃化、美台 CPI 分項、iPhone 與比亞迪海鷗、304 不鏽鋼鍋的礦到貨架、中國衝擊與消費占比、各國對中國電動車關稅）。下篇 Q132（中國產業補貼），排隊中；接 `export-boom-jobs`、`flying-geese-servers-back`。
+- `app-cheap-second-shop-hard`（2026-12-07，Q69 v1.4；原稿在 `research/app-cheap-second-shop-hard/`）：寫 App 變便宜了，賣給第二家店沒有變容易（Squire、iCHEF 與「先下場再寫軟體」；自用划算，賣給同行是小生意，一年 10 萬美元的只有 2.4%；長成 Squire 千分之一到千分之二）。下集 Q131（個人與消費端的 AI coding），排隊中；連回分層系列。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
