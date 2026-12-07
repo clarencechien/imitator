@@ -40,6 +40,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 篇 | slug | 主軸 |
 |---|---|---|
 | 1 被動市值型 | `etf-passive-market-cap`（2026-11-24） | 外資在賣，本國散戶在接，新錢幾乎都進了 0050 |
+| 2 主動式 | `active-etf-beat-0050`（2026-12-07，Q29 v1.1） | 主動式 ETF 贏 0050 嗎？換個起算日，答案就反過來（含 00981A 年初短暫持有 0050／0052） |
 | 2 主動式 | 未發佈 | |
 | 3 槓桿型 | 未發佈 | |
 
@@ -65,7 +66,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `layers-of-llm`（上）：不是誰追上誰，而是哪一層（美中 AI 與半導體）
 - `no-exchange-rate`（下）：AI 支出的三本帳、四種單位。同時是「AI × 企業軟體」那條線的第三篇。12-02 頁首加一行 NEXT 連到續篇，原文未動
 - `who-is-using`（番外一）：貨到哪、票開給誰、誰在用
-- `who-is-using-micro`（番外二）：月租沒變，單價在改
+- `who-is-using-micro`（番外二，v0.4 2026-12-07 加各家訂閱倍數表 16 列、聊天與企業方案；舊版 `research/who-is-using-micro/`）：月租沒變，單價在改
 - `who-reads-the-meter`（續篇，接 `no-exchange-rate`，12-02 v0.2.1）：錶還沒校，度數已經加在一起。token 當計費單位成立，當度量衡還不成立；從《Token經濟》一書出發，中國、美國、歐洲對照。對讀 `who-is-using-micro`
 
 **AI × 企業軟體**（紀錄系統這條線）：`incumbents-are-coming`（主篇，工作比紀錄大：a16z 四級梯子與既有大廠往上爬，12-02 v0.2.4，第 13 節有一則 12 月補記，含 Wilkinson 長文的對讀，連到 `wealth-ladder-6`）→ `layers-melting`（番外，分層融化：SoR／SoE 這些詞的來歷，哪幾層先融，12-02 v3.1）→ `no-exchange-rate`（第三篇，見上）。對讀 `ai-platform-2026-12`：剩下的紀錄層怎麼開門，四家廠商怎麼對外部 agent 計費。三篇頁首都有「這個系列」連結，12 月的補記只加不改原文
