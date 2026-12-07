@@ -1,0 +1,1046 @@
+<!doctype html>
+<!-- 主軸：看到「AI 自己看螢幕操作」的 demo，先問它是手還是腦。打暗黑 4 的是手（每秒幾十次的控制模型），從選項裡挑答案的決策 API 是腦（每秒幾次的選擇題）；兩個是上下層，不是同一種東西，再各自拿延遲、成本、準確率三把尺量。 -->
+<!-- 標題、導言、每一節的第一句都扣回主軸，每一節最後用一句 p.mark 收。正文 8 張圖、3 張表；每張圖的數字收在圖底下的 details，其餘在附錄「完整數據」。 -->
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="imitator-origin" content="autoresearch Q79 · reviewed">
+<meta name="imitator-style" content="v3">
+<meta name="imitator-register" content="評測 — 把「AI 看畫面打暗黑 4」和「AI 從選項裡挑答案」放上同一張測試台，用延遲、成本、準確率三把尺各量一次，分出哪個是手、哪個是腦">
+<meta name="imitator-reference" content="1990 年代台灣電腦遊戲雜誌的硬體評測頁：微黃的雜誌內頁紙、一條一條的跑分橫條圖、等寬字的規格欄、藍黑墨水蓋的編輯評語戳">
+<meta name="imitator-paper" content="hsl(54 34% 93%)">
+<meta name="imitator-accent" content="hsl(214 62% 30%)">
+<title>自動研究｜AI 會打暗黑 4 了：先問它是手，還是腦</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=Noto+Sans+TC:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* imitator report chassis — v3
+ *
+ * Source: https://github.com/clarencechien/imitator/blob/main/style/report.css
+ * How to use it: https://github.com/clarencechien/imitator/blob/main/style/STYLE.md
+ *
+ * This is NOT a house style. A report here is an essay with a point of view —
+ * it should look like someone made it, not like it came off a line. So this
+ * file fixes only what every report must get right no matter its voice:
+ * readability, structure, responsiveness, dark mode, motion hygiene, print.
+ *
+ * Everything that carries voice — paper and ink colours, the accent, which
+ * typefaces do which job, how big the headline is, how sections are signposted
+ * — is yours to choose per report. The tokens in §1 are the seams: override
+ * them in a <style> block AFTER this one and the whole chassis follows.
+ *
+ * Paste this file verbatim. Do not link it at runtime.
+ */
+
+/* ── §1 Tokens ───────────────────────────────────────────────────────────
+ *
+ * Override any of these per report. The defaults are a plain warm neutral —
+ * deliberately unremarkable, so a report that overrides nothing is readable
+ * but obviously unfinished. Redefine BOTH modes: dark is chosen, never an
+ * automatic flip.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- voice: expect to override every one of these --- */
+  --paper: #fbfbfa;        /* page */
+  --card: #ffffff;         /* raised surface */
+  --ink: #1a1a19;          /* primary text */
+  --ink-2: #4a4a46;        /* secondary text */
+  --mist: #6b6b68;         /* labels, captions, axis ticks */
+  --rule: #e6e6e3;         /* hairlines */
+  --rule-hard: #d3d3ce;    /* the one heavy rule per section */
+  --accent: #b0552b;       /* links, the coloured word, section numbers */
+  --accent-soft: #efe7df;  /* accent at wash strength — chips, marks */
+
+  /* --- faces: four jobs. Give them real families; --disp and --serif may be
+         the same as --sans if the report's voice is plain. --- */
+  --sans:  ui-sans-serif, system-ui, -apple-system, "Noto Sans TC",
+           "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --disp:  var(--sans);    /* headlines */
+  --mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- type scale ---
+     Body is deliberately large: this is long-form prose in Chinese, read on a
+     phone as often as a laptop. 17px is the floor, not the target. */
+  --fs-body: clamp(1.0625rem, 1.01rem + .28vw, 1.1875rem);   /* 17 → 19 */
+  --fs-sm:   clamp(.875rem, .85rem + .12vw, .9375rem);       /* 14 → 15 */
+  --fs-xs:   .8125rem;                                        /* 13 — labels only */
+  --lh-body: 1.85;         /* CJK needs more leading than Latin */
+
+  --fs-display: clamp(2.6rem, 1.4rem + 5.4vw, 5.25rem);      /* the one big headline */
+  --fs-1: clamp(1.85rem, 1.45rem + 1.9vw, 2.75rem);
+  --fs-2: clamp(1.4rem, 1.24rem + .78vw, 1.85rem);
+  --fs-3: clamp(1.14rem, 1.08rem + .3vw, 1.32rem);
+
+  /* --- spacing --- */
+  --sp-1: .25rem; --sp-2: .5rem;  --sp-3: .75rem; --sp-4: 1.15rem;
+  --sp-5: 1.75rem; --sp-6: 2.75rem; --sp-7: 4.5rem;
+
+  --radius: 10px;
+  --measure: 34em;         /* prose column ≈ 34 CJK characters */
+  --page: 46rem;           /* text column */
+  --page-wide: 66rem;      /* wide devices: tables, figures, tile rows */
+
+  /* How far a wide device spills into the gutter on each side. Bounded by the
+     gutter that actually exists, so it can never push the page sideways. */
+  --bleed: min((var(--page-wide) - var(--page)) / 2, max(0px, (100vw - var(--page)) / 2));
+
+  /* --- motion ---
+     Strong curves only. The built-in CSS easings are too weak to read as
+     intentional, and ease-in on anything a reader is watching feels sluggish. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 160ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;       /* entrances only — never a UI response */
+}
+
+/* Dark is a second set of choices, not an inversion. Declared under both
+   scopes so an in-page toggle wins either way. A report that overrides the
+   light tokens MUST override these too. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --paper: #191917; --card: #222220;
+    --ink: #eeeeec; --ink-2: #b8b8b3; --mist: #9a9a95;
+    --rule: #333331; --rule-hard: #454542;
+    --accent: #e08a5c; --accent-soft: #3a2f28;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #191917; --card: #222220;
+  --ink: #eeeeec; --ink-2: #b8b8b3; --mist: #9a9a95;
+  --rule: #333331; --rule-hard: #454542;
+  --accent: #e08a5c; --accent-soft: #3a2f28;
+}
+
+/* Chart series colours are NOT part of the voice. They are the one palette a
+   report must not re-pick: the order is what keeps adjacent series apart under
+   colour blindness, and it was validated with a tool rather than an eye. Use
+   them in order, never cycle past --c6. */
+:root {
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a;
+  --c4: #eda100; --c5: #e87ba4; --c6: #008300;
+  --good: #0ca30c; --warn: #fab219; --critical: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --c1: #3987e5; --c2: #d95926; --c3: #199e70;
+    --c4: #c98500; --c5: #d55181; --c6: #008300;
+  }
+}
+:root[data-theme="dark"] {
+  --c1: #3987e5; --c2: #d95926; --c3: #199e70;
+  --c4: #c98500; --c5: #d55181; --c6: #008300;
+}
+
+/* ── §2 Base & readability ───────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--fs-body)/var(--lh-body) var(--sans);
+  overflow-wrap: break-word;
+  line-break: strict;
+  -webkit-text-size-adjust: 100%;
+  /* Progressive: tightens CJK punctuation where the browser supports it. */
+  text-spacing-trim: trim-start;
+}
+
+p { text-wrap: pretty; }
+h1, h2, h3, h4, .display { text-wrap: balance; }
+
+img, svg, video, canvas { max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: from-font; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px;
+}
+::selection { background: var(--accent-soft); }
+
+/* ── §3 Layout ───────────────────────────────────────────────────────────── */
+
+.report {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(2rem, 1.2rem + 3.5vw, 5rem) clamp(1.15rem, .7rem + 2.4vw, 2.5rem) 6rem;
+}
+.report > * { max-width: var(--measure); }
+/* Figures, tables and full-width devices opt out of the prose measure. A
+   <section> or <article> is a pass-through: it must not inherit the measure,
+   or every table inside it is trapped at 34em — so the prose cap is re-applied
+   to its children instead. */
+.report :is(figure, .table-scroll, .wide, hr, .tiles, .cols, .banner) { max-width: none; }
+.report > :is(section, article) { max-width: none; }
+.report > :is(section, article) > * { max-width: var(--measure); }
+.report > :is(section, article) > :is(figure, .table-scroll, .wide, hr, .tiles, .cols, .banner) { max-width: none; }
+/* Grid items get min-width: 0 so one unbreakable string cannot widen the track.
+   Any grid you write yourself needs the same — see STYLE.md. */
+.cols > *, .tiles > * { min-width: 0; }
+.cols  { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.tiles { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin-block: var(--sp-5); }
+.card  { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--sp-5); }
+
+/* The text column stays narrow; the wide devices breathe out into the gutter.
+   Tables get this by default — a table trapped at the prose measure is the
+   single most common way a report becomes unusable on a desktop. .wide opts
+   anything else in (a tile row, a chart, a figure).
+
+   It widens by whatever gutter actually exists and no more, so it can never
+   push the page sideways — which the obvious `width + 50% margin` breakout
+   does the moment its percentage resolves against the wrong box.
+   Declared last on purpose: any component using the `margin` shorthand would
+   otherwise zero out the inline margins this depends on. */
+.wide, .table-scroll { margin-inline: calc(-1 * var(--bleed)); }
+
+/* ── §4 Structure & editorial devices ────────────────────────────────────── */
+
+/* The headline. .display is the one oversized thing in the document; a
+   coloured <em> inside it is the report's signature — use it once. */
+.display {
+  font-family: var(--disp);
+  font-size: var(--fs-display);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  font-weight: 700;
+  margin: 0 0 var(--sp-4);
+}
+.display em { font-style: normal; color: var(--accent); }
+
+h1, h2, h3 { font-family: var(--disp); line-height: 1.25; letter-spacing: -.012em; margin: 0; font-weight: 680; }
+h1 { font-size: var(--fs-1); }
+h2 { font-size: var(--fs-2); margin: var(--sp-7) 0 var(--sp-4); }
+h3 { font-size: var(--fs-3); margin: var(--sp-5) 0 var(--sp-2); }
+h2 + h3 { margin-top: var(--sp-4); }
+p, ul, ol { margin: 0 0 var(--sp-4); }
+li + li { margin-top: var(--sp-2); }
+
+/* The signpost. Mono, letterspaced, small — it gives a document a spine:
+   序幕 · PROLOGUE / 01 · VOCABULARY / 第一幕 · 1973 */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex; align-items: center; gap: var(--sp-3);
+  margin: var(--sp-7) 0 var(--sp-2);
+}
+.eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.eyebrow + h2 { margin-top: 0; }
+
+.lede { font-size: 1.15em; line-height: 1.7; color: var(--ink-2); }
+.byline { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .06em; color: var(--mist); }
+
+/* A sentence worth stopping on. Not a highlighter pen on a whole paragraph. */
+.mark { background: var(--accent-soft); box-shadow: 0 0 0 .18em var(--accent-soft); border-radius: 2px; }
+
+/* An inverted label that interrupts the column: 接回 VOL.1 */
+.chip {
+  display: inline-block; background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em;
+  padding: .2em .55em; border-radius: 3px; vertical-align: .08em;
+}
+.chip.soft { background: var(--accent-soft); color: var(--ink-2); }
+
+/* A line pulled out of the argument, set large. Never a repeat of the lede. */
+.pull {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem);
+  line-height: 1.5; color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding: var(--sp-2) 0 var(--sp-2) var(--sp-5);
+  margin-block: var(--sp-6);
+}
+
+blockquote { margin-block: var(--sp-5); padding-left: var(--sp-5); border-left: 2px solid var(--rule-hard); color: var(--ink-2); }
+.note { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--card); padding: var(--sp-5); margin-block: var(--sp-6); }
+.note > :last-child { margin-bottom: 0; }
+.note .head { font-weight: 680; margin-bottom: var(--sp-2); }
+.note.good { border-left-color: var(--good); }
+.note.warn { border-left-color: var(--warn); }
+.note.critical { border-left-color: var(--critical); }
+
+code, kbd, samp { font-family: var(--mono); font-size: .88em; }
+/* A URL or a scope string inside <code> has no break opportunity, so it becomes
+   the min-content width of everything containing it. Inside a grid track — whose
+   default min-width is auto, i.e. min-content — that one string widens the track
+   past the viewport and the whole page scrolls sideways. Breaking it here fixes
+   the cause; see also the note on custom grids in STYLE.md. */
+:not(pre) > code {
+  background: var(--accent-soft); padding: .12em .4em; border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: var(--card); border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent); border-radius: var(--radius);
+  padding: var(--sp-5); overflow-x: auto;
+  font-size: var(--fs-sm); line-height: 1.7;
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin-block: var(--sp-7); }
+
+/* ── §5 Figures, charts, tables ──────────────────────────────────────────── */
+
+.stat { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); }
+.stat .label { font-size: var(--fs-xs); color: var(--mist); margin: 0 0 var(--sp-1); }
+.stat .value { font-family: var(--disp); font-size: 1.75rem; font-weight: 680; line-height: 1.15; letter-spacing: -.02em; }
+.stat .delta { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-1); display: flex; align-items: center; gap: .3em; }
+.delta.up::before   { content: "▲"; font-size: .8em; color: var(--good); }
+.delta.down::before { content: "▼"; font-size: .8em; color: var(--critical); }
+
+/* At most one per report. */
+.hero { font-family: var(--disp); font-size: clamp(3rem, 2rem + 4vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; margin: var(--sp-2) 0; }
+
+figure { margin-block: var(--sp-6); }
+figure > .title { font-family: var(--disp); font-size: var(--fs-3); font-weight: 680; margin: 0 0 var(--sp-1); }
+figure > .subtitle, figure > figcaption { font-size: var(--fs-sm); color: var(--mist); }
+figure > .subtitle { margin: 0 0 var(--sp-4); }
+figure > figcaption { margin-top: var(--sp-3); }
+
+/* A viewBox scales the TEXT too: let a chart shrink freely to a 375px screen
+   and its 12px labels render at 6px. So the rendered width is bounded and the
+   chart scrolls in its own box below the floor, like a wide table.
+   Author charts on a 640-unit viewBox with font-size 12. */
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; height: auto; width: 100%; min-width: 34rem; max-width: 44rem; overflow: visible; }
+.chart .grid  { stroke: var(--rule); stroke-width: 1; }
+.chart .axis  { fill: var(--mist); font-size: 12px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.chart .label { fill: var(--ink-2); font-size: 12px; font-family: var(--sans); }
+.chart .line  { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot   { stroke: var(--card); stroke-width: 2; }
+.chart .bar   { rx: 4; }
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: var(--fs-sm); color: var(--ink-2); margin-top: var(--sp-3); }
+.legend .key { display: inline-flex; align-items: center; gap: .45em; }
+.legend .swatch { width: .7em; height: .7em; border-radius: 2px; flex: none; }
+
+.datatable > summary {
+  cursor: pointer; font-size: var(--fs-sm); color: var(--mist);
+  padding: var(--sp-2) 0; min-height: 44px;
+  display: flex; align-items: center; gap: .4em; list-style: none;
+}
+.datatable > summary::-webkit-details-marker { display: none; }
+.datatable > summary::before { content: "▸"; transition: transform var(--dur-fast) var(--ease-out); }
+.datatable[open] > summary::before { transform: rotate(90deg); }
+
+/* Every table lives in this wrapper: it scrolls itself instead of widening
+   the page. On a desktop it should never need to — cells wrap and the wrapper
+   widens into the gutter. On a phone a table with real columns still has to
+   scroll, and that is the correct trade: a model number broken across three
+   lines is worse than a swipe. `overscroll-behavior-inline` keeps that swipe
+   inside the table instead of dragging the page or triggering back-navigation. */
+.table-scroll { overflow-x: auto; overscroll-behavior-inline: contain; margin-block: var(--sp-5); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+
+/* Phone: the first column is the row's label — pin it, so what you are reading
+   the specs OF stays on screen while you swipe through them, and the shadow at
+   its edge says there is more to the right. Add .plain to opt a table out (a
+   two-column table, or one whose first column is not a label). Semantics are
+   untouched: nothing here changes `display`, so the table is still a table to
+   a screen reader. */
+@media (max-width: 40rem) {
+  .table-scroll:not(.plain) :is(th, td):first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--card);
+    box-shadow: 1px 0 0 var(--rule), 7px 0 7px -7px rgb(0 0 0 / .22);
+  }
+  .table-scroll:not(.plain) th:first-child { z-index: 2; }
+}
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 620; color: var(--ink-2); background: var(--card); position: sticky; top: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Cells wrap by default: nowrap makes a table's min-content width the sum of
+   every cell's longest unbroken line, which is what forces the horizontal
+   scroll. Opt individual cells out — a model number, a date, a figure — with
+   .nowrap. (`.wrap` is the old opt-in, kept so it stays a no-op.) */
+.nowrap, td.nowrap, th.nowrap { white-space: nowrap; }
+td.wrap { white-space: normal; }
+/* A mono sub-label under a term, the way a glossary sets it. */
+td .sub { display: block; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em; color: var(--mist); text-transform: uppercase; margin-top: .15em; }
+
+/* ── §6 Motion ───────────────────────────────────────────────────────────────
+ *
+ * A report is read, not operated, so motion here has exactly one job: mark
+ * arrival. Entrances only, on the reader's own scroll, and only for elements
+ * that carry a beat — a section opening, a figure, a pulled line. Never on
+ * body paragraphs, and never anything that has to finish before the reader
+ * can read.
+ *
+ * All of it is progressive: without scroll-driven animation support every
+ * element is simply already visible. Nothing is gated behind motion.
+ */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes reveal-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    /* Group entrance: 30–80ms between items reads as one gesture. Longer
+       feels slow, and it is decorative — nothing waits for it. */
+    .stagger > * { animation: reveal-in var(--dur-slow) var(--ease-out) both; }
+    .stagger > :nth-child(2) { animation-delay: 60ms; }
+    .stagger > :nth-child(3) { animation-delay: 120ms; }
+    .stagger > :nth-child(4) { animation-delay: 180ms; }
+    .stagger > :nth-child(n+5) { animation-delay: 240ms; }
+  }
+}
+
+/* The theme toggle: one fixed button that flips data-theme on <html>. It exists
+   because a reader whose every device is dark can otherwise never see the light
+   palette a report designed — and vice versa. State lives in a variable (storage
+   APIs throw in the sandbox), so it resets on reload; that is the correct trade.
+   Until the reader clicks, <html> stays un-stamped and the page follows the
+   system. Markup and the five-line script are in STYLE.md, floor item 5. */
+.theme-toggle {
+  position: fixed; top: 1rem; right: 1rem; z-index: 20;
+  min-height: 44px; padding: .4rem .85rem;
+  background: var(--card); color: var(--ink-2);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  font: var(--fs-xs)/1 var(--mono); letter-spacing: .06em; cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--ink); }
+@media (max-width: 40rem) { .theme-toggle { top: auto; bottom: 1rem; } }
+
+/* Reading progress, drawn by the scroll position itself — no JS, no listener. */
+.progress {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 10;
+  background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .progress { animation: progress linear both; animation-timeline: scroll(root block); }
+  @keyframes progress { to { transform: scaleX(1); } }
+}
+@media (prefers-reduced-motion: reduce) { .progress { display: none; } }
+
+/* Pressable things acknowledge the press. Hover motion is gated — a touch
+   device fires :hover on tap and the animation reads as a glitch. */
+@media (hover: hover) and (pointer: fine) {
+  a[href], .chip, summary { transition: color var(--dur-fast) var(--ease-out); }
+}
+button:active, summary:active { transform: scale(.98); }
+button, summary { transition: transform var(--dur-fast) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Gentler, not zero: colour and opacity stay, movement goes. */
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* ── §7 Print & forced colours ───────────────────────────────────────────── */
+
+@media print {
+  :root { --paper: #fff; --card: #fff; --ink: #000; --ink-2: #333; --mist: #555; --rule: #ccc; }
+  .report { max-width: none; padding: 0; }
+  .report > * { max-width: none; }
+  .progress, .theme-toggle, .datatable > summary { display: none; }
+  .datatable { display: block; }
+  /* A scroll-driven entrance never runs on paper — without this, everything
+     marked .reveal prints as blank space. Content is never gated behind
+     motion; this is the rule that keeps that true. */
+  .reveal, .stagger > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  figure, .card, .stat, .table-scroll, .note, pre { break-inside: avoid; }
+  h2, h3, .eyebrow { break-after: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; }
+}
+
+@media (forced-colors: active) {
+  .card, .stat, .table-scroll, .note, pre, .chip { border: 1px solid CanvasText; }
+  .mark { background: Mark; color: MarkText; box-shadow: none; }
+}
+
+</style>
+<style>
+/* REGISTER:  評測 — 把「AI 看畫面打暗黑 4」和「AI 從選項裡挑答案」放上同一張測試台，用延遲、成本、準確率三把尺各量一次，分出哪個是手、哪個是腦。讀者是看到直播新聞的玩家，和正在評估要不要用決策 API 的小團隊。
+   REFERENCE: 1990 年代台灣電腦遊戲雜誌的硬體評測頁 — 微黃的雜誌內頁紙、一條一條的跑分橫條圖、等寬字的規格欄、文末一枚藍黑墨水的編輯評語戳。
+   PAPER:     放了三十年的雜誌內頁紙 — 微黃，偏一點綠，hsl(54 34% 93%)。
+   VOICE:     藍黑墨只給標題裡的那個字、頁次和連結；標題用窄體拉丁字配黑體中文，像評測頁的大標；數字和規格用等寬字；「自己算的」「廠商自述」「媒體轉述」「未核實」「推論」用小戳記標在數字旁。
+   NOT:       發表會的投影片，也不是排行榜。沒有冠軍、沒有分數總評，判定只寫在每把尺量得到的範圍內。
+   RECENT:    paper 262° 268° 174° · accent 258° 24° 356° — paper 54° 離最近的 174° 有 120°，accent 214° 離最近的 258° 有 44°，都夠遠，不用改。 */
+:root {
+  --paper: hsl(54 34% 93%);
+  --card: hsl(54 40% 97%);
+  --ink: hsl(48 20% 11%);
+  --ink-2: hsl(48 12% 26%);
+  --mist: hsl(48 8% 36%);
+  --rule: hsl(54 22% 81%);
+  --rule-hard: hsl(54 16% 64%);
+  --accent: hsl(214 62% 30%);
+  --accent-soft: hsl(212 38% 86%);
+  --stripe: hsl(54 30% 95%);
+  --disp: "IBM Plex Sans Condensed", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --serif: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --paper: hsl(222 20% 9%);
+    --card: hsl(222 18% 12%);
+    --ink: hsl(52 28% 90%);
+    --ink-2: hsl(52 14% 76%);
+    --mist: hsl(52 8% 63%);
+    --rule: hsl(222 12% 22%);
+    --rule-hard: hsl(222 10% 34%);
+    --accent: hsl(212 72% 72%);
+    --accent-soft: hsl(216 34% 20%);
+    --stripe: hsl(222 16% 13%);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: hsl(222 20% 9%);
+  --card: hsl(222 18% 12%);
+  --ink: hsl(52 28% 90%);
+  --ink-2: hsl(52 14% 76%);
+  --mist: hsl(52 8% 63%);
+  --rule: hsl(222 12% 22%);
+  --rule-hard: hsl(222 10% 34%);
+  --accent: hsl(212 72% 72%);
+  --accent-soft: hsl(216 34% 20%);
+  --stripe: hsl(222 16% 13%);
+}
+
+/* 規格欄：等寬數字、隔列淡底 */
+table { font-variant-numeric: tabular-nums; }
+tbody tr:nth-child(even) td { background: var(--stripe); }
+th { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .06em; font-weight: 500; border-bottom: 1px solid var(--rule-hard); }
+td.num { font-family: var(--mono); font-size: .92em; }
+td a { overflow-wrap: anywhere; }
+.table-scroll caption { caption-side: top; text-align: left; padding: .8rem .9rem .2rem; font-size: var(--fs-sm); color: var(--ink-2); font-weight: 700; }
+
+/* 戳記 */
+.tag {
+  display: inline-block; font-family: var(--mono); font-size: .72em; letter-spacing: .04em;
+  color: var(--accent); border: 1px solid currentColor; border-radius: 2px;
+  padding: 0 .35em; line-height: 1.5; vertical-align: .1em; white-space: nowrap;
+}
+.tag.unv { color: var(--mist); border-style: dashed; }
+
+/* 頁首：評測頁的受測機種欄 */
+.bench-head {
+  font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em; color: var(--mist);
+  border-top: 2px solid var(--accent); border-bottom: 1px solid var(--rule-hard);
+  padding: var(--sp-2) 0; margin: 0 0 var(--sp-5);
+  display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4);
+}
+.bench-head span { min-width: 0; }
+
+.stat .value { font-family: var(--mono); font-weight: 500; font-size: 1.55rem; letter-spacing: -.01em; }
+.stat .src { font-size: var(--fs-xs); color: var(--mist); margin-top: var(--sp-1); }
+.verdict { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .04em; color: var(--accent); white-space: nowrap; }
+h3 { font-family: var(--sans); font-weight: 700; }
+h3.apx { margin-top: var(--sp-6); }
+blockquote.en { font-family: var(--mono); font-size: .95rem; border-left: 2px solid var(--accent); padding-left: var(--sp-4); margin-inline: 0; color: var(--ink-2); }
+.answer-list { padding-left: 1.2em; }
+.answer-list li::marker { color: var(--accent); }
+
+/* 圖：inline SVG，viewBox 寬 360，手機 390px 時 1 單位約 1px。只用上面的配色變數，深色模式跟著變。 */
+.viz { margin-inline: 0; }
+.viz .chart { overflow: visible; }
+.viz .chart svg { display: block; width: 100%; height: auto; min-width: 0; max-width: 31rem; overflow: visible; }
+.viz .legend { margin: 0 0 var(--sp-3); }
+.viz svg text { font-family: var(--sans); font-size: 13px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.viz svg text.v { fill: var(--ink); font-weight: 700; }
+.viz svg text.ax { fill: var(--mist); font-size: 12px; }
+.viz svg text.sm { font-size: 12px; }
+.viz svg text.hd { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .a { fill: var(--accent); }
+.viz svg .m { fill: var(--mist); }
+.viz svg .r { fill: var(--rule-hard); }
+.viz svg .s { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.viz svg .u { fill: none; stroke: var(--rule-hard); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.viz svg .bx { fill: var(--card); stroke: var(--rule-hard); stroke-width: 1.5; }
+.viz svg .g { stroke: var(--rule); stroke-width: 1; }
+.viz svg .ref { stroke: var(--ink-2); stroke-width: 1.5; }
+.viz svg .ar { stroke: var(--mist); stroke-width: 2; fill: none; }
+.viz svg .ah { fill: var(--mist); }
+.viz svg .dot { stroke: var(--paper); stroke-width: 2; }
+.viz .swatch.a { background: var(--accent); }
+.viz .swatch.m { background: var(--mist); }
+.viz .swatch.r { background: var(--rule-hard); }
+.viz .swatch.s { background: var(--accent-soft); outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+</style>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">theme · auto</button>
+
+<article class="report">
+<p class="ar-tag" style="font-family:var(--mono, ui-monospace, monospace);font-size:var(--fs-xs, .75rem);letter-spacing:.12em;color:var(--mist, #777);margin:0 0 var(--sp-5, 1.5rem);max-width:none">AUTORESEARCH · 自動研究 · Q79 · v1<span style="white-space:nowrap"> · 查詢日 2026-12-05</span></p>
+
+<header>
+<p class="bench-head"><span>受測 · Groktimus、決策 API、自架判斷層</span><span>量尺 · 延遲、成本、準確率</span></p>
+
+<p class="eyebrow">AI 看螢幕自己操作 · 遊戲 agent 與判斷層</p>
+<h1 class="display">AI 會打暗黑 4，<br>先問它是<em>手</em><br>還是腦</h1>
+<p class="lede">2026 年 12 月 1 日，SpaceX 和 Tesla 的 AI 團隊在 X 上直播，讓一個叫 Groktimus 的模型只看畫面、用鍵盤滑鼠玩暗黑破壞神 4，和幾位人類玩家同隊刷怪。官方說它輸入的是即時畫面，輸出的是鍵鼠動作。整場直播沒有公布任何一個反應時間的數字。</p>
+<p>這篇要回答的是：這種「看畫面打怪」的 AI，跟最近兩個多月很熱的「決策 API」（把問題寫成選擇題，讓模型只從選項裡挑）是不是同一回事，延遲撐不撐得住即時遊戲。我們之前用 37 美元驗過一套自架的選擇題判斷層，細節在 <a href="https://imitator.ai-apps.work/r/gb10-typed-decisions">〈Jev 式決策，值得做，而且不用買〉</a>和 <a href="https://imitator.ai-apps.work/r/jevlike-primer">〈jevlike 懶人包〉</a>，這裡只引用數字，不重講實驗。</p>
+<div class="note">
+<p class="head">利益揭露</p>
+<p>這篇由 Anthropic 的模型 Claude 撰寫。文中的電腦操作 agent 和決策 API 市場裡，Anthropic 的 Claude（含電腦操作功能和 Fable 系列模型）是競爭者之一。Jev 官方的倍數比較和 Vercel 的採用統計都拿 Fable 5.1 當對照組。凡是提到 Anthropic 產品的比較，請讀者自己再看一次原始來源。</p>
+</div>
+</header>
+
+<!-- ───────────── 頁 00 ───────────── -->
+<section>
+<p class="eyebrow reveal">頁 00 · 答案先講</p>
+<h2>不是同一回事：打暗黑的是手，挑答案的是腦</h2>
+
+<p>一般人的直覺是，AI 看畫面打怪和 AI 從選項裡挑答案都是「AI 做決定」，應該是同一種東西。既然已經能打暗黑 4，延遲問題大概也解決了。數字不支持這個直覺。兩者差了一個數量級的速度，做的也是不同層的事。</p>
+
+<div class="tiles stagger">
+  <div class="stat"><p class="label">手：專用控制模型出手一次</p><div class="value">5–50 毫秒</div><p class="delta">Figure 機器人快系統每秒 200 次，OpenAI VPT 每秒 20 次</p><p class="src"><a href="https://figure.ai/news/helix">Figure 2025-02</a>、<a href="https://arxiv.org/abs/2206.11795">VPT 2022-06</a>，換算<span class="tag">自己算的</span></p></div>
+  <div class="stat"><p class="label">腦：答一題選擇題</p><div class="value">73–137 毫秒</div><p class="delta">我們自己量的文字判斷；Jev 廠商自報 70–500 毫秒</p><p class="src"><a href="https://imitator.ai-apps.work/r/jevlike-primer">jevlike 懶人包</a>、<a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe 2026-09</a></p></div>
+  <div class="stat"><p class="label">12/1 直播公開的延遲數字</p><div class="value">0 個</div><p class="delta">四家報導都沒寫反應時間、難度和硬體</p><p class="src"><a href="https://teslanorth.com/2026/12/01/groktimus-diablo-iv-livestream/">Teslanorth</a>、<a href="https://driveteslacanada.ca/news/tesla-si-spacex-si-unveil-groktimus-diablo-iv/">Drive Tesla</a>、<a href="https://games.gg/news/groktimus-diablo-iv-december-livestream/">GAMES.GG</a>、<a href="https://www.thegamer.com/elon-musk-just-used-ai-to-invent-botting/">TheGamer</a></p></div>
+</div>
+
+<div class="pull reveal">手要每秒幾十次，而且得在機器旁邊跑。腦每秒幾次就夠，這才是決策 API 的位置。看到 AI 自己操作螢幕的 demo，先問它是哪一個。</div>
+
+<p>結論分三種。第一種是現在就量得出來的。專用的小型控制模型出手一次是 5 到 50 毫秒，選擇題式的判斷是 70 到 500 毫秒，通用大模型操作電腦做完一件事要數十分鐘。這三個是三層，速度各差一個數量級以上。</p>
+<p>第二種是分類。Groktimus 照官方自述屬於第一層，是手。決策 API 屬於第二層，是腦。腦可以管配裝、要不要撤退，管不了走位和閃避。</p>
+<p>第三種還沒有答案。Groktimus 實際多快、用什麼硬體、能不能獨自通關，官方都沒說。決策 API 上線第一天很多人試，三個月後還有多少人在用，沒有人公布。</p>
+
+<figure class="wide reveal viz">
+  <p class="title">圖 1　手、腦、通用 agent 是三層，速度各差十倍以上</p>
+  <div class="legend"><span class="key"><span class="swatch a"></span>手：專用控制模型</span><span class="key"><span class="swatch s"></span>腦：選擇題式判斷</span><span class="key"><span class="swatch m"></span>參考：人類、通用大模型</span></div>
+  <div class="chart"><svg viewBox="0 0 360 386" role="img" aria-label="每次動作要多久，對數刻度。Figure 快系統 5 毫秒，VPT 50 毫秒，我們的判斷 73 到 137 毫秒，Figure 慢系統 111 到 143 毫秒，Jev 自報 70 到 500 毫秒，人類 213 到 231 毫秒，一般大模型 3 到 329 秒，電腦操作 agent 數十分鐘，Groktimus 沒有公布。"><line class="g" x1="4.0" x2="4.0" y1="0" y2="364"/><text class="ax" x="4.0" y="380" text-anchor="start">1 毫秒</text><line class="g" x1="59.9" x2="59.9" y1="0" y2="364"/><line class="g" x1="115.7" x2="115.7" y1="0" y2="364"/><text class="ax" x="115.7" y="380" text-anchor="middle">0.1 秒</text><line class="g" x1="171.6" x2="171.6" y1="0" y2="364"/><text class="ax" x="171.6" y="380" text-anchor="middle">1 秒</text><line class="g" x1="227.5" x2="227.5" y1="0" y2="364"/><line class="g" x1="283.4" x2="283.4" y1="0" y2="364"/><text class="ax" x="283.4" y="380" text-anchor="middle">100 秒</text><line class="g" x1="339.2" x2="339.2" y1="0" y2="364"/><text class="ax" x="339.2" y="380" text-anchor="middle">17 分</text><text x="0" y="13">Figure 機器人的快系統（每秒 200 次）</text><text class="v" x="360" y="13" text-anchor="end">5 毫秒</text><circle class="a dot" cx="43.1" cy="26" r="6"><title>Figure 機器人的快系統（每秒 200 次） 5 毫秒</title></circle><text x="0" y="53">OpenAI VPT 玩 Minecraft（每秒 20 次）</text><text class="v" x="360" y="53" text-anchor="end">50 毫秒</text><circle class="a dot" cx="98.9" cy="66" r="6"><title>OpenAI VPT 玩 Minecraft（每秒 20 次） 50 毫秒</title></circle><text x="0" y="93">我們量的一題選擇題判斷（文字）</text><text class="v" x="360" y="93" text-anchor="end">73–137 毫秒</text><rect class="s" x="108.1" y="100" width="15.3" height="12" rx="3"><title>我們量的一題選擇題判斷（文字） 73–137 毫秒</title></rect><text x="0" y="133">Figure 機器人的慢系統（每秒 7–9 次）</text><text class="v" x="360" y="133" text-anchor="end">111–143 毫秒</text><rect class="s" x="118.3" y="140" width="7.0" height="12" rx="3"><title>Figure 機器人的慢系統（每秒 7–9 次） 111–143 毫秒</title></rect><text x="0" y="173">Jev 廠商自報</text><text class="v" x="360" y="173" text-anchor="end">70–500 毫秒</text><rect class="s" x="107.1" y="180" width="47.7" height="12" rx="3"><title>Jev 廠商自報 70–500 毫秒</title></rect><text x="0" y="213">人類看到就按</text><text class="v" x="360" y="213" text-anchor="end">213–231 毫秒</text><rect class="m" x="134.1" y="220" width="7.0" height="12" rx="3"><title>人類看到就按 213–231 毫秒</title></rect><text x="0" y="253">一般大模型回答一次（Jev 文內引用）</text><text class="v" x="360" y="253" text-anchor="end">3–329 秒</text><rect class="m" x="198.3" y="260" width="114.0" height="12" rx="3"><title>一般大模型回答一次（Jev 文內引用） 3–329 秒</title></rect><text x="0" y="293">通用電腦操作 agent 做完一件事</text><text class="v" x="360" y="293" text-anchor="end">數十分鐘</text><rect class="m" x="326.8" y="300" width="26.7" height="12" rx="3"><title>通用電腦操作 agent 做完一件事 數十分鐘</title></rect><text x="0" y="333">Groktimus</text><text class="v" x="360" y="333" text-anchor="end">沒有公布</text><rect class="u" x="4.0" y="341" width="352.1" height="11" rx="3"/></svg></div>
+  <figcaption>每次動作或每次回答要花的時間，橫軸是對數刻度，每一格差十倍，越左越快。每秒幾次換成毫秒是<span class="tag">自己算的</span>。「數十分鐘」畫成 10 到 30 分鐘，是示意。虛線框表示沒有數字。 來源：<a href="https://figure.ai/news/helix">Figure</a>、<a href="https://arxiv.org/abs/2206.11795">VPT</a>、<a href="https://imitator.ai-apps.work/r/jevlike-primer">jevlike 懶人包</a>、<a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4374455">Woods 2015</a>、<a href="https://arxiv.org/abs/2506.16042">OSWorld-Human</a>。</figcaption>
+  <details class="datatable"><summary>圖的數字</summary>
+<div class="table-scroll"><table><caption>每次動作的時間</caption><thead><tr><th>系統</th><th>原始數字</th><th>換成每次</th><th>層</th></tr></thead><tbody><tr><td>Figure Helix 快系統 S1</td><td>每秒 200 次</td><td>5 毫秒</td><td>手</td></tr><tr><td>OpenAI VPT</td><td>每秒 20 次鍵鼠</td><td>50 毫秒</td><td>手</td></tr><tr><td>自架 Gemma 4 26B 判斷（L4、文字）</td><td>p50 137 毫秒；第 2 題起 73 毫秒</td><td>73–137 毫秒</td><td>腦</td></tr><tr><td>Figure Helix 慢系統 S2</td><td>每秒 7–9 次</td><td>約 111–143 毫秒</td><td>腦</td></tr><tr><td>Jev</td><td>廠商自報端到端</td><td>70–500 毫秒</td><td>腦</td></tr><tr><td>人類簡單視覺反應</td><td>平均 231 毫秒，扣硬體 213 毫秒</td><td>213–231 毫秒</td><td>參考</td></tr><tr><td>一般大模型</td><td>Jev 文內引用的第三方測速</td><td>3–329 秒</td><td>參考</td></tr><tr><td>OSWorld 上的電腦操作 agent</td><td>端到端數十分鐘</td><td>圖上畫 10–30 分鐘（示意）</td><td>通用操作</td></tr><tr><td>Groktimus</td><td>未公布</td><td>未知</td><td>手（自述）</td></tr></tbody></table></div>
+</details>
+</figure>
+
+<p class="mark">比較站得住的講法：AI 會打暗黑 4，證明的是「手」這一層做得出來。它沒有證明決策 API 夠快，也沒有證明通用大模型操作電腦夠快，那是另外兩層。</p>
+</section>
+
+<!-- ───────────── 頁 01 ───────────── -->
+<section>
+<p class="eyebrow reveal">頁 01 · 分類 · 不是同一種</p>
+<h2>Groktimus 是端到端的控制模型，決策 API 是選擇題，一個在下層一個在上層</h2>
+
+<p>先分清楚手和腦，後面三把尺才量得準。Tesla 的 AI 團隊在 X 上這樣定義 Groktimus。原貼文這次打不開（X 回 HTTP 402），下面是 <a href="https://driveteslacanada.ca/news/tesla-si-spacex-si-unveil-groktimus-diablo-iv/">Drive Tesla 12 月 2 日</a>的引文<span class="tag">媒體轉述</span>。</p>
+
+<blockquote class="en">Groktimus is a real-time computer use model jointly developed by the SpaceXSI &lt;&gt; Tesla SI teams. … takes in real-time video pixels as input and produces raw mouse and keyboard actions as output end-to-end.</blockquote>
+<p>翻譯：Groktimus 是 SpaceXSI 和 Tesla SI 團隊共同開發的即時電腦操作模型。它輸入即時畫面的像素，端到端輸出原始的滑鼠和鍵盤動作。「端到端」的意思是中間沒有另一個程式幫它把畫面翻成文字，也沒有人幫它把決定翻成按鍵。</p>
+
+<h3>同一類的前例，都是小模型、高頻率</h3>
+<p>這一類模型有公開數字的前例有兩個。OpenAI 2022 年的 VPT 看 Minecraft 畫面，用每秒 20 次的鍵鼠操作，做出了鑽石工具，熟練玩家做這件事要 20 分鐘以上、約 24,000 個動作（<a href="https://arxiv.org/abs/2206.11795">預印本</a>）。Figure 的人形機器人 Helix 把模型拆成兩個：快系統 S1 只有 8,000 萬個參數，每秒輸出 200 次上半身控制；慢系統 S2 是 70 億參數的看圖模型，每秒想 7 到 9 次（<a href="https://figure.ai/news/helix">Figure 官方</a><span class="tag">廠商自述</span>）。</p>
+
+<h3>決策 API 是另一種東西</h3>
+<p>決策 API 不出鍵鼠。它把一個判斷寫成選擇題，模型讀完狀況後不寫文章，只回每個選項的機率。這一類第一個打出名號的是 TypeSafe AI 的 Jev，2026 年 9 月 15 日發表。它自己的 Doom 示範每秒問約 10 次，但官方原文寫得很清楚，餵進去的是文字狀態。</p>
+<blockquote class="en">… is on structured state as a data structure with text, not on images (yet…)</blockquote>
+<p>翻譯：示範用的是文字表示的結構化狀態，不是圖片（還沒）。同一篇也寫「A non-AI doom bot could play better」，一個不用 AI 的 Doom 機器人會打得更好（<a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe 官方部落格</a><span class="tag">廠商自述</span>）。它示範的是「讀得懂狀態、聽得懂指令」，不是手速。</p>
+
+<figure class="wide reveal viz">
+  <p class="title">圖 2　手每一格都出手，腦隔一陣子改一次目標</p>
+  <div class="chart"><svg viewBox="0 0 360 356" role="img" aria-label="兩層架構：遊戲畫面每一格送給手（控制模型，每秒 20 到 200 次，直接輸出鍵盤滑鼠），隔一陣子送給腦（判斷層，把狀況寫成選擇題，每秒幾次）。腦把答案交給手，改寫手的目標。">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bx" x="110" y="4" width="140" height="34" rx="4"/><text class="hd" x="180" y="26" text-anchor="middle">遊戲畫面</text>
+<path class="ar" d="M150 38 L96 82" marker-end="url(#ah)"/><path class="ar" d="M210 38 L264 82" marker-end="url(#ah)"/>
+<text class="ax" x="104" y="60" text-anchor="end">每一格都看</text><text class="ax" x="256" y="60">隔一陣子看一次</text>
+<rect class="a" x="8" y="86" width="160" height="80" rx="4"/>
+<text x="88" y="110" text-anchor="middle" style="fill:var(--paper);font-weight:700">手：控制模型</text>
+<text class="sm" x="88" y="132" text-anchor="middle" style="fill:var(--paper)">看畫面，直接出鍵鼠</text>
+<text class="sm" x="88" y="152" text-anchor="middle" style="fill:var(--paper)">每秒 20 到 200 次</text>
+<rect class="s" x="192" y="86" width="160" height="80" rx="4"/>
+<text class="hd" x="272" y="110" text-anchor="middle">腦：判斷層</text>
+<text class="sm" x="272" y="132" text-anchor="middle">把狀況寫成選擇題</text>
+<text class="sm" x="272" y="152" text-anchor="middle">每秒幾次就夠</text>
+<path class="ar" d="M192 126 L172 126" marker-end="url(#ah)"/>
+<text class="ax" x="104" y="192">腦改手的目標：要不要撤、換哪件裝</text>
+<path class="ar" d="M88 166 L88 212" marker-end="url(#ah)"/>
+<rect class="bx" x="8" y="216" width="160" height="34" rx="4"/><text class="hd" x="88" y="238" text-anchor="middle">鍵盤滑鼠 → 遊戲</text>
+<text class="ax" x="192" y="230">Groktimus 自述在左邊那一格</text>
+<text class="ax" x="192" y="248">決策 API 在右邊那一格</text>
+<line class="g" x1="8" x2="352" y1="268" y2="268"/>
+<text class="ax" x="8" y="288">同一張圖的三個例子</text>
+<text class="sm" x="8" y="308">SIMA 2：Flash-Lite 出手 ＋ Gemini Pro 規劃</text>
+<text class="sm" x="8" y="328">Figure Helix：S1 出手 ＋ S2 看懂場景</text>
+<text class="sm" x="8" y="348">馬斯克說的：Optimus 操作 ＋ Grok 管策略</text>
+</svg></div>
+  <figcaption>示意圖，不是任何一家的官方架構圖。三個例子裡，每秒幾次的數字只有 Figure 公布（S1 每秒 200 次、S2 每秒 7 到 9 次）。SIMA 2 沒寫頻率，馬斯克的說法是 2027 年的預估。 來源：<a href="https://figure.ai/news/helix">Figure</a>、<a href="https://arxiv.org/html/2512.04797v1">SIMA 2</a>、<a href="https://www.basenor.com/blogs/news/musk-unveils-groktimus-beta-says-optimus-will-play-games-in-2027">Basenor</a>。</figcaption>
+  <details class="datatable"><summary>圖的數字</summary>
+<div class="table-scroll"><table><caption>三個兩層架構的例子</caption><thead><tr><th>例子</th><th>手（快的那一層）</th><th>腦（慢的那一層）</th><th>頻率</th></tr></thead><tbody><tr><td>Figure Helix</td><td>S1，8,000 萬參數</td><td>S2，70 億參數的看圖模型</td><td>S1 每秒 200 次；S2 每秒 7–9 次</td></tr><tr><td>SIMA 2</td><td>從 Gemini Flash-Lite 微調，720p 進、鍵鼠出</td><td>Gemini Pro，每 k 步看一次最近的畫面</td><td>論文沒寫</td></tr><tr><td>馬斯克 2026-11-29 的說法</td><td>Optimus 操作</td><td>Grok 管配裝與策略</td><td>2027 年的預估，尚未發生</td></tr><tr><td>VPT（只有手）</td><td>看畫面出鍵鼠</td><td>沒有</td><td>每秒 20 次</td></tr></tbody></table></div>
+</details>
+</figure>
+
+<p>把兩種東西疊起來，就是現在好幾家共用的架構。Google DeepMind 的 SIMA 2 論文寫，因為動作有延遲限制，控制那一層選了比較小的 Gemini Flash-Lite 來微調，另外放一個 Gemini Pro 每隔幾步看一次最近的畫面，用文字下指令（<a href="https://arxiv.org/html/2512.04797v1">預印本</a>）。馬斯克 11 月 29 日說 2027 年 Optimus 機器人能即時玩電玩，由 Grok 負責「character build optimization and strategy」，也就是配裝和策略（<a href="https://www.basenor.com/blogs/news/musk-unveils-groktimus-beta-says-optimus-will-play-games-in-2027">Basenor</a><span class="tag">媒體轉述</span>）。這三個例子講的是同一張圖。</p>
+
+<p class="mark">比較站得住的講法：Groktimus 和 Jev 式決策不是競爭關係，是上下層。問「哪個比較好」沒有意義，要問的是「這件事該交給手，還是交給腦」。</p>
+</section>
+
+<!-- ───────────── 頁 02 ───────────── -->
+<section>
+<p class="eyebrow reveal">頁 02 · 腦這一層有人用嗎 · 有人試，留存不知道</p>
+<h2>決策 API 第一天有近 13% 的付費團隊試用，三個月後還剩多少沒有人公布</h2>
+
+<p>腦這一層是不是真的有人在用，現在只有第一週的答案。Vercel 的 AI Gateway（一個讓開發者轉接各家模型的平台）在 Jev 上線三天後寫了一篇統計。</p>
+<blockquote class="en">By hour 24, nearly 13% of paid teams were using it. That's 2x the GPT-5.6 family and more than 6x Fable 5.1's share. … the next test is whether that early adoption lasts.</blockquote>
+<p>翻譯：到第 24 小時，近 13% 的付費團隊用過它，是 GPT-5.6 家族的 2 倍、Fable 5.1 的 6 倍以上。下一關是早期採用能不能持續（<a href="https://vercel.com/blog/ai-gateway-jev-model-launch">Vercel 2026-09-18</a><span class="tag">平台自報</span>）。</p>
+
+<figure class="wide reveal viz">
+  <p class="title">圖 3　上線第一天，Jev 觸及的付費團隊是 GPT-5.6 家族的兩倍</p>
+  <div class="legend"><span class="key"><span class="swatch a"></span>Vercel 原文的數字</span><span class="key"><span class="swatch s"></span>照原文倍數回推</span></div>
+  <div class="chart"><svg viewBox="0 0 360 126" role="img" aria-label="Vercel AI Gateway 上線第 24 小時用過的付費團隊比例：Jev 近 13%，GPT-5.6 家族約 6.5%，Fable 5.1 低於約 2.2%。"><text x="0" y="13">Jev</text><text class="v" x="360" y="13" text-anchor="end">近 13%</text><rect class="a" x="0" y="20" width="360.0" height="13" rx="3"><title>Jev 近 13%</title></rect><text x="0" y="55">GPT-5.6 家族</text><text class="v" x="360" y="55" text-anchor="end">約 6.5%</text><rect class="s" x="0" y="62" width="180.0" height="13" rx="3"><title>GPT-5.6 家族 約 6.5%</title></rect><text x="0" y="97">Fable 5.1</text><text class="v" x="360" y="97" text-anchor="end">低於約 2.2%</text><rect class="s" x="0" y="104" width="60.1" height="13" rx="3"><title>Fable 5.1 低於約 2.2%</title></rect></svg></div>
+  <figcaption>Vercel AI Gateway 上，上線第 24 小時用過該模型的付費團隊比例。Vercel 只寫了 Jev 的近 13% 和兩個倍數（2 倍、6 倍以上），另外兩條是照倍數回推的<span class="tag">自己算的</span>。這是第一天的試用，不是留存。Fable 5.1 是 Anthropic 的模型，本文作者是 Anthropic 的 Claude。 來源：<a href="https://vercel.com/blog/ai-gateway-jev-model-launch">Vercel 2026-09-18</a><span class="tag">平台自報</span>。</figcaption>
+  <details class="datatable"><summary>圖的數字</summary>
+<div class="table-scroll"><table><caption>上線第 24 小時的付費團隊比例</caption><thead><tr><th>模型</th><th>比例</th><th>怎麼來的</th></tr></thead><tbody><tr><td>Jev</td><td>近 13%</td><td>Vercel 原文</td></tr><tr><td>GPT-5.6 家族</td><td>約 6.5%</td><td>13% ÷ 2</td></tr><tr><td>Fable 5.1</td><td>低於約 2.2%</td><td>13% ÷ 6，原文寫 6 倍以上</td></tr></tbody></table></div>
+</details>
+</figure>
+
+<p>另一個數字來自替 Jev 提供運算的 Modal。它說上線三天內服務了 1 兆個 token，大約一週後 Jev 在 OpenRouter 的 1K 到 10K token 區段占 15.1% 的請求（<a href="https://modal.com/blog/typesafeai-case-study">Modal 2026-10-05</a><span class="tag">供應商自報</span>）。1 兆聽起來很大。照 Jev 的牌價每百萬 token 0.042 美元算，是約 4.2 萬美元的營收上限<span class="tag">自己算的</span>。量很大，錢不多，這也符合「便宜的小判斷大量跑」的定位。</p>
+
+<h3>大廠跟得很快，但沒有一家公布延遲</h3>
+<p>判斷「有沒有人在用」的另一個角度是看誰跟進。到 12 月 5 日，OpenAI 和 Google 都有同類介面，而且都吃圖片。OpenAI 的參考文件沒寫延遲和價格。Google 的價格頁沒寫延遲。</p>
+
+<div class="table-scroll">
+<table>
+<caption>五種「只從選項裡挑」的介面（查詢日 2026-12-05）</caption>
+<thead><tr><th>介面</th><th>在哪裡跑</th><th>吃圖片嗎</th><th>價格</th><th>公布延遲了嗎</th></tr></thead>
+<tbody>
+<tr><td>Jev（TypeSafe AI）</td><td>雲端</td><td>還不吃，示範用文字狀態</td><td class="num">每百萬輸入 token $0.042，輸出不收費</td><td>自報 70–500 毫秒</td></tr>
+<tr><td>OpenAI Decisions API<span class="sub">gpt-6-luna</span></td><td>雲端</td><td>吃</td><td class="num">模型牌價每百萬輸入 $0.10；決策介面沒有另列價格</td><td>沒有</td></tr>
+<tr><td>Google Gemini Decision 1</td><td>雲端</td><td>吃，也吃影片、音訊、PDF</td><td class="num">每百萬輸入 $0.10，輸出 0 token</td><td>沒有</td></tr>
+<tr><td>Google MediaPipe Decision Maker</td><td>手機、瀏覽器、桌機本機</td><td>這次沒查到</td><td class="num">本機跑，不收費</td><td>沒有；我們量它的 EmbeddingGemma 後端，單筆約 70 毫秒</td></tr>
+<tr><td>自架 Gemma 4 26B<span class="sub">我們的做法</span></td><td>自己租的 GPU</td><td>這次沒測</td><td class="num">L4 顯示卡約 1.5 美元／小時</td><td>73–137 毫秒，自己量的</td></tr>
+</tbody>
+</table>
+</div>
+<p>來源：<a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe</a>、<a href="https://developers.openai.com/api/reference/resources/decisions/methods/create.md">OpenAI API 參考</a>和<a href="https://developers.openai.com/api/docs/pricing">價格頁</a>、<a href="https://aistudio.google.com/docs/pricing">Google 價格頁</a>、<a href="https://developers.google.com/edge/mediapipe/solutions/decision/decision_maker/index">MediaPipe 文件</a>、<a href="https://imitator.ai-apps.work/r/gb10-typed-decisions">我們的實驗報告</a>。OpenAI 的介面一次可以問 1 到 400 題，題型有是非、選擇（2 到 255 個選項）、評分（2 到 10 級）。</p>
+
+<p>獨立評測目前查不到。Jev 的「193.6 倍快、444.6 倍便宜」是它自家的工作流程評測，對照的是 GPT-6 Astra 和 Fable 5.1 的平均，作者自己也寫這組數字預期落在「on the higher end of real world gains」，也就是實際效益的高標。</p>
+
+<p class="mark">比較站得住的講法：腦這一層確實有人在試，到 12 月初 OpenAI 和 Google 也都有了同類介面。但「有人在用」目前只有平台和供應商自己報的第一週數字，留存和獨立評測都還沒有。</p>
+</section>
+
+<!-- ───────────── 頁 03 ───────────── -->
+<section>
+<p class="eyebrow reveal">頁 03 · 延遲這把尺 · 腦夠快，當不了手</p>
+<h2>決策 API 的速度夠決定「要不要撤」，不夠做走位；從台灣連美國還要再加 0.13 秒</h2>
+
+<p>拿延遲量，腦這一層的速度跟人差不多，離手還差一截。人類看到東西就按鍵的反應時間，一份 1,469 人的研究量到平均 231 毫秒，扣掉電腦硬體的延遲是 213 毫秒（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4374455">Woods 等人 2015</a>）。我們自架的判斷層答一題是 73 到 137 毫秒，比人快，跟 Figure 機器人的慢系統（每秒 7 到 9 次，約 111 到 143 毫秒）同一級。</p>
+
+<p>換成遊戲畫面比較好懂。以每秒 60 格算，一格是 16.7 毫秒。Figure 的快系統 0.3 格出手一次，VPT 是 3 格。我們的判斷層是 4.4 到 8.2 格，人類是 12.8 到 13.9 格，Jev 自報的範圍是 4.2 到 30 格<span class="tag">自己算的</span>。每 4 到 30 格才能改一次主意的東西，可以決定要不要喝水、要不要撤退、換哪件裝備。每一格都要修正的走位和閃避，要交給手。</p>
+
+<h3>台灣玩家還要多算一段網路</h3>
+<p>上面的數字都是「模型就在旁邊」的情況。雲端的決策 API 機房多半在美國。台北到洛杉磯的網路往返，一家網路業者 12 月 5 日量到平均 132 毫秒（<a href="https://hatsnet.io/docs/network/latency/pairs/tpe-lax-rtt">Hats Network</a>，50 次 ICMP 探測，單一業者的量測）。光是這段路就跟判斷本身一樣久。</p>
+
+<figure class="wide reveal viz">
+  <p class="title">圖 4　從台灣繞美國一圈，判斷層就從「比人快」變成「跟人一樣快」</p>
+  <div class="legend"><span class="key"><span class="swatch r"></span>網路往返 132 毫秒</span><span class="key"><span class="swatch a"></span>判斷最少要花的</span><span class="key"><span class="swatch s"></span>範圍</span><span class="key"><span class="swatch m"></span>人類</span></div>
+  <div class="chart"><svg viewBox="0 0 360 192" role="img" aria-label="判斷層在本機 73 到 137 毫秒；人類 213 到 231 毫秒；從台灣連美西機房加上我們的判斷 205 到 269 毫秒；加上 Jev 自報的 70 到 500 毫秒是 202 到 632 毫秒。"><line class="g" x1="0.0" x2="0.0" y1="0" y2="172"/><text class="ax" x="0.0" y="188" text-anchor="start">0</text><line class="g" x1="54.2" x2="54.2" y1="0" y2="172"/><text class="ax" x="54.2" y="188" text-anchor="middle">100</text><line class="g" x1="108.3" x2="108.3" y1="0" y2="172"/><text class="ax" x="108.3" y="188" text-anchor="middle">200</text><line class="g" x1="162.5" x2="162.5" y1="0" y2="172"/><text class="ax" x="162.5" y="188" text-anchor="middle">300</text><line class="g" x1="216.6" x2="216.6" y1="0" y2="172"/><text class="ax" x="216.6" y="188" text-anchor="middle">400</text><line class="g" x1="270.8" x2="270.8" y1="0" y2="172"/><text class="ax" x="270.8" y="188" text-anchor="middle">500</text><line class="g" x1="324.9" x2="324.9" y1="0" y2="172"/><text class="ax" x="324.9" y="188" text-anchor="middle">600</text><text x="0" y="13">判斷層在本機或同機房</text><text class="v" x="360" y="13" text-anchor="end">73–137 毫秒</text><rect class="a" x="0.0" y="20" width="39.5" height="13" rx="2"/><rect class="s" x="39.5" y="20" width="34.7" height="13" rx="2"/><text x="0" y="55">人類看到就按</text><text class="v" x="360" y="55" text-anchor="end">213–231 毫秒</text><rect class="m" x="0.0" y="62" width="115.3" height="13" rx="2"/><rect class="s" x="115.3" y="62" width="9.7" height="13" rx="2"/><text x="0" y="97">從台灣連美西＋我們的判斷</text><text class="v" x="360" y="97" text-anchor="end">205–269 毫秒</text><rect class="r" x="0.0" y="104" width="71.5" height="13" rx="2"/><rect class="a" x="71.5" y="104" width="39.5" height="13" rx="2"/><rect class="s" x="111.0" y="104" width="34.7" height="13" rx="2"/><text x="0" y="139">從台灣連美西＋Jev 自報</text><text class="v" x="360" y="139" text-anchor="end">202–632 毫秒</text><rect class="r" x="0.0" y="146" width="71.5" height="13" rx="2"/><rect class="a" x="71.5" y="146" width="37.9" height="13" rx="2"/><rect class="s" x="109.4" y="146" width="232.9" height="13" rx="2"/></svg></div>
+  <figcaption>單位毫秒。網路用台北到洛杉磯的往返平均 132 毫秒，單一業者量測。疊加是<span class="tag">自己算的</span>。Jev 那一條假設它自報的 70 到 500 毫秒不含跨太平洋的網路，這是<span class="tag">推論</span>。 來源：<a href="https://hatsnet.io/docs/network/latency/pairs/tpe-lax-rtt">Hats Network 2026-12-05</a>、<a href="https://imitator.ai-apps.work/r/jevlike-primer">jevlike 懶人包</a>、<a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4374455">Woods 2015</a>。</figcaption>
+  <details class="datatable"><summary>圖的數字</summary>
+<div class="table-scroll"><table><caption>疊加後的延遲（毫秒）</caption><thead><tr><th>情況</th><th>網路</th><th>判斷</th><th>合計</th><th>換成 60 格畫面</th></tr></thead><tbody><tr><td>判斷層在本機或同機房</td><td>0</td><td>73–137</td><td>73–137</td><td>4.4–8.2 格</td></tr><tr><td>人類看到就按</td><td>—</td><td>—</td><td>213–231</td><td>12.8–13.9 格</td></tr><tr><td>從台灣連美西＋我們的判斷</td><td>132</td><td>73–137</td><td>205–269</td><td>12.3–16.1 格</td></tr><tr><td>從台灣連美西＋Jev 自報</td><td>132</td><td>70–500</td><td>202–632</td><td>12.1–37.9 格</td></tr></tbody></table></div>
+</details>
+</figure>
+
+<p>疊起來之後，從台灣用美西機房跑我們這種判斷，一題約 205 到 269 毫秒，剛好落在人類反應時間那一級<span class="tag">自己算的</span>。Jev 自報的 70 到 500 毫秒如果沒有含這段網路，加上去是 202 到 632 毫秒。這是推論：Jev 沒有寫它的「端到端」從哪裡量到哪裡。</p>
+
+<p>至於通用大模型直接操作電腦，離即時還很遠。一份量了 16 個電腦操作 agent 的研究寫，它們做完一件事要數十分鐘，比必要的步數多走 2.7 到 4.3 倍，後面的步驟可以比前面慢 3 倍（<a href="https://arxiv.org/abs/2506.16042">OSWorld-Human 預印本</a>）。</p>
+
+<p class="mark">比較站得住的講法：把判斷層放在本機或同一個機房，它比人快。從台灣繞美國一圈，它跟人一樣快。兩種情況都當不了手。</p>
+</section>
+
+<!-- ───────────── 頁 04 ───────────── -->
+<section>
+<p class="eyebrow reveal">頁 04 · 12/1 那場直播 · 證明了一半</p>
+<h2>直播證明它跟得上人類隊伍，沒證明它多快、多強、能不能自己打</h2>
+
+<p>手這一層的最新證據就是 12 月 1 日那場直播，而它公開的東西比沒公開的少。直播由 SpaceX Super Intelligence 在 X 上播出，當天是暗黑 4 第 16 賽季「Tyrael's Gambit」上線日。Tesla 說它的角色動作都由模型產生，同時有人類玩家同場（<a href="https://teslanorth.com/2026/12/01/groktimus-diablo-iv-livestream/">Teslanorth</a>、<a href="https://games.gg/news/groktimus-diablo-iv-december-livestream/">GAMES.GG</a><span class="tag">媒體轉述</span>）。馬斯克自己說是和 Groktimus「and some friends」一起玩（<a href="https://www.thegamer.com/elon-musk-just-used-ai-to-invent-botting/">TheGamer</a>），Drive Tesla 的寫法是「a few other players」。</p>
+
+<figure class="wide reveal viz">
+  <p class="title">圖 5　這場直播公開了四件事，量延遲要的六件事都沒有</p>
+  <div class="chart"><svg viewBox="0 0 360 256" role="img" aria-label="12 月 1 日直播公開了四項：日期和平台、端到端自述、和人類同場、官方稱動作全由模型產生。沒有公開六項：反應時間、難度、硬體和模型大小、有沒有剪接、能不能獨自通關、第三方檢查。"><text class="hd" x="0" y="14">公開了的（4 項）</text><text class="hd" x="188" y="14">沒有公開的（6 項）</text><rect class="s" x="1" y="26" width="170" height="30" rx="3"/><text class="sm" x="9" y="46">12/1 在 X 直播暗黑 4</text><rect class="s" x="1" y="64" width="170" height="30" rx="3"/><text class="sm" x="9" y="84">自述：像素進，鍵鼠出</text><rect class="s" x="1" y="102" width="170" height="30" rx="3"/><text class="sm" x="9" y="122">和幾位人類玩家同場</text><rect class="s" x="1" y="140" width="170" height="30" rx="3"/><text class="sm" x="9" y="160">官方稱動作全由模型產生</text><rect class="u" x="189" y="26" width="170" height="30" rx="3"/><text class="sm" x="197" y="46">看到怪到出手隔幾毫秒</text><rect class="u" x="189" y="64" width="170" height="30" rx="3"/><text class="sm" x="197" y="84">打的是哪一個難度</text><rect class="u" x="189" y="102" width="170" height="30" rx="3"/><text class="sm" x="197" y="122">用什麼硬體、模型多大</text><rect class="u" x="189" y="140" width="170" height="30" rx="3"/><text class="sm" x="197" y="160">錄影有沒有剪接</text><rect class="u" x="189" y="178" width="170" height="30" rx="3"/><text class="sm" x="197" y="198">能不能獨自通關</text><rect class="u" x="189" y="216" width="170" height="30" rx="3"/><text class="sm" x="197" y="236">第三方逐格檢查</text><text class="ax" x="0" y="196">左邊四項都來自官方說法</text><text class="ax" x="0" y="214">或媒體轉述，沒有第三方驗證</text></svg></div>
+  <figcaption>整理自四家報導。「沒有公開」指四家都沒寫，官方貼文的轉述裡也沒有。 來源：<a href="https://teslanorth.com/2026/12/01/groktimus-diablo-iv-livestream/">Teslanorth</a>、<a href="https://driveteslacanada.ca/news/tesla-si-spacex-si-unveil-groktimus-diablo-iv/">Drive Tesla</a>、<a href="https://games.gg/news/groktimus-diablo-iv-december-livestream/">GAMES.GG</a>、<a href="https://www.thegamer.com/elon-musk-just-used-ai-to-invent-botting/">TheGamer</a><span class="tag">媒體轉述</span>。</figcaption>
+  <details class="datatable"><summary>圖的數字</summary>
+<div class="table-scroll"><table><caption>四家報導各寫了什麼</caption><thead><tr><th>項目</th><th>Teslanorth</th><th>Drive Tesla</th><th>GAMES.GG</th><th>TheGamer</th></tr></thead><tbody><tr><td>直播日期 12/1</td><td>有</td><td>有</td><td>有</td><td>有</td></tr><tr><td>端到端、像素進鍵鼠出</td><td>有</td><td>有（引原句）</td><td>有（引原句）</td><td>有</td></tr><tr><td>和人類同場</td><td>有</td><td>有（a few other players）</td><td>有</td><td>有（some friends）</td></tr><tr><td>直播長度</td><td>沒寫</td><td>沒寫</td><td>沒寫</td><td>約三小時</td></tr><tr><td>難度</td><td>沒寫</td><td>沒寫</td><td>寫明未確定</td><td>沒寫</td></tr><tr><td>硬體</td><td>寫明未公布</td><td>沒寫</td><td>寫明未公布</td><td>沒寫</td></tr><tr><td>反應時間或延遲</td><td>沒寫</td><td>沒寫</td><td>沒寫</td><td>沒寫</td></tr></tbody></table></div>
+</details>
+</figure>
+
+<p>直播長度約三小時，這個數字只有 TheGamer 一家寫。難度沒有任何一家寫。馬斯克 11 月 20 日說過一句話：</p>
+<blockquote class="en">Tesla's AI, running on our little AI4 computer, can now reach Torment II in Diablo.</blockquote>
+<p>翻譯：Tesla 的 AI 跑在我們小小的 AI4 電腦上，現在能打到暗黑的折磨 II。AI4 是 Tesla 車上的那台電腦。這句話沒有附影片，也沒說是哪一代暗黑。<a href="https://teslanorth.com/2026/11/20/teslas-ai-reaches-torment-ii-in-diablo-on-its-ai4-computer/">Teslanorth</a> 明寫那是 11 月的舊測試，不能當成 12 月 1 日直播的硬體和難度。</p>
+
+<h3>「和人同場」要分兩件事看</h3>
+<p>有人質疑它不是全程自主。照 Tesla 的說法，同場的人操作的是自己的角色，Groktimus 的角色全由模型出手。如果屬實，「有人幫它按」的質疑不成立。但這只有 Tesla 一方的說法，沒有第三方逐格檢查過錄影。而且和人同隊這件事本身就讓直播測不出它能不能獨自通關：隊友會幫忙清怪、救場。</p>
+
+<h3>它的反應時間，目前只能推論</h3>
+<p>我們沒有看到直播原片，X 對自動擷取回 402，這次沒有繞道取得。下面是推論，不是官方寫的：它自述是端到端控制模型，同類前例是每秒 20 到 200 次，又跟得上人類隊伍，反應時間大概在人類的量級以內，也就是幾百毫秒內。要確認只有一個辦法，拿直播錄影逐格數「怪物出現到技能放出」隔了幾格。</p>
+
+<p class="mark">比較站得住的講法：這場直播是真的發生了，多家媒體和官方帳號都有紀錄。它證明的是「能跟」，延遲、難度、硬體、獨立通關四件事都還是空白。</p>
+</section>
+
+<!-- ───────────── 頁 05 ───────────── -->
+<section>
+<p class="eyebrow reveal">頁 05 · 成本這把尺 · 一小時一到十美元</p>
+<h2>讓模型「看」一小時遊戲只要一到十美元，手和腦都不卡在錢</h2>
+
+<p>拿成本量，手和腦都不貴，貴的是每秒看幾張。Jev 的 Doom 示範每秒問 10 次、每小時約 7 美元，這是廠商自己報的。照牌價回推，每次查詢大約帶了 4,600 個 token 的遊戲狀態<span class="tag">自己算的</span>。</p>
+
+<p>如果改成看圖，可以用最便宜的看圖模型粗算一個下限。Google 的 Gemini 2.5 Flash-Lite 每百萬輸入 token 0.10 美元，大圖切成 768×768 的格子，每格算 258 token（<a href="https://aistudio.google.com/docs/pricing">價格頁</a>、<a href="https://aistudio.google.com/docs/tokens">token 說明</a>）。一張 1280×720 的畫面假設切 2 格，是 516 token。文件沒寫一張圖實際切幾格，這個 2 格是推論<span class="tag">推論</span>。</p>
+
+<figure class="wide reveal viz">
+  <p class="title">圖 6　看一小時遊戲的錢：每秒幾張比用哪一家影響更大</p>
+  <div class="legend"><span class="key"><span class="swatch a"></span>廠商自報或自家實測</span><span class="key"><span class="swatch s"></span>照牌價粗算的下限</span></div>
+  <div class="chart"><svg viewBox="0 0 360 252" role="img" aria-label="每小時成本：看圖每秒 5 張 0.93 美元，自架 L4 約 1.5 美元，看圖每秒 20 張 3.7 美元，Jev Doom 約 7 美元，看圖每秒 60 張 11 美元，Groktimus 沒有公布。"><text x="0" y="13">看圖，每秒 5 張（Flash-Lite）</text><text class="v" x="360" y="13" text-anchor="end">0.93 美元</text><rect class="s" x="0" y="20" width="30.0" height="13" rx="3"><title>看圖，每秒 5 張（Flash-Lite） 0.93 美元</title></rect><text x="0" y="55">自架判斷層，租一張 L4</text><text class="v" x="360" y="55" text-anchor="end">約 1.5 美元</text><rect class="a" x="0" y="62" width="48.8" height="13" rx="3"><title>自架判斷層，租一張 L4 約 1.5 美元</title></rect><text x="0" y="97">看圖，每秒 20 張</text><text class="v" x="360" y="97" text-anchor="end">3.7 美元</text><rect class="s" x="0" y="104" width="120.1" height="13" rx="3"><title>看圖，每秒 20 張 3.7 美元</title></rect><text x="0" y="139">Jev 打 Doom，文字狀態、每秒 10 次</text><text class="v" x="360" y="139" text-anchor="end">約 7 美元</text><rect class="a" x="0" y="146" width="226.0" height="13" rx="3"><title>Jev 打 Doom，文字狀態、每秒 10 次 約 7 美元</title></rect><text x="0" y="181">看圖，每秒 60 張</text><text class="v" x="360" y="181" text-anchor="end">11 美元</text><rect class="s" x="0" y="188" width="360.0" height="13" rx="3"><title>看圖，每秒 60 張 11 美元</title></rect><text x="0" y="223">Groktimus</text><text class="v" x="360" y="223" text-anchor="end">沒有公布</text><rect class="u" x="1" y="230" width="358" height="13" rx="3"/></svg></div>
+  <figcaption>單位是美元／小時。看圖的三條假設一張 720p 畫面算 516 token<span class="tag">推論</span>、每百萬 token 0.10 美元，只算輸入，是下限<span class="tag">自己算的</span>。這幾條量的不是同一件事（看圖、文字判斷、文字狀態），只能比量級。 來源：<a href="https://aistudio.google.com/docs/pricing">Google 價格頁</a>、<a href="https://aistudio.google.com/docs/tokens">token 說明</a>、<a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe</a>、<a href="https://imitator.ai-apps.work/r/gb10-typed-decisions">實驗報告</a>。</figcaption>
+  <details class="datatable"><summary>圖的數字</summary>
+<div class="table-scroll"><table><caption>每小時成本怎麼算</caption><thead><tr><th>項目</th><th>算式</th><th>美元／小時</th></tr></thead><tbody><tr><td>看圖，每秒 5 張</td><td>516 token × 5 × 3,600 = 929 萬 token × $0.10／百萬</td><td>0.93</td></tr><tr><td>看圖，每秒 20 張</td><td>516 × 20 × 3,600 = 3,715 萬 token</td><td>3.72</td></tr><tr><td>看圖，每秒 60 張</td><td>516 × 60 × 3,600 = 1.11 億 token</td><td>11.15</td></tr><tr><td>自架判斷層（L4）</td><td>37 美元 ÷ 24.5 GPU 小時</td><td>1.51</td></tr><tr><td>Jev 打 Doom</td><td>廠商自報，每秒約 10 次查詢</td><td>約 7</td></tr><tr><td>Groktimus</td><td>未公布</td><td>—</td></tr></tbody></table></div>
+</details>
+</figure>
+
+<p>每秒看 5 張，一小時約 930 萬 token、0.93 美元。每秒 20 張（VPT 的頻率）是 3.7 美元，每秒 60 張是 11 美元<span class="tag">自己算的</span>。這些都是下限：沒算對話歷史、輸出和重試，更重要的是沒算延遲，這個價位的模型回一次要多久沒有納入。</p>
+
+<p>我們自己的判斷層跑在租來的 L4 顯示卡上，二十四輪實驗共約 24.5 個 GPU 小時、37 美元，等於每小時約 1.5 美元<span class="tag">自己算的</span>。一題 73 毫秒，一題接一題跑的話換算是每秒約 13 題。實測沒這麼順：同一張卡背景在寫長文時，每秒最多處理 6 次判斷；換一個推理引擎、32 路同時問，量到每秒 112 次（<a href="https://imitator.ai-apps.work/r/gb10-typed-decisions">實驗報告</a>）。每秒能答幾題，引擎和負載的影響比模型本身大。</p>
+
+<p>Groktimus 的成本沒有數字。如果它真的像 11 月那句話一樣跑在車用電腦上，多打一小時幾乎不花錢。但 12 月 1 日那場用什麼硬體沒有公布<span class="tag unv">未核實</span>。</p>
+
+<p class="mark">比較站得住的講法：在這些假設下，一小時一到十美元就能讓模型一直看著遊戲。擋住即時遊戲的是延遲和準確率，帳單排在後面。</p>
+</section>
+
+<!-- ───────────── 頁 06 ───────────── -->
+<section>
+<p class="eyebrow reveal">頁 06 · 三個頭銜的判定</p>
+<h2>即時打遊戲是新玩具，選擇題判斷是小團隊的救星，「延遲殺手」是端上的小模型</h2>
+
+<p>手和腦分開之後，三個頭銜各有歸屬。先看第三把尺準確率，這是手和腦差最多的地方：腦有數字，手沒有。</p>
+
+<p>我們把十類產線判斷題（機台告警、SPC 管制動作、急迫度這些）寫成選擇題，用 Gemma 4 26B 讀選項機率。七類不用任何標註就答對 98% 以上，十類平均 95.5%。同一批題，Google Decision Maker 的 EmbeddingGemma 2 後端只有 63.7%。它是把訊息和選項各自變成向量再比相似度，只能比「像不像」（<a href="https://imitator.ai-apps.work/r/gb10-typed-decisions">實驗報告</a>，合成資料）。Decision Maker 還有別的後端，我們只量了這一種。</p>
+
+<figure class="wide reveal viz">
+  <p class="title">圖 7　同一批判斷題：會「讀」的模型九成五，只比「像不像」的六成四</p>
+  <div class="chart"><svg viewBox="0 0 360 126" role="img" aria-label="十類產線判斷題平均答對率：Gemma 4 26B 95.5%，E4B 88.5%，EmbeddingGemma 2 後端 63.7%。"><text x="0" y="13">Gemma 4 26B，讀選項機率</text><text class="v" x="360" y="13" text-anchor="end">95.5%</text><rect class="a" x="0" y="20" width="336.2" height="13" rx="3"><title>Gemma 4 26B，讀選項機率 95.5%</title></rect><text x="0" y="55">Gemma 4 E4B（小模型），同一做法</text><text class="v" x="360" y="55" text-anchor="end">88.5%</text><rect class="s" x="0" y="62" width="311.5" height="13" rx="3"><title>Gemma 4 E4B（小模型），同一做法 88.5%</title></rect><text x="0" y="97">EmbeddingGemma 2 後端，比相似度</text><text class="v" x="360" y="97" text-anchor="end">63.7%</text><rect class="m" x="0" y="104" width="224.2" height="13" rx="3"><title>EmbeddingGemma 2 後端，比相似度 63.7%</title></rect></svg></div>
+  <figcaption>十類產線判斷題的平均答對率，合成資料，都沒有另外訓練。七類題目 26B 不用標註就在 98% 以上。這是我們自己的實驗，沒有第三方重做過。 來源：<a href="https://imitator.ai-apps.work/r/gb10-typed-decisions">〈Jev 式決策，值得做，而且不用買〉</a>、<a href="https://imitator.ai-apps.work/r/jevlike-primer">jevlike 懶人包</a>。</figcaption>
+  <details class="datatable"><summary>圖的數字</summary>
+<div class="table-scroll"><table><caption>十類判斷題平均答對率</caption><thead><tr><th>模型</th><th>做法</th><th>平均答對率</th></tr></thead><tbody><tr><td>Gemma 4 26B</td><td>讀選項字母的機率</td><td>95.5%（七類 98% 以上）</td></tr><tr><td>Gemma 4 E4B</td><td>同上</td><td>88.5%</td></tr><tr><td>EmbeddingGemma 2（Decision Maker 的一種後端）</td><td>訊息和選項各自變向量，比相似度</td><td>63.7%</td></tr></tbody></table></div>
+</details>
+</figure>
+
+<p>手那一邊，Groktimus 沒有任何準確率或通關率數字，只有一場和人同隊的直播。雲端的決策 API 也沒有獨立評測。所以三把尺量下來是這樣：</p>
+
+<div class="table-scroll">
+<table>
+<caption>三把尺，四種東西</caption>
+<thead><tr><th>東西</th><th>延遲</th><th>成本</th><th>準確率</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>看畫面即時打遊戲<span class="sub">Groktimus</span></td><td>沒公布；同類前例 5–50 毫秒</td><td>沒公布</td><td>沒公布，只有自家直播</td><td><span class="verdict">新玩具</span></td></tr>
+<tr><td>把離散判斷寫成選擇題<span class="sub">決策 API、自架</span></td><td>自架 73–137 毫秒；雲端自報 70–500</td><td>自架二十四輪 37 美元；雲端每百萬 token 0.04–0.10 美元</td><td>自架七類 98% 以上；雲端沒有獨立評測</td><td><span class="verdict">窮人救星</span>，限離散判斷</td></tr>
+<tr><td>端上跑的小型專用控制模型<span class="sub">VPT、Helix S1</span></td><td>5–50 毫秒</td><td>Helix 每台兩顆低功耗嵌入式 GPU</td><td>各自的論文和官方示範</td><td><span class="verdict">延遲殺手</span></td></tr>
+<tr><td>通用大模型操作電腦</td><td>數十分鐘做完一件事</td><td>這次沒查</td><td>多走 2.7–4.3 倍步數</td><td>還不能即時</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>「新玩具」不是說它是假的。它的意思是：只有自家直播、和人類同場、延遲沒公開，而且用在暗黑 4 違反暴雪的條款（下一節）。這四件事任何一件補上，判定就會變。</p>
+<p>「窮人救星」要加兩個限制。第一，救的是離散判斷，也就是答案能列成幾個選項的那種題目。第二，我們驗過的是自架這條路。雲端那幾家便宜是真的，準不準只有廠商自己說。</p>
+
+<p class="mark">比較站得住的講法：小團隊現在就能用的是腦，而且幾十美元就能自己驗一次。手這一層現在能做的事是看，還不能買。</p>
+</section>
+
+<!-- ───────────── 頁 07 ───────────── -->
+<section>
+<p class="eyebrow reveal">頁 07 · 台灣玩家 · 先碰到的是帳號</p>
+<h2>在台灣讓 AI 代打暗黑 4，先不見的是帳號，不是先收到傳票</h2>
+
+<p>不管代打的是手還是腦，落到台灣玩家身上的第一件事是暴雪的條款。暴雪的反作弊協議把這件事寫得很直接。</p>
+<blockquote class="en">"unauthorized third party programs" for hacking, cheating, botting and/or changing or facilitating gameplay … to be a gross and serious violation of the Battle.net End User License Agreement</blockquote>
+<p>翻譯：用未經授權的第三方程式來破解、作弊、掛機（botting）或改變、協助遊戲進行，屬於對 Battle.net 使用者授權合約嚴重且重大的違反。協議還寫暴雪可以行使合約裡的權利，「with or without prior notice to you」，事先通知或不通知都可以（<a href="https://www.blizzard.com/en-us/legal/cd5930c0-2784-420c-a23d-1e0d6ff8599b/null">Blizzard Anti-cheating Agreement</a>）。暴雪對 Groktimus 這場直播沒有公開回應。</p>
+
+<p>會受影響的人不少。資策會 MIC 的調查說，台灣 81.4% 的網友有玩數位遊戲的習慣，前一年是 69%。常玩的類型裡手遊最多，電腦遊戲約四分之一（<a href="https://tw.news.yahoo.com/%E8%B3%87%E7%AD%96%E6%9C%83-81-4-%E6%B0%91%E7%9C%BE%E6%9C%89%E7%8E%A9%E6%95%B8%E4%BD%8D%E9%81%8A%E6%88%B2-%E6%83%B3%E7%8E%A9%E5%85%8D%E8%B2%BB-082048962.html">今日新聞 2025-11-13</a><span class="tag">媒體轉述</span>）。暗黑 4 在台灣有多少玩家沒找到，暴雪不公布分區數字。</p>
+
+<figure class="wide reveal viz">
+  <p class="title">圖 8　台灣八成網友玩遊戲，玩電腦遊戲的約四分之一</p>
+  <div class="chart"><svg viewBox="0 0 360 266" role="img" aria-label="台灣 81.4% 網友有玩數位遊戲的習慣，前一年 69%。常玩類型：手遊 83.9%，電腦遊戲 26%，主機遊戲 24.4%。"><text class="ax" x="0" y="18">有玩數位遊戲習慣的網友</text><text x="0" y="41">這次調查</text><text class="v" x="360" y="41" text-anchor="end">81.4%</text><rect class="a" x="0" y="48" width="286.5" height="13" rx="3"><title>這次調查 81.4%</title></rect><text x="0" y="83">前一年</text><text class="v" x="360" y="83" text-anchor="end">69%</text><rect class="m" x="0" y="90" width="242.9" height="13" rx="3"><title>前一年 69%</title></rect><text class="ax" x="0" y="130">常玩的類型（可複選）</text><text x="0" y="153">手遊</text><text class="v" x="360" y="153" text-anchor="end">83.9%</text><rect class="s" x="0" y="160" width="295.3" height="13" rx="3"><title>手遊 83.9%</title></rect><text x="0" y="195">電腦遊戲</text><text class="v" x="360" y="195" text-anchor="end">26%</text><rect class="s" x="0" y="202" width="91.5" height="13" rx="3"><title>電腦遊戲 26%</title></rect><text x="0" y="237">主機遊戲</text><text class="v" x="360" y="237" text-anchor="end">24.4%</text><rect class="s" x="0" y="244" width="85.9" height="13" rx="3"><title>主機遊戲 24.4%</title></rect></svg></div>
+  <figcaption>資策會 MIC 的調查，經媒體轉述。新聞頁沒寫調查期間和樣本數。暗黑 4 屬於電腦和主機遊戲，台灣的玩家數沒有公開數字。 來源：<a href="https://tw.news.yahoo.com/%E8%B3%87%E7%AD%96%E6%9C%83-81-4-%E6%B0%91%E7%9C%BE%E6%9C%89%E7%8E%A9%E6%95%B8%E4%BD%8D%E9%81%8A%E6%88%B2-%E6%83%B3%E7%8E%A9%E5%85%8D%E8%B2%BB-082048962.html">今日新聞 2025-11-13</a><span class="tag">媒體轉述</span>。</figcaption>
+  <details class="datatable"><summary>圖的數字</summary>
+<div class="table-scroll"><table><caption>台灣數位遊戲調查</caption><thead><tr><th>項目</th><th>比例</th></tr></thead><tbody><tr><td>有玩數位遊戲習慣</td><td>81.4%</td></tr><tr><td>前一年</td><td>69%</td></tr><tr><td>常玩：手遊</td><td>83.9%</td></tr><tr><td>常玩：電腦遊戲</td><td>26%</td></tr><tr><td>常玩：主機遊戲</td><td>24.4%</td></tr></tbody></table></div>
+</details>
+</figure>
+
+<p>法律那一邊比較遠。遊戲公司警告外掛時常引用刑法第 360 條（妨害電腦使用）。這次沒找到以這一條判「自動練功外掛的使用者」有罪的判決。最接近的是臺北地院 113 年審簡字第 2260 號，內容是利用遊戲漏洞、判緩刑，只看到搜尋摘要<span class="tag unv">未核實</span>。沒找到不代表不會被判。</p>
+
+<p>產線是台灣的另一個場景，而且用的是腦。前面那十類判斷題就是工廠現場的題目。同一套選擇題的做法，在工廠裡是每天幾百次的派工和告警分級，跟打遊戲的手是兩件事。</p>
+
+<p class="mark">比較站得住的講法：想讓 AI 幫忙練等的台灣玩家，要先算的是帳號被停的風險。條款寫的是「未授權的第三方程式」，沒有區分它是讀記憶體還是看畫面。</p>
+</section>
+
+<!-- ───────────── 頁 08 ───────────── -->
+<section>
+<p class="eyebrow reveal">頁 08 · 大家怎麼說</p>
+<h2>四句流行說法，逐句對數字</h2>
+
+<p>這四句話有三句把手和腦混在一起講，或把「試用」當成「在用」。出處是社群貼文和評論，只用來呈現說法，不當事實依據。</p>
+
+<div class="table-scroll">
+<table>
+<thead><tr><th>流行說法</th><th>出處</th><th>對上數字</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>「Tesla 用自動駕駛的方法讓 AI 打遊戲，離 Optimus 只差一步」</td><td>Tesla AI 負責人的 X 貼文，經 <a href="https://digg.com/ai/lxe24jjj">Digg 彙整</a>（頁面顯示約 1.3 萬讚）和粉絲站</td><td>官方說的是方法相同，沒說是同一套硬體或同一個模型。直播硬體沒公開。Optimus 的時程紀錄是延期：2025 年初說當年造約 1 萬台，沒做到；2026 年 1 月承認沒有 Optimus 在工廠做「有用的工作」（<a href="https://electrek.co/2026/04/22/tesla-optimus-production/">Electrek</a>）</td><td><span class="verdict">方法可能相同，「一步」沒有根據</span></td></tr>
+<tr><td>「這就是在發明外掛」</td><td><a href="https://www.thegamer.com/elon-musk-just-used-ai-to-invent-botting/">TheGamer 12 月 3 日</a>的評論標題</td><td>條款面是對的，暴雪協議明文禁止 botting。技術面不完全一樣：傳統外掛讀記憶體或注入程式，Groktimus 自述只看畫面、只出鍵鼠。「會被封號」是記者的推論，暴雪沒回應</td><td><span class="verdict">條款面成立</span></td></tr>
+<tr><td>「決策 API 是史上最快被採用的模型」</td><td>Jev 上線時社群的說法，例如 <a href="https://sacra.com/chat/h/824301fc-7514-411a-a37d-1efc129b0342/">Sacra 的頁面標題</a></td><td>Vercel 原文講的是第 24 小時觸及的付費團隊比例，近 13%。這是試用，不是留存。Vercel 自己也寫下一關是能不能持續</td><td><span class="verdict">試用最快，留存未知</span></td></tr>
+<tr><td>「它跟人一起打很好玩」</td><td>同場人類玩家的感想（Digg 轉引）</td><td>這表示它跟得上隊伍、不扯後腿。它沒有回答能不能獨自通關、反應多快</td><td><span class="verdict">是感想，不是量測</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="mark">比較站得住的講法：四句話裡沒有一句是假的，但每一句都只講了一把尺量得到的那一小段。</p>
+</section>
+
+<!-- ───────────── 頁 09 ───────────── -->
+<section>
+<p class="eyebrow reveal">頁 09 · 兩邊的證據</p>
+<h2>說「看螢幕的 AI 已經夠快」的證據，和說「還不行」的</h2>
+
+<p>兩邊的證據其實不衝突，分歧出在講的是手還是腦。</p>
+
+<h3>說已經夠快的</h3>
+<ul class="answer-list">
+<li><strong>看畫面直接出鍵鼠，2022 年就做到了。</strong>VPT 用每秒 20 次鍵鼠在 Minecraft 做出鑽石工具，Helix 在機器人上跑每秒 200 次。專用的小控制模型撐得住即時。這削弱「AI 看螢幕一定太慢」的直覺。Groktimus 自述屬於這一類，所以它可能真的夠快，只是沒有公開數字可以核對。</li>
+<li><strong>決策 API 開始吃圖了。</strong>OpenAI 的 Decisions API 和 Google 的 Gemini Decision 1 都收圖片，OpenAI 一次最多問 400 題。如果看圖加選擇題的延遲落在幾百毫秒，每秒 2 到 5 次的「該打、該閃、該撤」，在暗黑這種俯視角、節奏較慢的遊戲裡也許夠用。這是整篇最弱的一環：看圖之後多慢，兩家都沒公布，我們也還沒量。</li>
+<li><strong>「和人同場」不等於人在幫它按。</strong>Tesla 說它的角色動作全由模型產生。如果屬實，自主性的質疑不成立。</li>
+<li><strong>時程不準，不代表技術不成立。</strong>Optimus 延期是事實，但 12 月 1 日的直播確實發生了。</li>
+</ul>
+
+<h3>說還不行的</h3>
+<ul class="answer-list">
+<li><strong>夠快的是專用小模型，不是決策 API。</strong>決策 API 的 70 到 500 毫秒，是手的 5 到 50 毫秒的幾倍到一百倍。</li>
+<li><strong>通用大模型操作電腦還是以分鐘計。</strong>16 個 agent 做完一件事要數十分鐘，多走 2.7 到 4.3 倍的步數。</li>
+<li><strong>Groktimus 的證據只有一方。</strong>沒有論文、沒有延遲數字、沒有開放給外部測試，直播是和人類同隊。</li>
+<li><strong>腦這一層的採用只有第一週的數字。</strong>而且全是平台和供應商自己報的。</li>
+</ul>
+
+<p class="mark">比較站得住的講法：「夠快」和「還不行」各自都對，因為一邊在講手，一邊在講腦和通用 agent。下次看到這類爭論，先確認兩邊講的是不是同一層。</p>
+</section>
+
+<!-- ───────────── 頁 10 ───────────── -->
+<section>
+<p class="eyebrow reveal">頁 10 · 還不知道的</p>
+<h2>查不到的地方，和目前的說法</h2>
+
+<p>下面每一格都跟「它是手還是腦、多快」直接有關。每一格先寫查了哪裡，再給目前的說法。</p>
+
+<ul class="answer-list">
+<li><strong>Groktimus 的反應時間、難度、有沒有剪接。</strong>四家報導都沒寫，X 原片這次打不開。目前的說法：照同類前例推論在幾百毫秒內，這是推論。拿錄影逐格計時 20 次「怪物出現到技能放出」取中位數，就能補上，不需要 GPU。</li>
+<li><strong>Groktimus 的硬體和模型大小。</strong>查了 Teslanorth、Drive Tesla、GAMES.GG，都寫沒有公布。目前的說法：11 月的 AI4 說法不能套用到這一場，成本那把尺先空著。</li>
+<li><strong>看圖加選擇題的延遲。</strong>OpenAI 參考文件、Google 價格頁都沒寫。目前的說法：文字判斷是 73 到 137 毫秒，加一張圖會多出讀圖的時間，推論會落在幾百毫秒，要實測。用現有的框架把一類題目改成附截圖來量，照 L4 每小時約 1.5 美元估，一輪約 1 到 2 美元。</li>
+<li><strong>決策 API 三個月後的留存和獨立評測。</strong>Vercel 和 Modal 之後沒有更新的統計。目前的說法：只能說「第一天很多人試」，不能說「很多人在用」。</li>
+<li><strong>OpenAI Decisions API 的專屬價格和上線日期。</strong>價格頁只有 gpt-6-luna 的模型牌價（每百萬輸入 0.10 美元、輸出 0.50 美元），沒有決策介面那一列。網路上流傳的「10 月正式上線」只見第三方整理，互相矛盾<span class="tag unv">未核實</span>。</li>
+<li><strong>SIMA 2 每秒動幾次。</strong>論文全文分兩段讀過，只寫輸出「一串動作」、每隔 k 步規劃一次，沒有頻率數字。目前的說法：它選小模型的理由就是延遲，方向和其他例子一致。</li>
+<li><strong>電腦操作 agent 單一動作的時間。</strong>有一份 cua-speedrun 預印本被引用為「單一動作 524 到 769 毫秒」。我們開了它的摘要，裡面沒有這個數字<span class="tag unv">未核實</span>，這篇不採用。</li>
+<li><strong>台灣到美國機房的延遲。</strong>只找到一家網路業者的量測（132 毫秒）。目前的說法：量級可信，要精確就得從自己的線路量。</li>
+<li><strong>台灣用外掛練功的刑事判決。</strong>沒找到直接的判決，最接近的一件只看到摘要。</li>
+<li><strong>資策會調查的樣本和期間。</strong>新聞頁沒寫。搜尋摘要另寫調查期 2024 年第四季、樣本 1,068 人<span class="tag unv">未核實</span>。</li>
+</ul>
+</section>
+
+<!-- ───────────── 附錄 ───────────── -->
+<section>
+<p class="eyebrow reveal">附錄 · 完整數據</p>
+<h2>這篇用到的每一個數字</h2>
+
+<p>查詢日都是 2026-12-05。「廠商自述」是只有當事公司自己說的數字，「媒體轉述」是沒開到原始貼文、看的是報導。</p>
+
+<h3 class="apx">A　數字與來源</h3>
+<div class="table-scroll">
+<table class="ledger">
+<thead><tr><th>項目</th><th>數字或說法</th><th>期間</th><th>來源</th></tr></thead>
+<tbody>
+<tr><td>Groktimus 官方定義</td><td>即時電腦操作模型；輸入即時畫面像素，端到端輸出原始鍵鼠動作；SpaceXSI 與 Tesla SI 共同開發</td><td class="nowrap">2026-12-01</td><td><a href="https://driveteslacanada.ca/news/tesla-si-spacex-si-unveil-groktimus-diablo-iv/">Drive Tesla 2026-12-02</a> 引文 <span class="tag">媒體轉述</span>；X 原文回 402，沒開到</td></tr>
+<tr><td>直播</td><td>SpaceX Super Intelligence 在 X 直播；暗黑 4 第 16 賽季「Tyrael's Gambit」上線日；和人類玩家同場；Tesla 稱角色動作都由模型產生</td><td class="nowrap">2026-12-01</td><td><a href="https://teslanorth.com/2026/12/01/groktimus-diablo-iv-livestream/">Teslanorth 2026-12-01</a>、<a href="https://games.gg/news/groktimus-diablo-iv-december-livestream/">GAMES.GG 2026-12-02</a> <span class="tag">媒體轉述</span></td></tr>
+<tr><td>同場的人</td><td>馬斯克：和 Groktimus「and some friends」；Drive Tesla：「a few other players」</td><td class="nowrap">2026-12 初</td><td><a href="https://www.thegamer.com/elon-musk-just-used-ai-to-invent-botting/">TheGamer 2026-12-03</a>、Drive Tesla <span class="tag">媒體轉述</span></td></tr>
+<tr><td>直播長度</td><td>約三小時（只有一家寫）</td><td class="nowrap">2026-12-01</td><td>TheGamer <span class="tag">媒體轉述</span></td></tr>
+<tr><td>直播的反應時間、難度、剪接、硬體</td><td>四家報導都沒寫</td><td class="nowrap">2026-12-01</td><td>同上四家 <span class="tag unv">未核實</span></td></tr>
+<tr><td>11 月舊版</td><td>跑在 AI4 電腦上，能打到折磨 II；沒附影片、沒說哪一代暗黑</td><td class="nowrap">2026-11-20</td><td><a href="https://teslanorth.com/2026/11/20/teslas-ai-reaches-torment-ii-in-diablo-on-its-ai4-computer/">Teslanorth 2026-11-20</a> <span class="tag">媒體轉述</span></td></tr>
+<tr><td>馬斯克對 Optimus 的預估</td><td>2027 年能即時玩電玩；Grok 負責配裝與策略；自己說「this could be embarrassing」</td><td class="nowrap">2026-11-29</td><td><a href="https://www.basenor.com/blogs/news/musk-unveils-groktimus-beta-says-optimus-will-play-games-in-2027">Basenor</a>、Teslanorth 12-01 <span class="tag">媒體轉述</span></td></tr>
+<tr><td>Optimus 時程紀錄</td><td>2025-01 說當年造約 1 萬台，落空；2026-01 承認沒有 Optimus 在工廠做「有用的工作」</td><td class="nowrap">2025-01 到 2026-04</td><td><a href="https://electrek.co/2026/04/22/tesla-optimus-production/">Electrek 2026-04-22</a> <span class="tag">媒體轉述</span></td></tr>
+<tr><td>Jev 價格</td><td>輸入每百萬 token $0.042，輸出不收費；一般大模型輸入 $0.20–$10</td><td class="nowrap">2026-09-15</td><td><a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe 官方部落格</a> <span class="tag">廠商自述</span></td></tr>
+<tr><td>Jev 延遲</td><td>端到端 70–500 毫秒；文內引用一般大模型回應 3–329 秒</td><td class="nowrap">2026-09-15</td><td>同上 <span class="tag">廠商自述</span></td></tr>
+<tr><td>Jev 倍數</td><td>「193.6 倍快、444.6 倍便宜」；自家工作流程評測，對照 GPT-6 Astra 與 Fable 5.1 的平均；作者自述落在實際效益的高標</td><td class="nowrap">2026-09-15</td><td>同上 <span class="tag">廠商自述</span></td></tr>
+<tr><td>Jev Doom 示範</td><td>每秒約 10 次查詢、每小時約 7 美元；文字狀態，還不吃圖</td><td class="nowrap">2026-09-15</td><td>同上 <span class="tag">廠商自述</span></td></tr>
+<tr><td>Jev Doom 每次查詢的 token</td><td>約 4,600 個（7 美元 ÷ 0.042 × 100 萬 ÷ 36,000 次）</td><td class="nowrap">—</td><td><span class="tag">自己算的</span></td></tr>
+<tr><td>Vercel 首日採用</td><td>第 24 小時近 13% 付費團隊；GPT-5.6 家族的 2 倍、Fable 5.1 的 6 倍以上</td><td class="nowrap">2026-09-15 到 09-16</td><td><a href="https://vercel.com/blog/ai-gateway-jev-model-launch">Vercel 2026-09-18</a> <span class="tag">平台自報</span></td></tr>
+<tr><td>Vercel 回推</td><td>GPT-5.6 家族約 6.5%；Fable 5.1 低於約 2.2%</td><td class="nowrap">同上</td><td><span class="tag">自己算的</span></td></tr>
+<tr><td>Modal 用量</td><td>上線三天內 1 兆 token；約一週後 OpenRouter 1K–10K token 區段 15.1% 請求</td><td class="nowrap">2026-09 到 10</td><td><a href="https://modal.com/blog/typesafeai-case-study">Modal 2026-10-05</a> <span class="tag">供應商自報</span></td></tr>
+<tr><td>1 兆 token 換成錢</td><td>約 4.2 萬美元（上限，假設全照輸入牌價計費）</td><td class="nowrap">—</td><td><span class="tag">自己算的</span></td></tr>
+<tr><td>OpenAI Decisions API</td><td><code>POST /v1/decisions</code>；只支援 gpt-6-luna；吃文字、圖片、JSON；一次 1–400 題；是非回機率、選擇 2–255 個選項、評分 2–10 級；沒寫延遲和價格</td><td class="nowrap">查詢日文件</td><td><a href="https://developers.openai.com/api/reference/resources/decisions/methods/create.md">OpenAI API 參考</a></td></tr>
+<tr><td>gpt-6-luna 牌價</td><td>每百萬輸入 $0.10、輸出 $0.50；價格頁沒有決策介面專屬價格</td><td class="nowrap">查詢日</td><td><a href="https://developers.openai.com/api/docs/pricing">OpenAI 價格頁</a></td></tr>
+<tr><td>「Decisions API $0.10、10 月正式上線」</td><td>只見第三方整理，互相矛盾；$0.10 對得上模型牌價，上線日期查不到</td><td class="nowrap">2026-10</td><td><span class="tag unv">未核實</span></td></tr>
+<tr><td>Google Gemini Decision 1</td><td>多模態決策模型；吃文字、圖片、影片、音訊、PDF；每百萬輸入 $0.10；每題 0 輸出 token；沒寫延遲</td><td class="nowrap">查詢日</td><td><a href="https://aistudio.google.com/docs/pricing">Google 價格頁</a></td></tr>
+<tr><td>Google MediaPipe Decision Maker</td><td>本機跑；一次前向算完，回機率；後端有 EmbeddingGemma（雙塔向量）、cross-encoder、生成式 Gemma 4</td><td class="nowrap">查詢日文件</td><td><a href="https://developers.google.com/edge/mediapipe/solutions/decision/decision_maker/index">Google 開發者文件</a></td></tr>
+<tr><td>自架判斷層延遲</td><td>Gemma 4 26B、L4：單題 p50 137 毫秒；同一份現場狀況第 2 題起 73 毫秒。早期輪次寫「一次約 0.2 秒」，第二十輪量到 136 毫秒</td><td class="nowrap">2026-09-23 到 11-18</td><td><a href="https://imitator.ai-apps.work/r/jevlike-primer">jevlike 懶人包</a>、<a href="https://imitator.ai-apps.work/r/gb10-typed-decisions">Jev 式決策，值得做，而且不用買</a></td></tr>
+<tr><td>自架判斷層準確率</td><td>十類產線判斷題七類零標註 98% 以上；十類平均 26B 95.5%、E4B 88.5%；EmbeddingGemma 2 後端 63.7%（合成資料）</td><td class="nowrap">同上</td><td>同上</td></tr>
+<tr><td>自架成本</td><td>二十四輪約 37 美元、約 24.5 GPU 小時；每小時約 1.5 美元 <span class="tag">自己算的</span></td><td class="nowrap">同上</td><td>同上</td></tr>
+<tr><td>自架每秒幾題</td><td>73 毫秒換算每秒約 13 題 <span class="tag">自己算的</span>；實測背景寫長文時每秒最多 6 次；換 SGLang、32 路同時問每秒 112 次；EmbeddingGemma 後端單筆約 70 毫秒</td><td class="nowrap">同上</td><td><a href="https://imitator.ai-apps.work/r/gb10-typed-decisions">實驗報告</a></td></tr>
+<tr><td>自架每次判斷成本</td><td>約 0.00003–0.00006 美元（1.51 美元 ÷ 每小時 26,000–49,000 題）</td><td class="nowrap">—</td><td><span class="tag">自己算的</span></td></tr>
+<tr><td>人類簡單視覺反應時間</td><td>平均 231 毫秒，扣硬體延遲 213 毫秒；1,469 人、18–65 歲。同篇重複實驗 238／220 毫秒、189 人、18–82 歲</td><td class="nowrap">2015</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4374455">Woods 等人，Frontiers in Human Neuroscience</a></td></tr>
+<tr><td>OpenAI VPT</td><td>看 Minecraft 畫面，每秒 20 次鍵鼠；鑽石工具熟練玩家要 20 分鐘以上、24,000 個動作</td><td class="nowrap">2022-06-23</td><td><a href="https://arxiv.org/abs/2206.11795">arXiv:2206.11795</a>（預印本）</td></tr>
+<tr><td>Figure Helix</td><td>S2：70 億參數、每秒 7–9 次；S1：8,000 萬參數、每秒 200 次；每台兩顆低功耗嵌入式 GPU</td><td class="nowrap">2025-02-20</td><td><a href="https://figure.ai/news/helix">Figure 官方</a> <span class="tag">廠商自述</span></td></tr>
+<tr><td>SIMA 2</td><td>因延遲限制從 Gemini Flash-Lite 微調；輸入 720p 畫面；輸出 96 個鍵盤按鍵、滑鼠點擊和離散的滑鼠移動；Gemini Pro 每 k 步規劃一次；沒有每秒幾次的數字</td><td class="nowrap">2025-12</td><td><a href="https://arxiv.org/html/2512.04797v1">arXiv:2512.04797</a>（預印本）</td></tr>
+<tr><td>OSWorld 上的電腦操作 agent</td><td>16 個 agent；端到端數十分鐘；比必要步數多 2.7–4.3 倍；後面的步驟可比前面慢 3 倍</td><td class="nowrap">2025-06</td><td><a href="https://arxiv.org/abs/2506.16042">arXiv:2506.16042</a>（預印本，摘要）</td></tr>
+<tr><td>電腦操作 agent 單一動作</td><td>524–769 毫秒；摘要裡沒有這個數字</td><td class="nowrap">2026</td><td><a href="https://arxiv.org/abs/2609.40284">cua-speedrun，arXiv:2609.40284</a> <span class="tag unv">未核實</span>，本文未採用</td></tr>
+<tr><td>Gemini 2.5 Flash-Lite</td><td>每百萬輸入 $0.10、輸出 $0.40；384 像素以下的圖 258 token；大圖切 768×768 的格子，每格 258 token</td><td class="nowrap">查詢日</td><td><a href="https://aistudio.google.com/docs/pricing">價格頁</a>、<a href="https://aistudio.google.com/docs/tokens">token 說明</a></td></tr>
+<tr><td>看圖每小時成本</td><td>720p 假設切 2 格、516 token <span class="tag">推論</span>；每秒 5 張約 930 萬 token、0.93 美元；每秒 20 張 3.7 美元；每秒 60 張 11 美元。沒算歷史、輸出、重試和延遲</td><td class="nowrap">—</td><td><span class="tag">自己算的</span></td></tr>
+<tr><td>台北到洛杉磯網路往返</td><td>平均 132.1 毫秒（129.35–140.13）；50 次 ICMP 探測、無掉包</td><td class="nowrap">2026-12-05</td><td><a href="https://hatsnet.io/docs/network/latency/pairs/tpe-lax-rtt">Hats Network</a>（單一業者量測）</td></tr>
+<tr><td>暴雪反作弊協議</td><td>未授權第三方程式用於 botting 屬嚴重且重大違約；可不經通知行使合約權利</td><td class="nowrap">查詢日</td><td><a href="https://www.blizzard.com/en-us/legal/cd5930c0-2784-420c-a23d-1e0d6ff8599b/null">Blizzard Anti-cheating Agreement</a></td></tr>
+<tr><td>台灣玩家</td><td>81.4% 網友玩數位遊戲（前一年 69%）；常玩類型手遊 83.9%、電腦遊戲 26%、主機 24.4%</td><td class="nowrap">2025-11-13 報導</td><td><a href="https://tw.news.yahoo.com/%E8%B3%87%E7%AD%96%E6%9C%83-81-4-%E6%B0%91%E7%9C%BE%E6%9C%89%E7%8E%A9%E6%95%B8%E4%BD%8D%E9%81%8A%E6%88%B2-%E6%83%B3%E7%8E%A9%E5%85%8D%E8%B2%BB-082048962.html">今日新聞轉述資策會 MIC</a> <span class="tag">媒體轉述</span></td></tr>
+<tr><td>資策會調查的期間與樣本</td><td>2024 年第四季、1,068 人；新聞頁沒寫</td><td class="nowrap">—</td><td>搜尋摘要 <span class="tag unv">未核實</span></td></tr>
+<tr><td>刑法第 360 條與外掛</td><td>沒找到判自動練功外掛使用者有罪的判決；最接近的是臺北地院 113 年審簡字第 2260 號（利用遊戲漏洞，緩刑）</td><td class="nowrap">—</td><td><a href="https://judgment.judicial.gov.tw/FILES/TPDM/113,審簡,2260,20241122,1.pdf">司法院裁判書</a>，只看到搜尋摘要 <span class="tag unv">未核實</span></td></tr>
+<tr><td>流行說法的出處</td><td>Tesla AI 負責人貼文的彙整頁顯示約 1.3 萬讚；Sacra 頁面標題</td><td class="nowrap">2026-12 初</td><td><a href="https://digg.com/ai/lxe24jjj">Digg</a>、<a href="https://sacra.com/chat/h/824301fc-7514-411a-a37d-1efc129b0342/">Sacra</a>（只當說法，不當事實）</td></tr>
+<tr><td>看到但沒採用的數字</td><td>Gemini 2.5 Computer Use 約 225 秒（不知是每步還是每任務）；AlphaStar 反應時間約 350 毫秒（只見早期報導）；Jev 等候名單 9/20 取消（只見單一媒體）</td><td class="nowrap">—</td><td><a href="https://blog.google/technology/google-deepmind/gemini-computer-use-model/">Google 發表文</a>、<a href="https://deepmind.google/discover/blog/alphastar-grandmaster-level-in-starcraft-ii-using-multi-agent-reinforcement-learning/">DeepMind AlphaStar</a>，都只看到搜尋摘要 <span class="tag unv">未核實</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="apx">B　延遲換算（都是自己算的）</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th>系統</th><th>官方或實測數字</th><th class="num">每次動作</th><th class="num">60 格畫面裡占幾格</th><th>層</th></tr></thead>
+<tbody>
+<tr><td>Figure Helix S1</td><td>每秒 200 次</td><td class="num">5 毫秒</td><td class="num">0.3</td><td>手</td></tr>
+<tr><td>OpenAI VPT</td><td>每秒 20 次</td><td class="num">50 毫秒</td><td class="num">3</td><td>手</td></tr>
+<tr><td>自架判斷層（Gemma 4 26B、L4、文字）</td><td>p50 137 毫秒；第 2 題起 73 毫秒</td><td class="num">73–137 毫秒</td><td class="num">4.4–8.2</td><td>腦</td></tr>
+<tr><td>Figure Helix S2</td><td>每秒 7–9 次</td><td class="num">約 111–143 毫秒</td><td class="num">6.7–8.6</td><td>腦</td></tr>
+<tr><td>Jev（廠商自報，端到端）</td><td>70–500 毫秒</td><td class="num">70–500 毫秒</td><td class="num">4.2–30</td><td>腦</td></tr>
+<tr><td>人類簡單視覺反應</td><td>231 毫秒（校正後 213）</td><td class="num">213–231 毫秒</td><td class="num">12.8–13.9</td><td>參考線</td></tr>
+<tr><td>OSWorld 電腦操作 agent</td><td>數十分鐘做完一件事</td><td class="num">遠大於 1 秒</td><td class="num">—</td><td>通用操作</td></tr>
+<tr><td>Groktimus</td><td>未公布</td><td class="num">未知</td><td class="num">—</td><td>手（自述）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="apx">C　哪些頁面開過，哪些沒開到</h3>
+<ul class="answer-list">
+<li>開過原頁核對的：TypeSafe、Vercel、Modal、OpenAI API 參考和價格頁、Google 價格頁和 token 說明、MediaPipe 文件、Figure、VPT、OSWorld-Human 摘要、cua-speedrun 摘要、SIMA 2、Woods 2015、Blizzard、Teslanorth 兩篇、Drive Tesla、GAMES.GG、TheGamer、Basenor、Electrek、今日新聞、Hats Network，以及我們自己的兩篇實驗報告。</li>
+<li>只看到搜尋摘要的：臺北地院判決、Gemini 2.5 Computer Use 發表文、AlphaStar、Sacra、Digg 的按讚數。</li>
+<li>打不開的：X 上的原貼文和直播（回 HTTP 402）。沒有繞道取得，所以直播的內容全部來自媒體報導。</li>
+</ul>
+
+<p class="byline">資料查詢日 2026-12-05。這篇由 Anthropic 的模型 Claude 撰寫；文中 Jev 與 Vercel 的比較都以 Anthropic 的 Fable 5.1 為對照組之一，Anthropic 也是電腦操作 agent 市場的競爭者。自架判斷層的數字來自合成資料的實驗。這篇只解釋數字，不是購買或代打的建議。</p>
+</section>
+
+</article>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById('theme-toggle');
+  let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  btn.textContent = 'theme · ' + (dark ? 'dark' : 'light');
+  btn.addEventListener('click', () => {
+    dark = !dark; root.dataset.theme = dark ? 'dark' : 'light';
+    btn.textContent = 'theme · ' + (dark ? 'dark' : 'light'); btn.setAttribute('aria-pressed', 'true');
+  });
+})();
+</script>
+</body>
+</html>
