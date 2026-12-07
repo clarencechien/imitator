@@ -127,6 +127,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `account-locked-everything`（2026-12-05，Q68；v1.1 2026-12-07 重整並加入樂高 YouTuber 被告案例；舊版 `research/account-locked-everything/report-v1.html`）：帳號被鎖，停的是全部，先留一條後路（Google 停用一級影響整個帳號；EU DSA 透明度報告的停權與申訴推翻數；誤判率沒有數字）。
 - `globalization-cheap-only-shippable`（2026-12-07，Q101 v1.2；原稿在 `research/globalization-cheap-only-shippable/`）：全球化只讓裝得上船的東西變便宜，而且是 19 世紀才開始（香料價差三種時期、貨櫃化、美台 CPI 分項、iPhone 與比亞迪海鷗、304 不鏽鋼鍋的礦到貨架、中國衝擊與消費占比、各國對中國電動車關稅）。下篇 Q132（中國產業補貼），排隊中；接 `export-boom-jobs`、`flying-geese-servers-back`。
 - `app-cheap-second-shop-hard`（2026-12-07，Q69 v1.4；原稿在 `research/app-cheap-second-shop-hard/`）：寫 App 變便宜了，賣給第二家店沒有變容易（Squire、iCHEF 與「先下場再寫軟體」；自用划算，賣給同行是小生意，一年 10 萬美元的只有 2.4%；長成 Squire 千分之一到千分之二）。下集 Q131（個人與消費端的 AI coding），排隊中；連回分層系列。
+- `korea-starbucks-tank-day-seven-signed`（2026-12-07，Q93 v1.1；原稿在 `research/korea-starbucks-tank-day-seven-signed/`）：說是問了 AI，七個人簽了，沒有人喊停（韓國星巴克 5/18「坦克日」文案撞上 1987 南營洞拷問致死案的警方說詞；AI 只有員工一方說法；四層報告七人合議；兩季虧損原因分不開；揭露本節目用 Claude）。互相連結 `starbucks-15-dollar-still-there`（兩家都是在地授權經營商，不做上下篇）。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
