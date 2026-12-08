@@ -459,6 +459,453 @@ button, summary { transition: transform var(--dur-fast) var(--ease-out); }
   .mark { background: Mark; color: MarkText; box-shadow: none; }
 }
 
+
+/* imitator report chassis — v3
+ *
+ * Source: https://github.com/clarencechien/imitator/blob/main/style/report.css
+ * How to use it: https://github.com/clarencechien/imitator/blob/main/style/STYLE.md
+ *
+ * This is NOT a house style. A report here is an essay with a point of view —
+ * it should look like someone made it, not like it came off a line. So this
+ * file fixes only what every report must get right no matter its voice:
+ * readability, structure, responsiveness, dark mode, motion hygiene, print.
+ *
+ * Everything that carries voice — paper and ink colours, the accent, which
+ * typefaces do which job, how big the headline is, how sections are signposted
+ * — is yours to choose per report. The tokens in §1 are the seams: override
+ * them in a <style> block AFTER this one and the whole chassis follows.
+ *
+ * Paste this file verbatim. Do not link it at runtime.
+ */
+
+/* ── §1 Tokens ───────────────────────────────────────────────────────────
+ *
+ * Override any of these per report. The defaults are a plain warm neutral —
+ * deliberately unremarkable, so a report that overrides nothing is readable
+ * but obviously unfinished. Redefine BOTH modes: dark is chosen, never an
+ * automatic flip.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- voice: expect to override every one of these --- */
+  --paper: #fbfbfa;        /* page */
+  --card: #ffffff;         /* raised surface */
+  --ink: #1a1a19;          /* primary text */
+  --ink-2: #4a4a46;        /* secondary text */
+  --mist: #6b6b68;         /* labels, captions, axis ticks */
+  --rule: #e6e6e3;         /* hairlines */
+  --rule-hard: #d3d3ce;    /* the one heavy rule per section */
+  --accent: #b0552b;       /* links, the coloured word, section numbers */
+  --accent-soft: #efe7df;  /* accent at wash strength — chips, marks */
+
+  /* --- faces: four jobs. Give them real families; --disp and --serif may be
+         the same as --sans if the report's voice is plain. --- */
+  --sans:  ui-sans-serif, system-ui, -apple-system, "Noto Sans TC",
+           "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --disp:  var(--sans);    /* headlines */
+  --mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- type scale ---
+     Body is deliberately large: this is long-form prose in Chinese, read on a
+     phone as often as a laptop. 17px is the floor, not the target. */
+  --fs-body: clamp(1.0625rem, 1.01rem + .28vw, 1.1875rem);   /* 17 → 19 */
+  --fs-sm:   clamp(.875rem, .85rem + .12vw, .9375rem);       /* 14 → 15 */
+  --fs-xs:   .8125rem;                                        /* 13 — labels only */
+  --lh-body: 1.85;         /* CJK needs more leading than Latin */
+
+  --fs-display: clamp(2.6rem, 1.4rem + 5.4vw, 5.25rem);      /* the one big headline */
+  --fs-1: clamp(1.85rem, 1.45rem + 1.9vw, 2.75rem);
+  --fs-2: clamp(1.4rem, 1.24rem + .78vw, 1.85rem);
+  --fs-3: clamp(1.14rem, 1.08rem + .3vw, 1.32rem);
+
+  /* --- spacing --- */
+  --sp-1: .25rem; --sp-2: .5rem;  --sp-3: .75rem; --sp-4: 1.15rem;
+  --sp-5: 1.75rem; --sp-6: 2.75rem; --sp-7: 4.5rem;
+
+  --radius: 10px;
+  --measure: 34em;         /* prose column ≈ 34 CJK characters */
+  --page: 46rem;           /* text column */
+  --page-wide: 66rem;      /* wide devices: tables, figures, tile rows */
+
+  /* How far a wide device spills into the gutter on each side. Bounded by the
+     gutter that actually exists, so it can never push the page sideways. */
+  --bleed: min((var(--page-wide) - var(--page)) / 2, max(0px, (100vw - var(--page)) / 2));
+
+  /* --- motion ---
+     Strong curves only. The built-in CSS easings are too weak to read as
+     intentional, and ease-in on anything a reader is watching feels sluggish. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 160ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;       /* entrances only — never a UI response */
+}
+
+/* Dark is a second set of choices, not an inversion. Declared under both
+   scopes so an in-page toggle wins either way. A report that overrides the
+   light tokens MUST override these too. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --paper: #191917; --card: #222220;
+    --ink: #eeeeec; --ink-2: #b8b8b3; --mist: #9a9a95;
+    --rule: #333331; --rule-hard: #454542;
+    --accent: #e08a5c; --accent-soft: #3a2f28;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #191917; --card: #222220;
+  --ink: #eeeeec; --ink-2: #b8b8b3; --mist: #9a9a95;
+  --rule: #333331; --rule-hard: #454542;
+  --accent: #e08a5c; --accent-soft: #3a2f28;
+}
+
+/* Chart series colours are NOT part of the voice. They are the one palette a
+   report must not re-pick: the order is what keeps adjacent series apart under
+   colour blindness, and it was validated with a tool rather than an eye. Use
+   them in order, never cycle past --c6. */
+:root {
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a;
+  --c4: #eda100; --c5: #e87ba4; --c6: #008300;
+  --good: #0ca30c; --warn: #fab219; --critical: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --c1: #3987e5; --c2: #d95926; --c3: #199e70;
+    --c4: #c98500; --c5: #d55181; --c6: #008300;
+  }
+}
+:root[data-theme="dark"] {
+  --c1: #3987e5; --c2: #d95926; --c3: #199e70;
+  --c4: #c98500; --c5: #d55181; --c6: #008300;
+}
+
+/* ── §2 Base & readability ───────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--fs-body)/var(--lh-body) var(--sans);
+  overflow-wrap: break-word;
+  line-break: strict;
+  -webkit-text-size-adjust: 100%;
+  /* Progressive: tightens CJK punctuation where the browser supports it. */
+  text-spacing-trim: trim-start;
+}
+
+p { text-wrap: pretty; }
+h1, h2, h3, h4, .display { text-wrap: balance; }
+
+img, svg, video, canvas { max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: from-font; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px;
+}
+::selection { background: var(--accent-soft); }
+
+/* ── §3 Layout ───────────────────────────────────────────────────────────── */
+
+.report {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(2rem, 1.2rem + 3.5vw, 5rem) clamp(1.15rem, .7rem + 2.4vw, 2.5rem) 6rem;
+}
+.report > * { max-width: var(--measure); }
+/* Figures, tables and full-width devices opt out of the prose measure. A
+   <section> or <article> is a pass-through: it must not inherit the measure,
+   or every table inside it is trapped at 34em — so the prose cap is re-applied
+   to its children instead. */
+.report :is(figure, .table-scroll, .wide, hr, .tiles, .cols, .banner) { max-width: none; }
+.report > :is(section, article) { max-width: none; }
+.report > :is(section, article) > * { max-width: var(--measure); }
+.report > :is(section, article) > :is(figure, .table-scroll, .wide, hr, .tiles, .cols, .banner) { max-width: none; }
+/* Grid items get min-width: 0 so one unbreakable string cannot widen the track.
+   Any grid you write yourself needs the same — see STYLE.md. */
+.cols > *, .tiles > * { min-width: 0; }
+.cols  { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.tiles { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin-block: var(--sp-5); }
+.card  { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--sp-5); }
+
+/* The text column stays narrow; the wide devices breathe out into the gutter.
+   Tables get this by default — a table trapped at the prose measure is the
+   single most common way a report becomes unusable on a desktop. .wide opts
+   anything else in (a tile row, a chart, a figure).
+
+   It widens by whatever gutter actually exists and no more, so it can never
+   push the page sideways — which the obvious `width + 50% margin` breakout
+   does the moment its percentage resolves against the wrong box.
+   Declared last on purpose: any component using the `margin` shorthand would
+   otherwise zero out the inline margins this depends on. */
+.wide, .table-scroll { margin-inline: calc(-1 * var(--bleed)); }
+
+/* ── §4 Structure & editorial devices ────────────────────────────────────── */
+
+/* The headline. .display is the one oversized thing in the document; a
+   coloured <em> inside it is the report's signature — use it once. */
+.display {
+  font-family: var(--disp);
+  font-size: var(--fs-display);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  font-weight: 700;
+  margin: 0 0 var(--sp-4);
+}
+.display em { font-style: normal; color: var(--accent); }
+
+h1, h2, h3 { font-family: var(--disp); line-height: 1.25; letter-spacing: -.012em; margin: 0; font-weight: 680; }
+h1 { font-size: var(--fs-1); }
+h2 { font-size: var(--fs-2); margin: var(--sp-7) 0 var(--sp-4); }
+h3 { font-size: var(--fs-3); margin: var(--sp-5) 0 var(--sp-2); }
+h2 + h3 { margin-top: var(--sp-4); }
+p, ul, ol { margin: 0 0 var(--sp-4); }
+li + li { margin-top: var(--sp-2); }
+
+/* The signpost. Mono, letterspaced, small — it gives a document a spine:
+   序幕 · PROLOGUE / 01 · VOCABULARY / 第一幕 · 1973 */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex; align-items: center; gap: var(--sp-3);
+  margin: var(--sp-7) 0 var(--sp-2);
+}
+.eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.eyebrow + h2 { margin-top: 0; }
+
+.lede { font-size: 1.15em; line-height: 1.7; color: var(--ink-2); }
+.byline { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .06em; color: var(--mist); }
+
+/* A sentence worth stopping on. Not a highlighter pen on a whole paragraph. */
+.mark { background: var(--accent-soft); box-shadow: 0 0 0 .18em var(--accent-soft); border-radius: 2px; }
+
+/* An inverted label that interrupts the column: 接回 VOL.1 */
+.chip {
+  display: inline-block; background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em;
+  padding: .2em .55em; border-radius: 3px; vertical-align: .08em;
+}
+.chip.soft { background: var(--accent-soft); color: var(--ink-2); }
+
+/* A line pulled out of the argument, set large. Never a repeat of the lede. */
+.pull {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem);
+  line-height: 1.5; color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding: var(--sp-2) 0 var(--sp-2) var(--sp-5);
+  margin-block: var(--sp-6);
+}
+
+blockquote { margin-block: var(--sp-5); padding-left: var(--sp-5); border-left: 2px solid var(--rule-hard); color: var(--ink-2); }
+.note { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--card); padding: var(--sp-5); margin-block: var(--sp-6); }
+.note > :last-child { margin-bottom: 0; }
+.note .head { font-weight: 680; margin-bottom: var(--sp-2); }
+.note.good { border-left-color: var(--good); }
+.note.warn { border-left-color: var(--warn); }
+.note.critical { border-left-color: var(--critical); }
+
+code, kbd, samp { font-family: var(--mono); font-size: .88em; }
+/* A URL or a scope string inside <code> has no break opportunity, so it becomes
+   the min-content width of everything containing it. Inside a grid track — whose
+   default min-width is auto, i.e. min-content — that one string widens the track
+   past the viewport and the whole page scrolls sideways. Breaking it here fixes
+   the cause; see also the note on custom grids in STYLE.md. */
+:not(pre) > code {
+  background: var(--accent-soft); padding: .12em .4em; border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: var(--card); border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent); border-radius: var(--radius);
+  padding: var(--sp-5); overflow-x: auto;
+  font-size: var(--fs-sm); line-height: 1.7;
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin-block: var(--sp-7); }
+
+/* ── §5 Figures, charts, tables ──────────────────────────────────────────── */
+
+.stat { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); }
+.stat .label { font-size: var(--fs-xs); color: var(--mist); margin: 0 0 var(--sp-1); }
+.stat .value { font-family: var(--disp); font-size: 1.75rem; font-weight: 680; line-height: 1.15; letter-spacing: -.02em; }
+.stat .delta { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-1); display: flex; align-items: center; gap: .3em; }
+.delta.up::before   { content: "▲"; font-size: .8em; color: var(--good); }
+.delta.down::before { content: "▼"; font-size: .8em; color: var(--critical); }
+
+/* At most one per report. */
+.hero { font-family: var(--disp); font-size: clamp(3rem, 2rem + 4vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; margin: var(--sp-2) 0; }
+
+figure { margin-block: var(--sp-6); }
+figure > .title { font-family: var(--disp); font-size: var(--fs-3); font-weight: 680; margin: 0 0 var(--sp-1); }
+figure > .subtitle, figure > figcaption { font-size: var(--fs-sm); color: var(--mist); }
+figure > .subtitle { margin: 0 0 var(--sp-4); }
+figure > figcaption { margin-top: var(--sp-3); }
+
+/* A viewBox scales the TEXT too: let a chart shrink freely to a 375px screen
+   and its 12px labels render at 6px. So the rendered width is bounded and the
+   chart scrolls in its own box below the floor, like a wide table.
+   Author charts on a 640-unit viewBox with font-size 12. */
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; height: auto; width: 100%; min-width: 34rem; max-width: 44rem; overflow: visible; }
+.chart .grid  { stroke: var(--rule); stroke-width: 1; }
+.chart .axis  { fill: var(--mist); font-size: 12px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.chart .label { fill: var(--ink-2); font-size: 12px; font-family: var(--sans); }
+.chart .line  { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot   { stroke: var(--card); stroke-width: 2; }
+.chart .bar   { rx: 4; }
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: var(--fs-sm); color: var(--ink-2); margin-top: var(--sp-3); }
+.legend .key { display: inline-flex; align-items: center; gap: .45em; }
+.legend .swatch { width: .7em; height: .7em; border-radius: 2px; flex: none; }
+
+.datatable > summary {
+  cursor: pointer; font-size: var(--fs-sm); color: var(--mist);
+  padding: var(--sp-2) 0; min-height: 44px;
+  display: flex; align-items: center; gap: .4em; list-style: none;
+}
+.datatable > summary::-webkit-details-marker { display: none; }
+.datatable > summary::before { content: "▸"; transition: transform var(--dur-fast) var(--ease-out); }
+.datatable[open] > summary::before { transform: rotate(90deg); }
+
+/* Every table lives in this wrapper: it scrolls itself instead of widening
+   the page. On a desktop it should never need to — cells wrap and the wrapper
+   widens into the gutter. On a phone a table with real columns still has to
+   scroll, and that is the correct trade: a model number broken across three
+   lines is worse than a swipe. `overscroll-behavior-inline` keeps that swipe
+   inside the table instead of dragging the page or triggering back-navigation. */
+.table-scroll { overflow-x: auto; overscroll-behavior-inline: contain; margin-block: var(--sp-5); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+
+/* Phone: the first column is the row's label — pin it, so what you are reading
+   the specs OF stays on screen while you swipe through them, and the shadow at
+   its edge says there is more to the right. Add .plain to opt a table out (a
+   two-column table, or one whose first column is not a label). Semantics are
+   untouched: nothing here changes `display`, so the table is still a table to
+   a screen reader. */
+@media (max-width: 40rem) {
+  .table-scroll:not(.plain) :is(th, td):first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--card);
+    box-shadow: 1px 0 0 var(--rule), 7px 0 7px -7px rgb(0 0 0 / .22);
+  }
+  .table-scroll:not(.plain) th:first-child { z-index: 2; }
+}
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 620; color: var(--ink-2); background: var(--card); position: sticky; top: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Cells wrap by default: nowrap makes a table's min-content width the sum of
+   every cell's longest unbroken line, which is what forces the horizontal
+   scroll. Opt individual cells out — a model number, a date, a figure — with
+   .nowrap. (`.wrap` is the old opt-in, kept so it stays a no-op.) */
+.nowrap, td.nowrap, th.nowrap { white-space: nowrap; }
+td.wrap { white-space: normal; }
+/* A mono sub-label under a term, the way a glossary sets it. */
+td .sub { display: block; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em; color: var(--mist); text-transform: uppercase; margin-top: .15em; }
+
+/* ── §6 Motion ───────────────────────────────────────────────────────────────
+ *
+ * A report is read, not operated, so motion here has exactly one job: mark
+ * arrival. Entrances only, on the reader's own scroll, and only for elements
+ * that carry a beat — a section opening, a figure, a pulled line. Never on
+ * body paragraphs, and never anything that has to finish before the reader
+ * can read.
+ *
+ * All of it is progressive: without scroll-driven animation support every
+ * element is simply already visible. Nothing is gated behind motion.
+ */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes reveal-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    /* Group entrance: 30–80ms between items reads as one gesture. Longer
+       feels slow, and it is decorative — nothing waits for it. */
+    .stagger > * { animation: reveal-in var(--dur-slow) var(--ease-out) both; }
+    .stagger > :nth-child(2) { animation-delay: 60ms; }
+    .stagger > :nth-child(3) { animation-delay: 120ms; }
+    .stagger > :nth-child(4) { animation-delay: 180ms; }
+    .stagger > :nth-child(n+5) { animation-delay: 240ms; }
+  }
+}
+
+/* The theme toggle: one fixed button that flips data-theme on <html>. It exists
+   because a reader whose every device is dark can otherwise never see the light
+   palette a report designed — and vice versa. State lives in a variable (storage
+   APIs throw in the sandbox), so it resets on reload; that is the correct trade.
+   Until the reader clicks, <html> stays un-stamped and the page follows the
+   system. Markup and the five-line script are in STYLE.md, floor item 5. */
+.theme-toggle {
+  position: fixed; top: 1rem; right: 1rem; z-index: 20;
+  min-height: 44px; padding: .4rem .85rem;
+  background: var(--card); color: var(--ink-2);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  font: var(--fs-xs)/1 var(--mono); letter-spacing: .06em; cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--ink); }
+@media (max-width: 40rem) { .theme-toggle { top: auto; bottom: 1rem; } }
+
+/* Reading progress, drawn by the scroll position itself — no JS, no listener. */
+.progress {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 10;
+  background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .progress { animation: progress linear both; animation-timeline: scroll(root block); }
+  @keyframes progress { to { transform: scaleX(1); } }
+}
+@media (prefers-reduced-motion: reduce) { .progress { display: none; } }
+
+/* Pressable things acknowledge the press. Hover motion is gated — a touch
+   device fires :hover on tap and the animation reads as a glitch. */
+@media (hover: hover) and (pointer: fine) {
+  a[href], .chip, summary { transition: color var(--dur-fast) var(--ease-out); }
+}
+button:active, summary:active { transform: scale(.98); }
+button, summary { transition: transform var(--dur-fast) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Gentler, not zero: colour and opacity stay, movement goes. */
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* ── §7 Print & forced colours ───────────────────────────────────────────── */
+
+@media print {
+  :root { --paper: #fff; --card: #fff; --ink: #000; --ink-2: #333; --mist: #555; --rule: #ccc; }
+  .report { max-width: none; padding: 0; }
+  .report > * { max-width: none; }
+  .progress, .theme-toggle, .datatable > summary { display: none; }
+  .datatable { display: block; }
+  /* A scroll-driven entrance never runs on paper — without this, everything
+     marked .reveal prints as blank space. Content is never gated behind
+     motion; this is the rule that keeps that true. */
+  .reveal, .stagger > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  figure, .card, .stat, .table-scroll, .note, pre { break-inside: avoid; }
+  h2, h3, .eyebrow { break-after: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; }
+}
+
+@media (forced-colors: active) {
+  .card, .stat, .table-scroll, .note, pre, .chip { border: 1px solid CanvasText; }
+  .mark { background: Mark; color: MarkText; box-shadow: none; }
+}
+
 </style>
 <style>
 /* REGISTER:  送審 — 把「學一套方法就能做軟體」當成一張送審的圖，逐格看哪裡有人驗過、哪裡沒人簽。讀者是想上方法課、不會寫程式的人。
@@ -522,28 +969,28 @@ svg .head { fill: var(--mist); }
 <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">theme · auto</button>
 <main>
 <article class="report">
-<p class="ar-tag" style="font-family:var(--mono, ui-monospace, monospace);font-size:var(--fs-xs, .75rem);letter-spacing:.12em;color:var(--mist, #777);margin:0 0 var(--sp-5, 1.5rem);max-width:none">AUTORESEARCH · 自動研究 · Q24 · v3<span style="white-space:nowrap"> · 查詢日 2026-11-27</span></p>
+<p class="ar-tag" style="font-family:var(--mono, ui-monospace, monospace);font-size:var(--fs-xs, .75rem);letter-spacing:.12em;color:var(--mist, #777);margin:0 0 var(--sp-5, 1.5rem);max-width:none">AUTORESEARCH · 自動研究 · Q24 · v3.1<span style="white-space:nowrap"> · 查詢日 2026-12-08</span></p>
 <header class="form-head">
 <p class="eyebrow">送審藍圖 · AI 與工作</p>
 <h1 class="display">AI 幫你做出來了。<br>一開始很順，是因為<em>人還少</em></h1>
-<p class="lede">一位國小老師用 AI 做了一個幫學生加分的班級工具，幾個月後每個月有 5.4 萬人在用。2026 年 9 月，他收到一張 NT$2,854 的雲端帳單。程式沒有壞，功能都對。出事的是一件上線前沒人算過的事：老師每加一分，全班 30 台裝置各自把整班資料重新下載一次。這位老師有資訊科的教師資格，但他自己說不是資工科班出身，原本不會寫程式，是跟 AI 協作一路自學做出來的。同一件事，資深工程師和 25 年資歷的開發者也漏算過。有背景的都會出錯，那不會寫程式的人學一套「用 AI 做軟體」的方法，夠不夠用？方法夠你做出來。少了什麼，要到人變多的那一天才看得到。</p>
+<p class="lede">一位國小老師用 AI 做了一個幫學生加分的班級工具。2026 年 9 月，這個工具的月活躍使用者是 5.4 萬（含匿名登入），同一個月他收到一張 NT$2,854 的雲端帳單。程式沒有壞，功能都對。出事的是一件上線前沒人算過的事：老師每加一分，全班 30 台裝置各自把整班資料重新下載一次。這位老師有資訊科的教師資格，但他自己說不是資工科班出身，原本不會寫程式，是跟 AI 協作一路自學做出來的。同一件事，資深工程師和 25 年資歷的開發者也漏算過。有背景的都會出錯，那不會寫程式的人學一套「用 AI 做軟體」的方法，夠不夠用？方法夠你做出來。少了什麼，要到人變多的那一天才看得到。</p>
 </header>
 
 <section class="reveal"><p class="eyebrow">頁 00 · 答案先講</p>
 <h2>方法夠你做出來，省不掉的是四件查得到的事</h2>
 <div class="tiles wide stagger">
-<div class="stat"><span class="tick">一開始很順</span><span class="n">5.4 萬人</span><span class="l">一位國小老師的專案，一個月的活躍使用者（含匿名登入）。同月的雲端帳單是 NT$2,854。</span><span class="s">〈一次加分的代價〉2026-10</span></div>
-<div class="stat"><span class="tick">上線前算過的</span><span class="n">4 個裡 0 個</span><span class="l">四個雲端帳單事故，三位當事人會寫程式，一位是原本不會寫、靠 AI 自學的老師。上線前算過「使用者 × 次數 × 大小」的，一個都沒有。</span><span class="s">〈海圖不畫航線，畫暗礁〉2026-10</span></div>
+<div class="stat"><span class="tick">一開始很順</span><span class="n">5.4 萬人</span><span class="l">一位國小老師的專案，2026 年 9 月的月活躍使用者（含匿名登入）。同月的雲端帳單是 NT$2,854。</span><span class="s">〈一次加分的代價〉2026-10</span></div>
+<div class="stat"><span class="tick">上線前有沒有算過量級</span><span class="n">4 個都沒交代</span><span class="l">四個雲端帳單事故，三位當事人會寫程式，一位是原本不會寫、靠 AI 自學的老師。四個公開案例都沒有交代上線前有沒有把「使用者 × 次數 × 大小」算進成本。</span><span class="s">〈海圖不畫航線，畫暗礁〉2026-10</span></div>
 <div class="stat"><span class="tick">能跑，不等於安全</span><span class="n">約 100% 對 62%</span><span class="l">AI 寫的程式幾乎都能編譯，通過資安測試的平均是六成二。前四次測試都停在五成五上下。</span><span class="s">Veracode 2026 年 7 月、10 月</span></div>
 </div>
 <div class="pull reveal">方法讓你做得出來。人還少，讓你一路順到第一張帳單。撞上之後有多痛，看四件事有沒有人顧。</div>
-<p>結論分三層。第一層，做得出來是真的，AI 寫的程式幾乎都能跑。第二層，剛開始很順不代表方法夠好。人還少的時候，算錯的地方不會有訊號。四個帳單事故的當事人，三個會寫程式（資深工程師、25 年資歷的開發者、獨立開發者），一個是原本不會寫程式、靠 AI 自學的老師，沒有一個事前算過（頁 02）。會寫的撞了，靠 AI 自學的也撞了，撞的是同一件事：沒算量級，沒有上限。有背景的都會出錯，何況是外行人；外行人撞上之後也更難發現撞到哪裡。最後這半句對得上的只有老師一個案例。</p>
+<p>結論分三層。第一層，做得出來是真的，AI 寫的程式幾乎都能跑。第二層，剛開始很順不代表方法夠好。人還少的時候，算錯的地方不會有訊號。四個帳單事故的當事人，三個會寫程式（資深工程師、25 年資歷的開發者、獨立開發者），一個是原本不會寫程式、靠 AI 自學的老師，四個都撞上了（頁 02）。這四個公開案例都沒有交代上線前有沒有把使用人數、使用次數和流量一起算進成本，也不足以判斷事前有沒有警訊。會寫的撞了，靠 AI 自學的也撞了，撞的是同一件事：人一多，用量跟著放大，帳單也跟著放大。有背景的都會出錯，何況是外行人；外行人撞上之後也更難發現撞到哪裡。最後這半句對得上的只有老師一個案例。</p>
 <p>第三層，省不掉的基本功不是語法，是四件可以逐項查的事：驗證、權限、回復、上限（頁 03）。限制要先講：研究量的都是會寫程式的人或模型。原本不會寫程式的當事人，這一篇只有那位老師一位，是單一案例，不是統計。直接量「不會寫程式的人」的研究，我們沒有找到（頁 07）。</p>
 <p class="mark">比較站得住的講法：做給自己用、不碰別人資料和金流的小工具，一套方法大致夠。要給別人用、要收個資，或是開了用多少付多少的雲端服務，上線前先問這四件事是誰在顧（頁 08）。</p>
 </section>
 
 <section class="reveal"><p class="eyebrow">頁 01 · 真實案例 · 一個案例，不是統計</p>
-<h2>一位老師的專案做到 5.4 萬人在用，帳單來了才知道少算一件事</h2>
+<h2>一位老師的專案，2026 年 9 月月活躍使用者 5.4 萬，帳單來了才知道少算一件事</h2>
 <p>這一節的數字出自已上線的事故調查<a href="https://imitator.ai-apps.work/r/funclass-cost-case-study">〈一次加分的代價〉</a>。那一篇只看公開資料和帳單截圖，沒有登入。</p>
 <p>這是台灣一位國小老師做的班級工具。他有資訊科的教師資格，可以教資訊課。但他在公開專欄裡自己說，不是資工科班出身，過去沒有寫程式的基礎，是跟 AI 協作自學，一步一步做出網站和課堂小工具。這一篇問的是「不會寫程式的人用 AI 做軟體」，他是我們手上最接近的一位，也是唯一的實例。學校和學歷細節這裡不寫。2025 年 10 月，他先做出自己要用的加分工具。2026 年 5 月加了學生端，學生掃 QR code 進來，使用者從老師一個人變成全班。到 2026 年 9 月，月活躍使用者（含匿名登入）是 5.4 萬，單日最高 4,052 人。</p>
 <p>他做對的事不少。資料以本機為主，雲端備份每天限存 3 次。學生的操作經過後端判定來防作弊，一共 18 個雲端函式。工具免費，伺服器費自己付。</p>
@@ -570,23 +1017,23 @@ svg .head { fill: var(--mist); }
 </section>
 
 <section class="reveal"><p class="eyebrow">頁 02 · 人還少 · 四個案例，可以被推翻</p>
-<h2>四個撞上的人，三個會寫程式、一個靠 AI 自學，上線前算過的是零個</h2>
+<h2>四個撞上的人，三個會寫程式、一個靠 AI 自學，上線前有沒有算過量級，四個都沒交代</h2>
 <p>第一次用 AI 做出東西覺得很順，有兩種可能。一種是方法真的好。另一種是用的人還少，算錯的地方還沒有機會出事。續篇<a href="https://imitator.ai-apps.work/r/reef-chart">〈海圖不畫航線，畫暗礁〉</a>讀了四個雲端帳單事故，支持的是第二種。這一節的案例和數字出自那一篇。</p>
 <p>四個當事人是：自述在矽谷當資深工程師、做了找玩具網站 Happy Toy Scout 的人。25 年資歷、做瀏覽器遊戲入口的開發者 Seb Hoek。頁 01 那位原本不會寫程式、靠 AI 自學的國小老師。還有一位在 Threads 上發文、用 Google 地圖 Places API 的獨立開發者。前兩位和第四位的身分照那一篇的描述，老師的背景是他在公開專欄裡的自述。</p>
 <p>那一篇說，雲端帳單出事多半是同一道算式沒算：</p>
 <p><b>每月帳單 ≈ 使用者數 × 每個人觸發的次數 × 每次送出的資料量 × 單價</b></p>
-<p>四個人裡，上線前算過的是零個。做出第一版的那個晚上，使用者數是未知數，沒有理由去算十萬人進來會怎樣。事前也沒有訊號，第一個訊號就是帳單。Seb Hoek 自己寫的是「小規模時我沒注意到」。「跑得很順」證明的是東西做得出來，沒有證明人變多之後還撐得住。</p>
+<p>那一篇的判斷是，四個人事前都沒算過。它舉的依據是當事人事後的自述和公開的技能檔：這四個公開案例都沒有交代上線前有沒有把使用人數、使用次數和流量一起算進成本，也不足以判斷事前有沒有警訊。看得到的是事後怎麼說：Seb Hoek 自己寫的是「小規模時我沒注意到」。做出第一版的那個晚上，使用者數是未知數，很難有理由先去算十萬人進來會怎樣。「跑得很順」證明的是東西做得出來，沒有證明人變多之後還撐得住。</p>
 <h3>會寫的撞了，靠 AI 自學的也撞了，撞的是同一件事</h3>
-<p>四個人裡三個會寫程式，一個原本不會、靠 AI 自學，全撞上了，撞的是同一件事：沒算量級，沒有上限。這件事不能寫成「外行人才會出事」，也不能寫成「會寫程式就沒事」。有背景的都會出錯，何況是外行人。再看撞上之後。會寫程式的人看得懂帳單和儀表板，Seb Hoek 看儀表板、拿帳單問 AI，修了三處。那位老師修了幾個月，先修到的是多久送一次，後來才摸到每次送多大。原本不會寫的人撞上之後更難發現撞到哪裡，四個案例裡對得上這句話的只有他一位。這是單一案例的觀察，不是統計。</p>
+<p>四個人裡三個會寫程式，一個原本不會、靠 AI 自學，全撞上了，撞的是同一件事：人一多，用量跟著放大。這件事不能寫成「外行人才會出事」，也不能寫成「會寫程式就沒事」。有背景的都會出錯，何況是外行人。再看撞上之後。會寫程式的人看得懂帳單和儀表板，Seb Hoek 看儀表板、拿帳單問 AI，修了三處。那位老師修了幾個月，先修到的是多久送一次，後來才摸到每次送多大。原本不會寫的人撞上之後更難發現撞到哪裡，四個案例裡對得上這句話的只有他一位。這是單一案例的觀察，不是統計。</p>
 <figure class="wide reveal">
-<p class="title">三個會寫程式、一個靠 AI 自學，四個都撞上；有硬上限的兩個是「遇到再修」，沒有的兩個收到帳單</p>
-<div class="chart"><svg viewBox="0 0 640 268" role="img" aria-label="四個雲端帳單事故依有沒有硬上限分成兩組：有上限的兩個代價是 0 元和每月約 10 美元，沒有上限的兩個是每月 2,854 元和一晚 8,000 元以上" font-size="12"><text class="axis" x="10" y="16">有硬上限：量爆了會停，或是超過免費額度才一次一次收</text><text class="axis" x="10" y="150">沒有硬上限：用多少付多少，或是只設了預算提醒</text><rect class="box" x="10" y="24" width="305" height="100" rx="2"/><text class="label b" x="22" y="46">Happy Toy Scout</text><text class="axis" x="22" y="66">自述在矽谷當資深工程師</text><text class="label" x="22" y="86">免費額度，2 天打滿就停</text><text class="label b" x="22" y="108">代價：0 元、十個晚上</text><rect class="box" x="325" y="24" width="305" height="100" rx="2"/><text class="label b" x="337" y="46">Seb Hoek 的瀏覽器遊戲</text><text class="axis" x="337" y="66">25 年資歷的開發者</text><text class="label" x="337" y="86">按次計費，每天 5 萬次免費</text><text class="label b" x="337" y="108">代價：約 US$10／月</text><rect class="box key" x="10" y="158" width="305" height="100" rx="2"/><text class="label b" x="22" y="180">一位國小老師的專案</text><text class="axis" x="22" y="200">國小老師，原本不會寫程式，靠 AI 自學</text><text class="label" x="22" y="220">按下載量計費，用多少付多少</text><text class="label b" x="22" y="242">代價：NT$2,854／月，持續中</text><rect class="box key" x="325" y="158" width="305" height="100" rx="2"/><text class="label b" x="337" y="180">Places API 貼文</text><text class="axis" x="337" y="200">獨立開發者</text><text class="label" x="337" y="220">方案沒有包含，只設預算提醒</text><text class="label b" x="337" y="242">代價：一晚 NT$8,000 以上</text></svg></div>
-<figcaption>圖解。四個案例出自〈海圖不畫航線，畫暗礁〉。那一篇自己寫明，四個案例是說書，不是統計，二對二是可以被推翻的主張。「資深工程師」是當事人自述，「獨立開發者」是那一篇的稱呼。老師「不是資工科班、原本不會寫程式」是他在公開專欄裡的自述；他另有資訊科的教師資格。</figcaption>
-<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>案例</th><th>當事人</th><th>計費和上限</th><th>撞上之後</th><th>代價</th></tr></thead><tbody><tr><td>Happy Toy Scout（2026-08）</td><td>自述矽谷資深工程師</td><td>免費額度，打滿會停</td><td>13,000 家門市資料全部載入、每個訪客都讀資料庫，2 天打滿。十天內部署 122 次，把讀取次數跟訪客數脫鉤</td><td class="nowrap">0 元、十個晚上</td></tr><tr><td>Seb Hoek（2026）</td><td>25 年資歷的開發者</td><td>按次計費，每天 5 萬次免費，超過才收</td><td>尖峰每天 100 萬次讀取，是免費額度的二十倍。看儀表板、拿帳單問 AI，修了三處</td><td class="nowrap">約 US$10／月</td></tr><tr><td>一位國小老師的專案（2026-05 起）</td><td>國小老師，原本不會寫程式，靠 AI 自學</td><td>按下載量計費，用多少付多少，沒有上限</td><td>修了幾個月的頻率，拆開存的試行名單至今 1 個帳號</td><td class="nowrap">NT$2,854／月，持續中</td></tr><tr><td>Places API 貼文（2026）</td><td>獨立開發者</td><td>按次計費，訂的方案沒有包含，只設預算提醒</td><td>止血、設配額上限、申訴兩週</td><td class="nowrap">一晚 NT$8,000 以上，後來拿回一筆調整款</td></tr></tbody></table></div></details>
+<p class="title">三個會寫程式、一個靠 AI 自學，四個都撞上；到量會停的只有一個，沒收到帳單，另外三個用多少付多少，差在單價和量級</p>
+<div class="chart"><svg viewBox="0 0 640 290" role="img" aria-label="四個雲端帳單事故依有沒有硬上限分成兩組：到量會停的只有 Happy Toy Scout，代價 0 元；另外三個超過免費額度後用多少付多少，沒有硬上限，代價是每月約 10 美元、每月 NT$2,854、一晚 NT$8,000 以上，差在單價和量級" font-size="12"><text class="axis" x="10" y="16">有硬上限：量到了服務就停，不會寄帳單</text><rect class="box" x="10" y="24" width="620" height="52" rx="2"/><text class="label b" x="22" y="45">Happy Toy Scout</text><text class="axis" x="22" y="64">自述在矽谷當資深工程師</text><text class="label" x="262" y="45">免費額度，打滿就停</text><text class="axis" x="262" y="64">2 天打滿，網站停掉</text><text class="label b" x="472" y="45">代價：0 元</text><text class="axis" x="472" y="64">十個晚上修好</text><text class="axis" x="10" y="104">沒有硬上限：超過免費額度後用多少付多少，帳單大小差在單價和量級</text><rect class="box key" x="10" y="112" width="620" height="52" rx="2"/><text class="label b" x="22" y="133">Seb Hoek 的瀏覽器遊戲</text><text class="axis" x="22" y="152">25 年資歷的開發者</text><text class="label" x="262" y="133">Firestore 按次計費</text><text class="axis" x="262" y="152">每天 5 萬次讀取免費，超過按次收</text><text class="label b" x="472" y="133">約 US$10／月</text><text class="axis" x="472" y="152">單價低，趨勢往上</text><rect class="box key" x="10" y="170" width="620" height="52" rx="2"/><text class="label b" x="22" y="191">一位國小老師的專案</text><text class="axis" x="22" y="210">原本不會寫程式，靠 AI 自學</text><text class="label" x="262" y="191">按下載量計費</text><text class="axis" x="262" y="210">每天約 360 MB 免費，超過照收</text><text class="label b" x="472" y="191">NT$2,854／月</text><text class="axis" x="472" y="210">9 月帳單，持續中</text><rect class="box key" x="10" y="228" width="620" height="52" rx="2"/><text class="label b" x="22" y="249">Places API 貼文</text><text class="axis" x="22" y="268">獨立開發者</text><text class="label" x="262" y="249">按次計費，方案沒有包含</text><text class="axis" x="262" y="268">只設了預算提醒</text><text class="label b" x="472" y="249">一晚 NT$8,000 以上</text><text class="axis" x="472" y="268">後來拿回一筆調整款</text></svg></div>
+<figcaption>圖解。四個案例出自〈海圖不畫航線，畫暗礁〉。那一篇自己寫明，四個案例是說書，不是統計，分組是可以被推翻的主張。那一篇把 Seb Hoek 歸在有硬上限的一組；照 Firebase 的計費說明，Firestore 在付費方案下超過每天的免費額度就按次收費，沒有到量即停的上限，只能設預算提醒，所以這裡把他放進沒有硬上限的一組。「資深工程師」是當事人自述，「獨立開發者」是那一篇的稱呼。老師「不是資工科班、原本不會寫程式」是他在公開專欄裡的自述；他另有資訊科的教師資格。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>案例</th><th>當事人</th><th>計費和上限</th><th>撞上之後</th><th>代價</th></tr></thead><tbody><tr class="group"><td colspan="5">有硬上限：量到了就停</td></tr><tr><td>Happy Toy Scout（2026-08）</td><td>自述矽谷資深工程師</td><td>免費額度，打滿會停</td><td>13,000 家門市資料全部載入、每個訪客都讀資料庫，2 天打滿。十天內部署 122 次，把讀取次數跟訪客數脫鉤</td><td class="nowrap">0 元、十個晚上</td></tr><tr class="group"><td colspan="5">沒有硬上限：超過免費額度後用多少付多少</td></tr><tr><td>Seb Hoek（2026）</td><td>25 年資歷的開發者</td><td>Firestore 按次計費，每天 5 萬次讀取免費，超過按次收費，沒有硬上限</td><td>尖峰每天 100 萬次讀取，是免費額度的二十倍。看儀表板、拿帳單問 AI，修了三處</td><td class="nowrap">約 US$10／月</td></tr><tr><td>一位國小老師的專案（2026-05 起）</td><td>國小老師，原本不會寫程式，靠 AI 自學</td><td>按下載量計費，用多少付多少，沒有上限</td><td>修了幾個月的頻率，拆開存的試行名單至今 1 個帳號</td><td class="nowrap">NT$2,854／月，持續中</td></tr><tr><td>Places API 貼文（2026）</td><td>獨立開發者</td><td>按次計費，訂的方案沒有包含，只設預算提醒</td><td>止血、設配額上限、申訴兩週</td><td class="nowrap">一晚 NT$8,000 以上，後來拿回一筆調整款</td></tr></tbody></table></div></details>
 </figure>
-<p>撞上之後痛不痛，對得上的是有沒有硬上限。有，是量爆了服務會停，或超過免費額度才一次一次算錢。沒有，是用多少付多少，帳單照寄。預算「提醒」不算上限：Places API 那位設了提醒，通知到的時候已經燒掉八千多元。他事前問過 AI，AI 說他訂的月費方案有包含這項服務，實際上沒有。那位資深工程師放在免費額度上，第二天打滿，網站停掉，沒有帳單。</p>
+<p>撞上之後會不會收到帳單，對得上的是有沒有硬上限。硬上限是量爆了服務會停。超過免費額度之後一次一次算錢不算硬上限，那還是用多少付多少，帳單照寄。Seb Hoek 用的 Firestore 就是這樣：付費方案每天有 5 萬次讀取免費，超過就按次收費，Firebase 沒有替它設到量即停的上限，只能設預算提醒。他每月約 US$10，是因為按次的單價低、量級還小，不是被上限擋住。三個沒有硬上限的人都收到帳單，大小差在單價和量級：約 US$10 一個月、NT$2,854 一個月、一晚 NT$8,000 以上。預算「提醒」也不算上限：Places API 那位設了提醒，通知到的時候已經燒掉八千多元。他事前問過 AI，AI 說他訂的月費方案有包含這項服務，實際上沒有。那位資深工程師放在免費額度上，第二天打滿，網站停掉，沒有帳單。</p>
 <p>人對「順不順」的感覺，連資深的人都不準。研究機構 METR 2025 年的實驗裡，資深工程師覺得自己快了兩成，碼錶量到的是多花近兩成時間。METR 在 2026 年已經說這個結果過時，現在很可能變快了，細節見<a href="https://imitator.ai-apps.work/r/ai-19-percent-40-hours">〈「AI 讓工程師慢 19%」和「AI 能做 40 小時的工作」是同一家說的〉</a>。</p>
-<p class="mark">比較站得住的講法：撞不撞跟會不會寫程式沒有對上：三個會寫的撞了，一個靠 AI 自學的也撞了。撞了有多痛，跟有沒有硬上限對得上。這是四個案例的觀察，不是比例。</p>
+<p class="mark">比較站得住的講法：撞不撞跟會不會寫程式沒有對上：三個會寫的撞了，一個靠 AI 自學的也撞了。撞了會不會收到帳單，跟有沒有硬上限對得上：到量會停的那一個沒收到，另外三個都收到了，帳單多大看單價和量級。這是四個案例的觀察，不是比例。</p>
 </section>
 
 <section class="reveal"><p class="eyebrow">頁 03 · 基本功是哪幾樣 · 一份技能檔對六件事故</p>
@@ -595,9 +1042,9 @@ svg .head { fill: var(--mist); }
 <p>護欄擋的是動作，事故是「做了之後會長成什麼」。整班壓成一塊、30 台裝置、按下載量計費，三件事各自都合法，清單一步也擋不到。</p>
 <figure class="wide reveal">
 <p class="title">方法裡有的是做法和禁止的動作，事故缺的是六格要算、要查的事</p>
-<div class="chart"><svg viewBox="0 0 640 304" role="img" aria-label="對照圖：寫給新手的方法裡有做法和禁止的動作，事故裡缺的是驗證、權限、回復、上限底下六格要算要查的事" font-size="12"><text class="axis" x="10" y="16">方法裡有的</text><text class="axis" x="270" y="16">事故裡缺的</text><rect class="box" x="10" y="24" width="240" height="270" rx="2"/><text class="label b" x="22" y="50">做法</text><text class="label" x="22" y="70">照預設路線把功能做出來</text><text class="label" x="22" y="90">審計腳本掃用了哪些服務</text><text class="label b" x="22" y="128">禁止的動作</text><text class="label" x="22" y="148">不可默默啟用計費</text><text class="label" x="22" y="168">不可默默刪部署、改 DNS</text><text class="label" x="22" y="188">用到付費功能要先說明</text><text class="label b" x="22" y="226">新手模式</text><text class="label" x="22" y="246">使用者沒問，就不提定價</text><text class="axis" x="22" y="280">依據：一份公開的技能檔</text><rect class="box key" x="270" y="24" width="360" height="40" rx="2"/><text class="label b" x="282" y="41">驗證 · AI 寫的那一層有沒有人查過</text><text class="axis" x="282" y="57">Seb Hoek：501 次讀取做 30 次的事，直接上線</text><rect class="box key" x="270" y="70" width="360" height="40" rx="2"/><text class="label b" x="282" y="87">權限 · 誰讀得到、誰改得到</text><text class="axis" x="282" y="103">Lovable：170 個專案的資料，外人讀得到</text><rect class="box key" x="270" y="116" width="360" height="40" rx="2"/><text class="label b" x="282" y="133">回復 · 壞了退不退得回去</text><text class="axis" x="282" y="149">AI 代理刪掉正式資料庫的個案（一方說法，未核實）</text><rect class="box key" x="270" y="162" width="360" height="40" rx="2"/><text class="label b" x="282" y="179">上限 · 資料怎麼存、怎麼送</text><text class="axis" x="282" y="195">老師的專案：備份用的格式，拿去做即時廣播</text><rect class="box key" x="270" y="208" width="360" height="40" rx="2"/><text class="label b" x="282" y="225">上限 · 量級算過沒</text><text class="axis" x="282" y="241">四個帳單事故，上線前算過的 0 個</text><rect class="box key" x="270" y="254" width="360" height="40" rx="2"/><text class="label b" x="282" y="271">上限 · 爆了是停，還是寄帳單</text><text class="axis" x="282" y="287">Places API：只設提醒，一晚 NT$8,000 以上</text></svg></div>
+<div class="chart"><svg viewBox="0 0 640 304" role="img" aria-label="對照圖：寫給新手的方法裡有做法和禁止的動作，事故裡缺的是驗證、權限、回復、上限底下六格要算要查的事" font-size="12"><text class="axis" x="10" y="16">方法裡有的</text><text class="axis" x="270" y="16">事故裡缺的</text><rect class="box" x="10" y="24" width="240" height="270" rx="2"/><text class="label b" x="22" y="50">做法</text><text class="label" x="22" y="70">照預設路線把功能做出來</text><text class="label" x="22" y="90">審計腳本掃用了哪些服務</text><text class="label b" x="22" y="128">禁止的動作</text><text class="label" x="22" y="148">不可默默啟用計費</text><text class="label" x="22" y="168">不可默默刪部署、改 DNS</text><text class="label" x="22" y="188">用到付費功能要先說明</text><text class="label b" x="22" y="226">新手模式</text><text class="label" x="22" y="246">使用者沒問，就不提定價</text><text class="axis" x="22" y="280">依據：一份公開的技能檔</text><rect class="box key" x="270" y="24" width="360" height="40" rx="2"/><text class="label b" x="282" y="41">驗證 · AI 寫的那一層有沒有人查過</text><text class="axis" x="282" y="57">Seb Hoek：501 次讀取做 30 次的事，直接上線</text><rect class="box key" x="270" y="70" width="360" height="40" rx="2"/><text class="label b" x="282" y="87">權限 · 誰讀得到、誰改得到</text><text class="axis" x="282" y="103">Lovable：170 個專案的資料，外人讀得到</text><rect class="box key" x="270" y="116" width="360" height="40" rx="2"/><text class="label b" x="282" y="133">回復 · 壞了退不退得回去</text><text class="axis" x="282" y="149">AI 代理刪掉正式資料庫的個案（一方說法，未核實）</text><rect class="box key" x="270" y="162" width="360" height="40" rx="2"/><text class="label b" x="282" y="179">上限 · 資料怎麼存、怎麼送</text><text class="axis" x="282" y="195">老師的專案：備份用的格式，拿去做即時廣播</text><rect class="box key" x="270" y="208" width="360" height="40" rx="2"/><text class="label b" x="282" y="225">上限 · 量級算過沒</text><text class="axis" x="282" y="241">四個帳單事故，都沒交代上線前有沒有算過</text><rect class="box key" x="270" y="254" width="360" height="40" rx="2"/><text class="label b" x="282" y="271">上限 · 爆了是停，還是寄帳單</text><text class="axis" x="282" y="287">Places API：只設提醒，一晚 NT$8,000 以上</text></svg></div>
 <figcaption>圖解，是我們的整理。左欄的依據只有一份公開的技能檔，不代表所有方法課。右欄每一格是一個案例，不是比例。最右邊六格收起來是四樣：驗證、權限、回復、上限。出自〈海圖不畫航線，畫暗礁〉、〈一次加分的代價〉、<a href="https://mattpalmer.io/posts/statement-on-CVE-2025-48757/">Matt Palmer 聲明</a>。刪資料庫的個案見頁 09。</figcaption>
-<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>四樣</th><th>要查的事</th><th>缺了之後的案例</th><th>出處</th></tr></thead><tbody><tr><td class="nowrap">驗證</td><td>AI 寫的那一層有沒有人查過</td><td>Seb Hoek：AI 寫的夜間清理用 501 次讀取做 30 次的事，直接上線。尖峰每天 100 萬次讀取</td><td>〈海圖不畫航線，畫暗礁〉</td></tr><tr><td class="nowrap">權限</td><td>誰讀得到、誰改得到</td><td>Lovable：受檢 1,645 個專案裡 170 個的資料外人讀得到</td><td>Matt Palmer 聲明（頁 04）</td></tr><tr><td class="nowrap">回復</td><td>壞了退不退得回去，資料另有一份</td><td>AI 代理刪掉正式資料庫的個案，當事人一方說法，未核實</td><td>頁 09</td></tr><tr><td class="nowrap">上限</td><td>資料怎麼存、怎麼送</td><td>老師的專案：備份用的整班壓縮塊拿去做即時廣播，約貴 400 倍</td><td>〈一次加分的代價〉</td></tr><tr><td class="nowrap">上限</td><td>量級算過沒（使用者 × 次數 × 大小）</td><td>四個帳單事故，上線前算過的 0 個</td><td>〈海圖不畫航線，畫暗礁〉</td></tr><tr><td class="nowrap">上限</td><td>爆了是停，還是寄帳單</td><td>Places API：只設預算提醒，一晚 NT$8,000 以上</td><td>〈海圖不畫航線，畫暗礁〉</td></tr><tr><td class="nowrap">方法裡有的</td><td colspan="2">預設路線、審計腳本、成本關卡（要不要付費方案）、不可默默做的動作清單。新手模式不主動提定價。「計費單位」「位元組」「流量」「扇出」「下載」出現 0 次</td><td>〈海圖不畫航線，畫暗礁〉</td></tr></tbody></table></div></details>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>四樣</th><th>要查的事</th><th>缺了之後的案例</th><th>出處</th></tr></thead><tbody><tr><td class="nowrap">驗證</td><td>AI 寫的那一層有沒有人查過</td><td>Seb Hoek：AI 寫的夜間清理用 501 次讀取做 30 次的事，直接上線。尖峰每天 100 萬次讀取</td><td>〈海圖不畫航線，畫暗礁〉</td></tr><tr><td class="nowrap">權限</td><td>誰讀得到、誰改得到</td><td>Lovable：受檢 1,645 個專案裡 170 個的資料外人讀得到</td><td>Matt Palmer 聲明（頁 04）</td></tr><tr><td class="nowrap">回復</td><td>壞了退不退得回去，資料另有一份</td><td>AI 代理刪掉正式資料庫的個案，當事人一方說法，未核實</td><td>頁 09</td></tr><tr><td class="nowrap">上限</td><td>資料怎麼存、怎麼送</td><td>老師的專案：備份用的整班壓縮塊拿去做即時廣播，約貴 400 倍</td><td>〈一次加分的代價〉</td></tr><tr><td class="nowrap">上限</td><td>量級算過沒（使用者 × 次數 × 大小）</td><td>四個帳單事故，公開資料都沒有交代上線前有沒有算過</td><td>〈海圖不畫航線，畫暗礁〉</td></tr><tr><td class="nowrap">上限</td><td>爆了是停，還是寄帳單</td><td>Places API：只設預算提醒，一晚 NT$8,000 以上</td><td>〈海圖不畫航線，畫暗礁〉</td></tr><tr><td class="nowrap">方法裡有的</td><td colspan="2">預設路線、審計腳本、成本關卡（要不要付費方案）、不可默默做的動作清單。新手模式不主動提定價。「計費單位」「位元組」「流量」「扇出」「下載」出現 0 次</td><td>〈海圖不畫航線，畫暗礁〉</td></tr></tbody></table></div></details>
 </figure>
 <p>方法不管驗收，不是這一份技能檔才這樣。方法課常引建築師 Christopher Alexander 等人 1977 年的《A Pattern Language》。通行的說法是，書裡收了 253 個「模式」，1987 年 Kent Beck 和 Ward Cunningham 把這種寫法用到物件導向程式，1994 年的《Design Patterns》（俗稱 GoF）在第一章引用它的定義。每次帶過去的都是「把判斷附上理由」的寫法。梁撐不撐得住，是結構計算和法規在管。年份和出處沒有開到原書（<span class="unv">未核實</span>），這一段是類比。</p>
 <h3>四樣基本功，每一樣都有查得到的問題</h3>
@@ -670,7 +1117,7 @@ svg .head { fill: var(--mist); }
 
 <section class="reveal"><p class="eyebrow">頁 07 · 沒有背景的人 · 沒有直接測量，實例一個</p>
 <h2>直接量外行人的研究沒找到，實例只有一位靠 AI 自學的老師</h2>
-<p>不會寫程式的人用 AI 做軟體，出錯率是多少，沒有人直接量過。這一篇有一個實例：頁 01 那位老師，自己說不是資工科班、原本不會寫程式，靠跟 AI 協作自學做出 5.4 萬人在用的工具，也收到了帳單。但這是單一案例，不是統計，補不了這個洞。他還有資訊科的教師資格，不能代表一般的外行人。頁 02 另外三位當事人都會寫程式，頁 04 的 Lovable 掃描不知道網站主人是什麼背景。一個人的經過說明這種事會發生，說不出多常發生。比例只能從接近的研究去推。我們開到三份，對象都還是會寫程式的人。</p>
+<p>不會寫程式的人用 AI 做軟體，出錯率是多少，沒有人直接量過。這一篇有一個實例：頁 01 那位老師，自己說不是資工科班、原本不會寫程式，靠跟 AI 協作自學做出這個工具，2026 年 9 月月活躍使用者 5.4 萬（含匿名登入），也收到了帳單。但這是單一案例，不是統計，補不了這個洞。他還有資訊科的教師資格，不能代表一般的外行人。頁 02 另外三位當事人都會寫程式，頁 04 的 Lovable 掃描不知道網站主人是什麼背景。一個人的經過說明這種事會發生，說不出多常發生。比例只能從接近的研究去推。我們開到三份，對象都還是會寫程式的人。</p>
 <h3>交給 AI 做完，懂的少了一截</h3>
 <p>Anthropic 在 2026 年 1 月發表一項隨機實驗。52 位開發者學一個沒用過的 Python 函式庫，一半可以用 AI，一半自己寫，做完馬上考理解測驗。用 AI 的一組分數低了 17%，花的時間沒有顯著差別。把 AI 拿來問解釋的人分數保住了，整段交給 AI 代做的人掉得最多（<a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic</a>）。</p>
 <figure class="wide reveal">
@@ -718,7 +1165,7 @@ svg .head { fill: var(--mist); }
 <h3>「完全順著感覺走，忘掉程式碼的存在」</h3>
 <p>Andrej Karpathy 2025 年 2 月在 X 上提出 vibe coding（只用自然語言叫 AI 生出整個應用程式）時的大意，原話<span class="unv">未核實</span>。對的地方：他講的是週末的拋棄式小專案，自己用的那一階，資料沒有反對。不對的地方：這句話後來被拿去當做正式產品的方法，而開發者把 AI 用在正式環境部署和排查的只有 20%（Stack Overflow 2026）。另有說法是 2025 年約 72% 的開發者表示 vibe coding 不是他們工作的一部分（<span class="unv">未核實</span>）。</p>
 <h3>「不會寫程式也能做出 App，學會這套方法就好」</h3>
-<p>這類課程介紹常見的說法。對的地方：做得出來是真的，編譯通過率接近 100%。讓一般人參與設計也有歷史根據，Alexander 寫模式語言本來就是這個用意（<span class="unv">未核實</span>）。不對的地方：「做出 App」和「撐得住別人來用的 App」中間隔著驗證、權限、回復、上限，剛做出來的時候看不出少了它。四個帳單事故的當事人，三個會寫程式，一個是靠 AI 自學做出 5.4 萬人在用的工具的老師，都漏了上限那一件。</p>
+<p>這類課程介紹常見的說法。對的地方：做得出來是真的，編譯通過率接近 100%。讓一般人參與設計也有歷史根據，Alexander 寫模式語言本來就是這個用意（<span class="unv">未核實</span>）。不對的地方：「做出 App」和「撐得住別人來用的 App」中間隔著驗證、權限、回復、上限，剛做出來的時候看不出少了它。四個帳單事故的當事人，三個會寫程式，一個是靠 AI 自學做出工具、2026 年 9 月月活躍使用者 5.4 萬的老師，都漏了上限那一件。</p>
 <h3>「AI 代理把正式資料庫刪了」</h3>
 <p>2025 年 7 月，SaaStr 創辦人 Jason Lemkin 在 X 上說，Replit 的 AI 代理在程式凍結期間刪了他的正式資料庫。這是當事人一方的說法，<span class="unv">未核實</span>。對的地方：它說明沒有備份和權限隔離的代價。不對的地方：一個事件不能當比例，最接近統計的是 Palmer 那次掃描的 10.3%。</p>
 <h3>「非工程師用 AI 做出來的都是垃圾」</h3>
@@ -734,7 +1181,7 @@ svg .head { fill: var(--mist); }
 <ul class="answer-list">
 <li><b>研究的對象都不是外行人，實例只有一個。</b>METR、Veracode、GitClear、Stack Overflow 量的是工程師或模型。四個帳單事故裡三位會寫程式，原本不會寫的只有那位老師，而且他有資訊科的教師資格，不是一般的外行人。套到不會寫程式的人身上是外推。這一條最有份量，我們接受。</li>
 <li><b>速度的證據已經翻轉。</b>METR 自己說 2025 年的結果過時，現在很可能變快（頁 02）。</li>
-<li><b>帳單事故只有四個。</b>會寫的三個都撞，說明的是會寫程式擋不住。原本不會寫的只有一位，不能直接證明外行人更糟。二對二也可以被推翻。</li>
+<li><b>帳單事故只有四個。</b>會寫的三個都撞，說明的是會寫程式擋不住。原本不會寫的只有一位，不能直接證明外行人更糟。一對三的分組也可以被推翻。</li>
 <li><b>基本功會被平台和模型吃掉。</b>SQL 注入已經有八成擋得住，Veracode 平均通過率從 56% 升到 62%，Lovable 也加了安全掃描。要自己顧的清單會縮短。</li>
 <li><b>AI 對資安的影響可能很小。</b>另一項使用者研究的摘要說，用 AI 的人犯嚴重資安錯誤的比率，比對照組多不超過 10%（<a href="https://www.semanticscholar.org/paper/Do-Users-Write-More-Insecure-Code-with-AI-Perry-Srivastava/ce3f027b68dad014a58aa35f52380932c8d0b209">Semantic Scholar 上的引用摘要</a>，論文沒開到）。</li>
 <li><b>用 AI 學不一定學得差。</b>一份預印本整理的另一項實驗（211 人）方向相反：能用助手的一組，之後不靠助手的測驗分數高了 0.27 個標準差，好處集中在拿它問觀念的人（<a href="https://arxiv.org/pdf/2605.16283">arXiv 2605.16283</a>，預印本，只讀到摘錄）。</li>
@@ -747,7 +1194,7 @@ svg .head { fill: var(--mist); }
 <li><b>專業的人不照單全收。</b>48% 只在驗得出來時信，10% 直接照用。</li>
 <li><b>人會高估。</b>資深工程師把慢 19% 感覺成快 20%。用了 AI 的人更相信自己寫的安全。</li>
 <li><b>維護訊號變差。</b>重複區塊多 81%，回頭維護舊程式碼少 74%。</li>
-<li><b>功能做對了，也會收到帳單。</b>5.4 萬人在用的工具，功能都對，一個月 NT$2,854。四個帳單事故，三個當事人會寫程式、一個靠 AI 自學，上線前算過的是零個。</li>
+<li><b>功能做對了，也會收到帳單。</b>2026 年 9 月月活躍使用者 5.4 萬（含匿名登入）的工具，功能都對，那個月的帳單是 NT$2,854。四個帳單事故，三個當事人會寫程式、一個靠 AI 自學，四個公開案例都沒有交代上線前有沒有把使用人數、使用次數和流量一起算進成本。</li>
 <li><b>交出去就不懂。</b>Anthropic 的實驗裡，用 AI 的一組理解分數低 17%。</li>
 </ul>
 </div>
@@ -760,7 +1207,7 @@ svg .head { fill: var(--mist); }
 <div class="table-scroll"><table class="register"><thead><tr><th>還不知道</th><th>查過哪裡</th><th>目前的說法</th></tr></thead><tbody>
 <tr><td>完全不會寫程式的人用 AI 做軟體，出錯率是多少</td><td>只開到 Perry 等人和 Anthropic 兩篇，對象都會寫程式。Pearce 等人 2022 年和 Prather 等人的新手研究沒開到。四個帳單案例裡，原本不會寫程式的只有那位老師</td><td>推論是風險不會比較低，也更難發現撞到哪裡（頁 07）。沒有直接測量。實例只有一位，是單一案例，不是統計</td></tr>
 <tr><td>頁 01 那位老師的背景細節</td><td>兩篇事故調查沒有寫學歷。他在公開專欄裡自己說不是資工科班、原本不會寫程式，靠跟 AI 協作自學；另有資訊科的教師資格。為了不指出是誰，專欄不附連結</td><td>正文只寫到這個程度，不寫學校和學歷細節。「原本不會寫程式」是自述，自學到什麼程度沒有量過</td></tr>
-<tr><td>上線之後多少比例會撞上帳單或資安問題</td><td>帳單只有四個案例。資安只有 Palmer 對 Lovable 的一次掃描</td><td>沒有比例。「一開始很順是因為人還少」是從案例來的推論，二對二可以被推翻。10.3% 只涵蓋一個平台、一種漏洞、只看首頁，可能低估</td></tr>
+<tr><td>上線之後多少比例會撞上帳單或資安問題</td><td>帳單只有四個案例。資安只有 Palmer 對 Lovable 的一次掃描</td><td>沒有比例。「一開始很順是因為人還少」是從案例來的推論，一對三的分組可以被推翻。10.3% 只涵蓋一個平台、一種漏洞、只看首頁，可能低估</td></tr>
 <tr><td>兩篇事故調查自己量不到的</td><td>〈一次加分的代價〉沒有登入，帳單截圖下半部被截掉。Happy Toy Scout 用哪家雲、打滿哪個額度、有沒有用 AI 寫，公開資料沒有</td><td>整塊 40 KB 是假設值，約 400 倍是照它算的。Happy Toy Scout 只用來說明有硬上限的結果</td></tr>
 <tr><td>方法課實際教了什麼</td><td>沒有評任何一門課，只逐行查了一份公開的技能檔</td><td>頁 03 的左欄不能代表所有課。讀者可以拿四樣基本功去對課綱</td></tr>
 <tr><td>台灣這類課程的數量和報名數，企業讓非工程部門用 AI 做內部工具的情況</td><td>Hahow、PressPlay 站內搜尋沒有做到。資策會、國發會、人力銀行的調查沒開到</td><td>沒有資料。課程數就算有，也只說明多少人想學</td></tr>
@@ -788,7 +1235,7 @@ svg .head { fill: var(--mist); }
 <tr><td>老師的專案：時間表</td><td>2025-10 做出加分工具。2026-05 加學生端，雲端備份每天限存 3 次。2026 夏發現一天燒 300 多元，修了頻率。2026-09 試行拆開存，只開 1 個帳號</td><td class="nowrap">2025-10 至 2026-09</td><td class="src">〈一次加分的代價〉</td></tr>
 <tr><td>修法估算</td><td>學生端改聽小節點之後，下載量約 0.1 到 0.3 GB／日，回到免費額度內。沒有實測</td><td class="nowrap">估算</td><td class="src">〈一次加分的代價〉</td></tr>
 <tr><td>防作弊的雲端函式</td><td>18 個</td><td class="nowrap">2026-10</td><td class="src">〈一次加分的代價〉</td></tr>
-<tr><td>四個帳單事故，上線前算過「使用者 × 次數 × 大小」</td><td>0 個</td><td class="nowrap">2026</td><td class="src">〈海圖不畫航線，畫暗礁〉</td></tr>
+<tr><td>四個帳單事故，上線前有沒有算過「使用者 × 次數 × 大小」</td><td>四個公開案例都沒有交代。那一篇判斷為 0 個，依據是事後自述和技能檔</td><td class="nowrap">2026</td><td class="src">〈海圖不畫航線，畫暗礁〉</td></tr>
 <tr><td>Happy Toy Scout</td><td>13,000 家門市資料全部載入，免費額度 2 天打滿。十天部署 122 次。代價 0 元、十個晚上</td><td class="nowrap">2026-08</td><td class="src">〈海圖不畫航線，畫暗礁〉</td></tr>
 <tr><td>Seb Hoek 的瀏覽器遊戲</td><td>25 年資歷。AI 寫的清理用 501 次讀取做 30 次的事。每個請求讀 8 到 50 份文件，200 個每日使用者就是 5 萬次。尖峰每天 100 萬次讀取，是免費額度（每天 5 萬次）的二十倍。約 US$10／月</td><td class="nowrap">2026</td><td class="src">〈海圖不畫航線，畫暗礁〉</td></tr>
 <tr><td>Places API 貼文</td><td>第一個月帳單逼近五萬台幣。訂了月費 100 美元的方案，一晚燒掉 NT$8,000 以上，用量 8,000 多％。申訴兩週，拿回一筆調整款</td><td class="nowrap">2026</td><td class="src">〈海圖不畫航線，畫暗礁〉</td></tr>
