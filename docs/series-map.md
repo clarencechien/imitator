@@ -73,7 +73,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 
 **財富階梯**（Debug 人生，以《財富階梯》的六階當索引）：`wealth-ladder-6`（第六階個案，12-02 v0.3：還在梯子上的人說，梯子要斷了。Andrew Wilkinson 與 Tiny 的帳按年份拆開）。對讀 `incumbents-are-coming` 第 13 節（他那篇軟體末日長文的論點查核）、`winners-win-themselves`（集中與分散）。其餘各階還沒寫
 
-**知行筆記**：`dankoe-one-day`（有效成分三樣）→ `knowing-is-dear`（行變便宜、知還貴）→ `practice-on-purpose`（實作篇：順便學會的要另外練）
+**知行筆記**：`dankoe-one-day`（有效成分三樣）→ `knowing-is-dear`（行變便宜、知還貴）→ `practice-on-purpose`（實作篇：順便學會的要另外練） → `learning-styles-teach-the-content`（第四篇，Q78：「你是哪一型」的測驗，教法跟著要學的東西走；2026-12-08 上線，practice-on-purpose 文末同時加「下一篇」連結）
 
 **Slotbound 案卷**：`slotbound-case`（玩法好改也好抄）→ `slotbound-case-2`（一句話的遊戲，八小時帳單）
 
@@ -128,6 +128,8 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `globalization-cheap-only-shippable`（2026-12-07，Q101 v1.2；原稿在 `research/globalization-cheap-only-shippable/`）：全球化只讓裝得上船的東西變便宜，而且是 19 世紀才開始（香料價差三種時期、貨櫃化、美台 CPI 分項、iPhone 與比亞迪海鷗、304 不鏽鋼鍋的礦到貨架、中國衝擊與消費占比、各國對中國電動車關稅）。下篇 Q132（中國產業補貼），排隊中；接 `export-boom-jobs`、`flying-geese-servers-back`。
 - `app-cheap-second-shop-hard`（2026-12-07，Q69 v1.4；原稿在 `research/app-cheap-second-shop-hard/`）：寫 App 變便宜了，賣給第二家店沒有變容易（Squire、iCHEF 與「先下場再寫軟體」；自用划算，賣給同行是小生意，一年 10 萬美元的只有 2.4%；長成 Squire 千分之一到千分之二）。下集 Q131（個人與消費端的 AI coding），排隊中；連回分層系列。
 - `korea-starbucks-tank-day-seven-signed`（2026-12-07，Q93 v1.1；原稿在 `research/korea-starbucks-tank-day-seven-signed/`）：說是問了 AI，七個人簽了，沒有人喊停（韓國星巴克 5/18「坦克日」文案撞上 1987 南營洞拷問致死案的警方說詞；AI 只有員工一方說法；四層報告七人合議；兩季虧損原因分不開；揭露本節目用 Claude）。互相連結 `starbucks-15-dollar-still-there`（兩家都是在地授權經營商，不做上下篇）。
+- `death-bet-mutual-aid`（2026-12-08，Q77 v1.1；原稿在 `research/death-bet-mutual-aid/`）：賭誰先死查不到判決，互助會縮水判決裡有（台中往生互助會與死亡賭局、台電等國營事業互助基金人少給付縮水、65 歲以後喪葬給付的正規管道 20 項）。
+- `learning-styles-teach-the-content`（2026-12-08，Q78 v1.2，知行筆記第四篇；原稿在 `research/learning-styles-teach-the-content/`）：「你是哪一型」的學習測驗，教法跟著要學的東西走，不是跟著你的型（CASI 手冊 Thinker／Doer／Watcher、配對假說統合分析、台師大神經迷思調查摘要）。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
