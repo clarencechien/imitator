@@ -130,6 +130,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `korea-starbucks-tank-day-seven-signed`（2026-12-07，Q93 v1.1；原稿在 `research/korea-starbucks-tank-day-seven-signed/`）：說是問了 AI，七個人簽了，沒有人喊停（韓國星巴克 5/18「坦克日」文案撞上 1987 南營洞拷問致死案的警方說詞；AI 只有員工一方說法；四層報告七人合議；兩季虧損原因分不開；揭露本節目用 Claude）。互相連結 `starbucks-15-dollar-still-there`（兩家都是在地授權經營商，不做上下篇）。
 - `death-bet-mutual-aid`（2026-12-08，Q77 v1.1；原稿在 `research/death-bet-mutual-aid/`）：賭誰先死查不到判決，互助會縮水判決裡有（台中往生互助會與死亡賭局、台電等國營事業互助基金人少給付縮水、65 歲以後喪葬給付的正規管道 20 項）。
 - `learning-styles-teach-the-content`（2026-12-08，Q78 v1.2，知行筆記第四篇；原稿在 `research/learning-styles-teach-the-content/`）：「你是哪一型」的學習測驗，教法跟著要學的東西走，不是跟著你的型（CASI 手冊 Thinker／Doer／Watcher、配對假說統合分析、台師大神經迷思調查摘要）。
+- `robot-ramen-how-many-shops`（2026-12-08，Q99 v1.1；原稿在 `research/robot-ramen-how-many-shops/`）：機器人煮拉麵上新聞了，先問幾家店：工廠用了幾十年，門市為什麼才開始（照 ISO 8373 分機器人與自動化設備；量產的是送餐和補貨，不是煮食；中國 vs 日本工業機器人；全家、Lawson 遠端操作補貨收訓練資料）。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
