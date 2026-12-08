@@ -68,7 +68,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 篇 | slug | 主軸 |
 |---|---|---|
 | 充電器（上） | `charger-smallest-who-makes-it`（2026-12-08，Q129 v2.2；v1 未上線，原稿與 v1 在 `research/charger-smallest-who-makes-it/`；延伸 `power-makers-keep-the-money`） | 最小的充電器誰都做得出來，差在熱和誰負責；台灣品牌牆插充電器查得到的幾乎都是中國製，差在自己的廠還是代工 |
-| 行動電源（下） | `power-bank-same-cells-solid-claims`（2026-12-08，Q144 v2.1；原稿在 `research/power-bank-same-cells-solid-claims/`） | 牌子不同、電芯同一家；片狀、磁吸、插頭、大廠電芯、「固態」哪個標籤都不保證不燒，能比的只有 Wh |
+| 行動電源（下） | `power-bank-same-cells-solid-claims`（2026-12-08，Q144 v2.1；同日 v2.2 更正標檢局新制已正式公告、搭機規定分 2026／2027；舊版 `report-v2.1.html`；原稿在 `research/power-bank-same-cells-solid-claims/`） | 牌子不同、電芯同一家；片狀、磁吸、插頭、大廠電芯、「固態」哪個標籤都不保證不燒，能比的只有 Wh |
 | Apple 在中國 | 未發佈（R07） | |
 | HTC | 未發佈（Q39） | |
 | 台積電和台達電（番外） | 未發佈（Q40） | |
