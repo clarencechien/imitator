@@ -159,6 +159,8 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `death-bet-mutual-aid`（2026-12-08，Q77 v1.1；原稿在 `research/death-bet-mutual-aid/`）：賭誰先死查不到判決，互助會縮水判決裡有（台中往生互助會與死亡賭局、台電等國營事業互助基金人少給付縮水、65 歲以後喪葬給付的正規管道 20 項）。
 - `learning-styles-teach-the-content`（2026-12-08，Q78 v1.2，知行筆記第四篇；原稿在 `research/learning-styles-teach-the-content/`）：「你是哪一型」的學習測驗，教法跟著要學的東西走，不是跟著你的型（CASI 手冊 Thinker／Doer／Watcher、配對假說統合分析、台師大神經迷思調查摘要）。
 - `robot-ramen-how-many-shops`（2026-12-08，Q99 v1.1；原稿在 `research/robot-ramen-how-many-shops/`）：機器人煮拉麵上新聞了，先問幾家店：工廠用了幾十年，門市為什麼才開始（照 ISO 8373 分機器人與自動化設備；量產的是送餐和補貨，不是煮食；中國 vs 日本工業機器人；全家、Lawson 遠端操作補貨收訓練資料）。
+- `china-models-two-ledgers`（2026-12-09，Q102 v1.2；原稿與舊版在 `research/china-models-two-ledgers/`）：說中國模型是抄的，說封鎖沒用，兩句都只對一半（訓練帳：中國算力約一成、MoE 架構、蒸餾指控只撐得起後訓練、中國國產晶片約占四成；跑的帳：電腦跑得動的 20 GB 和排行前段是兩群模型、開放權重排名、Router 價格、台灣只管 DeepSeek 雲端服務）。互相連結 `ai-short-drama-money-to-bytedance`。
+- `ai-short-drama-money-to-bytedance`（2026-12-09，Q103 v1.3；原稿與舊版在 `research/ai-short-drama-money-to-bytedance/`）：AI 短劇贏了上架數，錢繞回字節（中國官方 94% 與中國視聽協會 64% 兩套口徑、AI 短劇製作流程與每分鐘成本、七成收入來自廣告、字節四環：即夢／巨量引擎／紅果抖音／番茄小說、抽卡師像流水線底層、真人演員衝擊由下往上、盜版與 YouTube、台灣紅果衝上免費榜）。互相連結 `china-models-two-ledgers`。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
