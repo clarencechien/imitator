@@ -90,7 +90,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 |---|---|---|
 | 做出來之後 | `ai-built-it-few-users`（Q24 v3.1；podcast EP73 12/12） | 方法夠你做出來，少了什麼要等用的人變多才看得到（帳單、基本功） |
 | 賣給第二家店（上） | `app-cheap-second-shop-hard`（Q69 v1.5） | 懂產業的人下場做軟體，成功率多高：下場換到的是知道賣給誰、錢從哪裡收，成功率還是千分之幾；頁 08 才講 AI，連到「做出來之後」 |
-| 自己用 vs 拿去賣（下） | 未發佈（Q131 v1.1 等你看） | AI 讓一般人做得出來之後：做的變多了，收得到錢的還是少數；接上集結論 |
+| 自己用 vs 拿去賣（下） | `ai-apps-more-made-few-paid`（Q131 v1.1） | AI 讓一般人做得出來之後：做的變多了，收得到錢的還是少數；接上集結論 |
 | 自架 agent | 未發佈（Q50 排隊） | 人人都在自架 agent，真的有必要嗎（toC／toB） |
 | 用 agent 管生活 | 未發佈（Q161 排隊） | 把人生放進系統，一般人真的需要嗎（Muse） |
 | 一人部門 | 未發佈（Q152 排隊） | 一個人管 23 個 agent 抵十人，被省掉的是誰 |
@@ -181,7 +181,8 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `factory-back-not-jobs`（2026-12-05，Q60，接 `export-boom-jobs`（Q33）的下篇；v1.2 2026-12-07 拿掉製作痕跡；舊版 `research/factory-back-not-jobs/report-v1.1.html`）：別把「工廠回台」當成工作回來了（在台生產比重算的是訂單金額；搬線的是貿易戰、拉高比重的是 AI 訂單；電子資訊業僱用 +2.9% 但被其他行業蓋過；愈新的投資案愈吃資本）。
 - `account-locked-everything`（2026-12-05，Q68；v1.1 2026-12-07 重整並加入樂高 YouTuber 被告案例；舊版 `research/account-locked-everything/report-v1.html`）：帳號被鎖，停的是全部，先留一條後路（Google 停用一級影響整個帳號；EU DSA 透明度報告的停權與申訴推翻數；誤判率沒有數字）。
 - `globalization-cheap-only-shippable`（2026-12-07，Q101 v1.2；原稿在 `research/globalization-cheap-only-shippable/`）：全球化只讓裝得上船的東西變便宜，而且是 19 世紀才開始（香料價差三種時期、貨櫃化、美台 CPI 分項、iPhone 與比亞迪海鷗、304 不鏽鋼鍋的礦到貨架、中國衝擊與消費占比、各國對中國電動車關稅）。下篇 Q132（中國產業補貼），排隊中；接 `export-boom-jobs`、`flying-geese-servers-back`。
-- `app-cheap-second-shop-hard`（2026-12-07 首發，2026-12-11 Q69 v1.5；原稿、v1.4 與 v1.5 檢查紀錄在 `research/app-cheap-second-shop-hard/`）：Squire 買店是第二步；「先下場」的成功率沒有人直接量過，最接近的是各行各業新公司排進前千分之一的比例（同產業受雇三年以上 0.22%、沒做過 0.11%，是相關不是因果）；iCHEF 走完同一條路，成交 3,200 萬美元；AI 讓寫變便宜，賣沒有資料顯示變便宜。h1 沿用 v1.4。下集 Q131（個人與消費端的 AI coding）等你看；連回分層系列與 `ai-built-it-few-users`。
+- `app-cheap-second-shop-hard`（2026-12-07 首發，2026-12-11 Q69 v1.5；原稿、v1.4 與 v1.5 檢查紀錄在 `research/app-cheap-second-shop-hard/`）：Squire 買店是第二步；「先下場」的成功率沒有人直接量過，最接近的是各行各業新公司排進前千分之一的比例（同產業受雇三年以上 0.22%、沒做過 0.11%，是相關不是因果）；iCHEF 走完同一條路，成交 3,200 萬美元；AI 讓寫變便宜，賣沒有資料顯示變便宜。h1 沿用 v1.4。下集 `ai-apps-more-made-few-paid`（12/11 頁 08 改成連結）；連回分層系列與 `ai-built-it-few-users`。
+- `ai-apps-more-made-few-paid`（2026-12-11，Q131 v1.1，Q69 下集；原稿、v1 與檢查紀錄在 `research/ai-apps-more-made-few-paid/`）：AI 讓一般人做得出來之後，做出來的變多了（App Store 2025 新上架約 55.7 萬，訂閱制 App 每月新上架四年約 7 倍，是個數不是人數），收得到錢的還是少數（兩年內月收 1,000 美元約六分之一、一年後月收中位數約 72 美元；2025 後上架占訂閱收入 3% 是 Appfigures 全市場估計）；「自己用划算」要三個條件；連到 `ai-built-it-few-users`。
 - `korea-starbucks-tank-day-seven-signed`（2026-12-07，Q93 v1.1；原稿在 `research/korea-starbucks-tank-day-seven-signed/`）：說是問了 AI，七個人簽了，沒有人喊停（韓國星巴克 5/18「坦克日」文案撞上 1987 南營洞拷問致死案的警方說詞；AI 只有員工一方說法；四層報告七人合議；兩季虧損原因分不開；揭露本節目用 Claude）。互相連結 `starbucks-15-dollar-still-there`（兩家都是在地授權經營商，不做上下篇）。
 - `death-bet-mutual-aid`（2026-12-08，Q77 v1.1；原稿在 `research/death-bet-mutual-aid/`）：賭誰先死查不到判決，互助會縮水判決裡有（台中往生互助會與死亡賭局、台電等國營事業互助基金人少給付縮水、65 歲以後喪葬給付的正規管道 20 項）。
 - `learning-styles-teach-the-content`（2026-12-08，Q78 v1.2，知行筆記第四篇；原稿在 `research/learning-styles-teach-the-content/`）：「你是哪一型」的學習測驗，教法跟著要學的東西走，不是跟著你的型（CASI 手冊 Thinker／Doer／Watcher、配對假說統合分析、台師大神經迷思調查摘要）。
