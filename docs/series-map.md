@@ -1,6 +1,6 @@
 # 系列地圖
 
-更新：2026-12-08。目的：進 thread 讀一次就知道該開哪幾個 slug，不用在三百多個檔名裡 grep。
+更新：2026-12-11。目的：進 thread 讀一次就知道該開哪幾個 slug，不用在三百多個檔名裡 grep。
 每筆報告一句話只是主軸，細節看原文。**標「推測」的是從標題與 debugafterdark 的
 `docs/report-candidates.md` 對出來的，沒有逐篇讀過，用之前先確認。**
 
@@ -79,8 +79,8 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 |---|---|---|
 | 1 日期對帳 | `spacex-impossible-vs-elon-dates`（Q100 v2.2） | Elon 說做得到的多半成真，他說的日期九件準時零件 |
 | 2 營收與花錢 | `spacex-earns-on-starlink-spends-on-ai`（Q127 v1.1） | 賺錢靠 Starlink，花錢蓋 AI 機房，AI 營收三分之二來自同一個房客 |
-| 3 Starlink 偏鄉 | 未發佈（Q156 v1.1 等你看） | 真的漲了但不是只漲偏鄉；光纖不進來是月費付不起挖路的錢；下一個對手是三大電信 |
-| 4 發射成本 | 未發佈（Q162 排隊） | 發射到底多便宜：牌價 vs 內部成本，攤到每個 Starlink 用戶 |
+| 3 Starlink 偏鄉 | `starlink-price-up-not-just-rural`（Q156 v1.2） | 真的漲了但有漲有降、分不出城鄉；光纖要靠補助才進得去，最貴的地點補助先給衛星；手機市場 SpaceX 是要付進場費的一方 |
+| 4 發射成本 | 未發佈（Q162 排隊；待辦：財務長 Wells Fargo 會議摘要查完再看要不要回補第 2、3 篇） | 發射到底多便宜：牌價 vs 內部成本，攤到每個 Starlink 用戶 |
 | 舊篇（2025） | `spacex`、`small-money-on-spacex` | 第 1 篇已連「小額資金怎麼買 SpaceX」；視為背景，不重製 |
 | 相關 | Tesla 電池 Q160（排隊）、合併案 Q45 併入第 1 篇 | |
 
@@ -89,8 +89,8 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 篇 | slug | 主軸 |
 |---|---|---|
 | 做出來之後 | `ai-built-it-few-users`（Q24 v3.1；podcast EP73 12/12） | 方法夠你做出來，少了什麼要等用的人變多才看得到（帳單、基本功） |
-| 賣給第二家店（上） | `app-cheap-second-shop-hard`（Q69 v1.4） | 寫 App 變便宜了，賣給第二家店沒有變容易 |
-| 自己用 vs 拿去賣（下） | 未發佈（Q131 等你看） | 自己用划算，拿去賣新 App 只分到 3% |
+| 賣給第二家店（上） | `app-cheap-second-shop-hard`（Q69 v1.5） | 懂產業的人下場做軟體，成功率多高：下場換到的是知道賣給誰、錢從哪裡收，成功率還是千分之幾；頁 08 才講 AI，連到「做出來之後」 |
+| 自己用 vs 拿去賣（下） | 未發佈（Q131 v1.1 等你看） | AI 讓一般人做得出來之後：做的變多了，收得到錢的還是少數；接上集結論 |
 | 自架 agent | 未發佈（Q50 排隊） | 人人都在自架 agent，真的有必要嗎（toC／toB） |
 | 用 agent 管生活 | 未發佈（Q161 排隊） | 把人生放進系統，一般人真的需要嗎（Muse） |
 | 一人部門 | 未發佈（Q152 排隊） | 一個人管 23 個 agent 抵十人，被省掉的是誰 |
@@ -171,7 +171,8 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `crypto-lock-change-has-a-date`（2026-12-08，Q120 v1.2，Q71 續篇；原稿在 `research/crypto-lock-change-has-a-date/`）：沒有人說哪一把鎖破了，但換鎖有了日期（Anthropic／OpenAI 12/5 聲明、NSA 公告排除法、Chrome 與 Windows 2027 封鎖 P-256 憑證機構、台灣 24 家銀行憑證鏈、比特幣 12/5 急跌、憑證效期縮短、IoT 換演算法的成本）。
 - `founder-came-back`（2026-12-03，Q64 v2；12/4 v3 補法務長 Teter 閉門作證與 12/3 參院公開聽證；原稿在 `research/founder-came-back/`）：創辦人回來了，不等於沒事了（黃仁勳辭職 11 天又復職、回鍋執行長平均成績比新人差、Nvidia 年報不點名、Tesla 點名 Musk 卻沒有接班人、SpaceX 招股書、被踢走回不去的 CEO、12/1 證詞的 EAR「知情」分階、美超微與上海機櫃案）。
 - `spacex-impossible-vs-elon-dates`（2026-12-07，Q100 v2，併入 Q45 Tesla／SpaceX 合併；同日 v2.2 加 Tesla 8-K 合併談判終止（舊版 `research/spacex-impossible-vs-elon-dates/report-v2.1.html`）；v2.1 回應 Musk「會遲到但一定交付」，加準時／提早 6 件，九件改稱「最有名的九個日期」；原稿在 `research/spacex-impossible-vs-elon-dates/`）：Elon 說做得到的多半成真，他說的日期九件準時零件；「12 月合併」不是他說的。接 `founder-came-back`；Robotaxi 對帳（`elonmusk`、`tesla-vs-waymo`、`ray-on-robotaxi`）待 R02 重製。
-- `spacex-earns-on-starlink-spends-on-ai`（2026-12-11，Q127 v1.1，Q100 下篇；原稿與 v1 在 `research/spacex-earns-on-starlink-spends-on-ai/`）：SpaceX 賺錢靠 Starlink，花錢蓋 AI 機房，AI 營收三分之二來自同一個房客（2026Q3 10-Q：AI 部門營收 51.9%、Customer B 34.5%、營業利益 85% 在 Starlink、資本支出 84% 在 AI；Colossus 2 進度與 30 天翻倍；Grok 日期；Anthropic 利益揭露）。12/11 上篇補「這個系列」與兩處下篇連結。Starlink 偏鄉定價 Q156 排隊中。
+- `spacex-earns-on-starlink-spends-on-ai`（2026-12-11，Q127 v1.1，Q100 下篇；原稿與 v1 在 `research/spacex-earns-on-starlink-spends-on-ai/`）：SpaceX 賺錢靠 Starlink，花錢蓋 AI 機房，AI 營收三分之二來自同一個房客（2026Q3 10-Q：AI 部門營收 51.9%、Customer B 34.5%、營業利益 85% 在 Starlink、資本支出 84% 在 AI；Colossus 2 進度與 30 天翻倍；Grok 日期；Anthropic 利益揭露）。12/11 上篇補「這個系列」與兩處下篇連結。
+- `starlink-price-up-not-just-rural`（2026-12-11，Q156 v1.2，SpaceX 系列第 3 篇；原稿、v1、v1.1 與檢查紀錄在 `research/starlink-price-up-not-just-rural/`）：Starlink 2026 年漲兩輪，第二輪分地點有漲有降、分不出城鄉；光纖一個地點的工程費是衛星跟政府要的錢的十幾倍（北達科他 19 倍、奧勒岡 17 倍），整筆月費要還 12 到 30 年；NTIA 2025-06 改成最低價得標；頁 07 手機頻譜與三大電信（AT&T FCC 意見書、WT Docket 26-313）。發射成本留給第 4 篇 Q162。12/11 第 1、2 篇「這個系列」改成三篇並連到這篇。
 - `ai-plays-diablo-hand-or-brain`（2026-12-07，Q79 v1.2；原稿與舊版在 `research/ai-plays-diablo-hand-or-brain/`）：AI 會打暗黑 4 了，先問它是手還是腦。Grok 看畫面打遊戲 vs Tesla FSD 端到端（v12 換掉 30 萬行 C++、v15 Reality View、25 倍是 Tesla 自己的說法、仍要人監督）。接 `spacex-impossible-vs-elon-dates`。
 - `ai-money-in-dc-anthropic-nvidia`（2026-12-04，Q87；原稿在 `research/ai-money-in-dc-anthropic-nvidia/`）：13 萬美元查得到，買通查不到（`founder-came-back` 的下篇：Anthropic 員工捐款給三位眾院主席 134,250 對上 FEC 原始申報、Public First Action 與 super PAC、三家遊說、Nvidia 的就職捐款和宴會廳、參院聽證問到的錢；執行者是 Claude，有利益揭露）。
 - `taipei-urban-renewal-math-queue`（2026-12-04，Q66；同日 v2 加危老 vs 都更對照表和圖，v3 補公辦都更三段門檻，v4 改寫成入門版（TLDR＋圖解、建商那一半、大陳 vs 頂溪、送件到動工流程）；v5 算例改正（室內只看抵給建商幾成，台北個案 31–54% 範圍）、主軸改「多數也不好湊」、新增「225% 從哪來」；原稿在 `research/taipei-urban-renewal-math-queue/`）：都更不必全體同意，卡在算術和排隊（雙北都更同意門檻、225 與容積上限算術、危老 vs 都更、雙北地方獎勵辦法與自治條例、大街廓 300%、5099、頂溪公辦都更、選後政見）。接 `chunghe-yonghe-story`；Q27 老屋口徑見附錄。
@@ -180,7 +181,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `factory-back-not-jobs`（2026-12-05，Q60，接 `export-boom-jobs`（Q33）的下篇；v1.2 2026-12-07 拿掉製作痕跡；舊版 `research/factory-back-not-jobs/report-v1.1.html`）：別把「工廠回台」當成工作回來了（在台生產比重算的是訂單金額；搬線的是貿易戰、拉高比重的是 AI 訂單；電子資訊業僱用 +2.9% 但被其他行業蓋過；愈新的投資案愈吃資本）。
 - `account-locked-everything`（2026-12-05，Q68；v1.1 2026-12-07 重整並加入樂高 YouTuber 被告案例；舊版 `research/account-locked-everything/report-v1.html`）：帳號被鎖，停的是全部，先留一條後路（Google 停用一級影響整個帳號；EU DSA 透明度報告的停權與申訴推翻數；誤判率沒有數字）。
 - `globalization-cheap-only-shippable`（2026-12-07，Q101 v1.2；原稿在 `research/globalization-cheap-only-shippable/`）：全球化只讓裝得上船的東西變便宜，而且是 19 世紀才開始（香料價差三種時期、貨櫃化、美台 CPI 分項、iPhone 與比亞迪海鷗、304 不鏽鋼鍋的礦到貨架、中國衝擊與消費占比、各國對中國電動車關稅）。下篇 Q132（中國產業補貼），排隊中；接 `export-boom-jobs`、`flying-geese-servers-back`。
-- `app-cheap-second-shop-hard`（2026-12-07，Q69 v1.4；原稿在 `research/app-cheap-second-shop-hard/`）：寫 App 變便宜了，賣給第二家店沒有變容易（Squire、iCHEF 與「先下場再寫軟體」；自用划算，賣給同行是小生意，一年 10 萬美元的只有 2.4%；長成 Squire 千分之一到千分之二）。下集 Q131（個人與消費端的 AI coding），排隊中；連回分層系列。
+- `app-cheap-second-shop-hard`（2026-12-07 首發，2026-12-11 Q69 v1.5；原稿、v1.4 與 v1.5 檢查紀錄在 `research/app-cheap-second-shop-hard/`）：Squire 買店是第二步；「先下場」的成功率沒有人直接量過，最接近的是各行各業新公司排進前千分之一的比例（同產業受雇三年以上 0.22%、沒做過 0.11%，是相關不是因果）；iCHEF 走完同一條路，成交 3,200 萬美元；AI 讓寫變便宜，賣沒有資料顯示變便宜。h1 沿用 v1.4。下集 Q131（個人與消費端的 AI coding）等你看；連回分層系列與 `ai-built-it-few-users`。
 - `korea-starbucks-tank-day-seven-signed`（2026-12-07，Q93 v1.1；原稿在 `research/korea-starbucks-tank-day-seven-signed/`）：說是問了 AI，七個人簽了，沒有人喊停（韓國星巴克 5/18「坦克日」文案撞上 1987 南營洞拷問致死案的警方說詞；AI 只有員工一方說法；四層報告七人合議；兩季虧損原因分不開；揭露本節目用 Claude）。互相連結 `starbucks-15-dollar-still-there`（兩家都是在地授權經營商，不做上下篇）。
 - `death-bet-mutual-aid`（2026-12-08，Q77 v1.1；原稿在 `research/death-bet-mutual-aid/`）：賭誰先死查不到判決，互助會縮水判決裡有（台中往生互助會與死亡賭局、台電等國營事業互助基金人少給付縮水、65 歲以後喪葬給付的正規管道 20 項）。
 - `learning-styles-teach-the-content`（2026-12-08，Q78 v1.2，知行筆記第四篇；原稿在 `research/learning-styles-teach-the-content/`）：「你是哪一型」的學習測驗，教法跟著要學的東西走，不是跟著你的型（CASI 手冊 Thinker／Doer／Watcher、配對假說統合分析、台師大神經迷思調查摘要）。
