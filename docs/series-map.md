@@ -133,7 +133,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `ai-19-percent-40-hours`（2026-11-26，Q23 v2；原稿在 `research/ai-19-percent-40-hours/`）：「AI 讓工程師慢 19%」和「AI 能做 40 小時的工作」是同一家說的（METR 兩把尺、2025–2026 改過幾次數字、你的工作先問是哪一種題）。v1 沒上線，留在原稿資料夾。
 - `ai-built-it-few-users`（2026-11-27，Q24 v3；2026-12-08 v3.1 收窄三處：5.4 萬只有九月、四個公開案例沒交代事前有沒有算、Firestore 是超過免費額度後付費（硬上限分組改成一對三），舊版 `research/ai-built-it-few-users/report-v3.html`；原稿在 `research/ai-built-it-few-users/`）：AI 幫你做出來了，一開始很順是因為人還少（方法夠你做出來，省不掉的是驗證、權限、回復、上限四件事；有背景的人都會撞）。接 `ai-19-percent-40-hours`（METR）、`funclass-cost-case-study` 和 `reef-chart`（撞礁案例）。v1、v2 沒上線，留在原稿資料夾。
 - `ai-rack-taiwan-share`（2026-11-29，Q32；原稿在 `research/ai-rack-taiwan-share/`）：一台 AI 機櫃賣 100 元，台灣賺約 9 元（中間情境；鴻海、廣達、緯創毛利率 4.75%–6.02%，五家台灣大廠的營業利益近八成在台積電）。
-- `export-boom-jobs`（2026-11-29，Q33；原稿在 `research/export-boom-jobs/`）：出口多了快六成，多出來的工作大半不在新聞裡（國人製造業就業在減，增加的是移工和常住口徑）。下篇是 Q60（AI 把工廠帶回台灣了嗎），排隊中。
+- `export-boom-jobs`（2026-11-29，Q33；v2 2026-12-11 改用勞動部表 12-2／12-4、主計總處薪資與生產力表 2／表 20 的官方數字，工廠國人 −2.2 萬、移工 +4.5 萬；舊版 `research/export-boom-jobs/report-v1.html`，改動在 `verify-v2.md`；原稿在 `research/export-boom-jobs/`）：出口多了快六成，多出來的工作大半不在新聞裡（國人製造業就業在減，增加的是移工和常住口徑）。下篇是 Q60（AI 把工廠帶回台灣了嗎），排隊中。
 - `ai-fewer-junior-bootcamps`（2026-11-29，Q01；原稿在 `research/ai-fewer-junior-bootcamps/`）：轉職班少近七成，大半掉在 ChatGPT 之前（產業新尖兵數位資訊類、訓後就業率、資策會 Java 班的 AI 時數、AppWorks School 與 ALPHA Camp 收場）。
 - `quartz-ai-work`（2026-11-29，R06；原稿在 `research/quartz-ai-work/`）：別拿瑞士錶活回來這件事安慰自己（量剩一半、價錢兩倍半、人剩七成，長大的只有最貴那一段）。取代 2025 的 `quartz-crisis`、`paradigm-shifts`。
 - `ai-earns-money-sim`（2026-11-29，Q35 v2；原稿在 `research/ai-earns-money-sim/`）：別把模擬裡的一萬趴當成 AI 會賺錢（FoodTruck／Vending-Bench 是模擬，真錢帳戶 38 個賠 31 個；v2 補 X 上 12 則「AI 自己賺錢」貼文，能驗證的進帳都來自賣指南、代管、代幣）。v1 沒上線，留在原稿資料夾。
