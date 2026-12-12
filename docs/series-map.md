@@ -79,7 +79,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 |---|---|---|
 | 1 日期對帳 | `spacex-impossible-vs-elon-dates`（Q100 v2.2） | Elon 說做得到的多半成真，他說的日期九件準時零件 |
 | 2 營收與花錢 | `spacex-earns-on-starlink-spends-on-ai`（Q127 v1.1） | 賺錢靠 Starlink，花錢蓋 AI 機房，AI 營收三分之二來自同一個房客 |
-| 3 Starlink 偏鄉 | `starlink-price-up-not-just-rural`（Q156 v1.2） | 真的漲了但有漲有降、分不出城鄉；光纖要靠補助才進得去，最貴的地點補助先給衛星；手機市場 SpaceX 是要付進場費的一方 |
+| 3 Starlink 偏鄉 | `starlink-price-up-not-just-rural`（Q156 v2） | BEAD 改成最低價得標後，最難接的地點交給 Starlink；它不拿補助換少一點約束，分區定價後變貴的地點是變便宜的十倍；別的業者不來；頻譜三件事證據強弱不同；台灣最後 |
 | 4 發射成本 | 未發佈（Q162 排隊；待辦：財務長 Wells Fargo 會議摘要查完再看要不要回補第 2、3 篇） | 發射到底多便宜：牌價 vs 內部成本，攤到每個 Starlink 用戶 |
 | 舊篇（2025） | `spacex`、`small-money-on-spacex` | 第 1 篇已連「小額資金怎麼買 SpaceX」；視為背景，不重製 |
 | 相關 | Tesla 電池 Q160（排隊）、合併案 Q45 併入第 1 篇 | |
@@ -172,7 +172,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `founder-came-back`（2026-12-03，Q64 v2；12/4 v3 補法務長 Teter 閉門作證與 12/3 參院公開聽證；原稿在 `research/founder-came-back/`）：創辦人回來了，不等於沒事了（黃仁勳辭職 11 天又復職、回鍋執行長平均成績比新人差、Nvidia 年報不點名、Tesla 點名 Musk 卻沒有接班人、SpaceX 招股書、被踢走回不去的 CEO、12/1 證詞的 EAR「知情」分階、美超微與上海機櫃案）。
 - `spacex-impossible-vs-elon-dates`（2026-12-07，Q100 v2，併入 Q45 Tesla／SpaceX 合併；同日 v2.2 加 Tesla 8-K 合併談判終止（舊版 `research/spacex-impossible-vs-elon-dates/report-v2.1.html`）；v2.1 回應 Musk「會遲到但一定交付」，加準時／提早 6 件，九件改稱「最有名的九個日期」；原稿在 `research/spacex-impossible-vs-elon-dates/`）：Elon 說做得到的多半成真，他說的日期九件準時零件；「12 月合併」不是他說的。接 `founder-came-back`；Robotaxi 對帳（`elonmusk`、`tesla-vs-waymo`、`ray-on-robotaxi`）待 R02 重製。
 - `spacex-earns-on-starlink-spends-on-ai`（2026-12-11，Q127 v1.1，Q100 下篇；原稿與 v1 在 `research/spacex-earns-on-starlink-spends-on-ai/`）：SpaceX 賺錢靠 Starlink，花錢蓋 AI 機房，AI 營收三分之二來自同一個房客（2026Q3 10-Q：AI 部門營收 51.9%、Customer B 34.5%、營業利益 85% 在 Starlink、資本支出 84% 在 AI；Colossus 2 進度與 30 天翻倍；Grok 日期；Anthropic 利益揭露）。12/11 上篇補「這個系列」與兩處下篇連結。
-- `starlink-price-up-not-just-rural`（2026-12-11，Q156 v1.2，SpaceX 系列第 3 篇；原稿、v1、v1.1 與檢查紀錄在 `research/starlink-price-up-not-just-rural/`）：Starlink 2026 年漲兩輪，第二輪分地點有漲有降、分不出城鄉；光纖一個地點的工程費是衛星跟政府要的錢的十幾倍（北達科他 19 倍、奧勒岡 17 倍），整筆月費要還 12 到 30 年；NTIA 2025-06 改成最低價得標；頁 07 手機頻譜與三大電信（AT&T FCC 意見書、WT Docket 26-313）。發射成本留給第 4 篇 Q162。12/11 第 1、2 篇「這個系列」改成三篇並連到這篇。
+- `starlink-price-up-not-just-rural`（2026-12-11 首發 v1.2，2026-12-12 v2 整篇重寫，SpaceX 系列第 3 篇；原稿、v1–v1.2 與 v2 研究筆記在 `research/starlink-price-up-not-just-rural/`）：照 Clarence 的順序重排：BEAD（424.5 億美元，2025-06 改最低價得標）→ 四種手段 → 不拿補助的原因 → 漲價是真的（Hasan 普查：新客戶報價變貴 3,560 萬地點 vs 變便宜 360 萬）→ 別的業者為什麼不來（HughesNet 破產）→ 頻譜三件事 → 台灣。附錄 I 是對 v1.2 的更正表。發射成本留給第 4 篇 Q162。slug 沿用首發。
 - `ai-plays-diablo-hand-or-brain`（2026-12-07，Q79 v1.2；原稿與舊版在 `research/ai-plays-diablo-hand-or-brain/`）：AI 會打暗黑 4 了，先問它是手還是腦。Grok 看畫面打遊戲 vs Tesla FSD 端到端（v12 換掉 30 萬行 C++、v15 Reality View、25 倍是 Tesla 自己的說法、仍要人監督）。接 `spacex-impossible-vs-elon-dates`。
 - `ai-money-in-dc-anthropic-nvidia`（2026-12-04，Q87；原稿在 `research/ai-money-in-dc-anthropic-nvidia/`）：13 萬美元查得到，買通查不到（`founder-came-back` 的下篇：Anthropic 員工捐款給三位眾院主席 134,250 對上 FEC 原始申報、Public First Action 與 super PAC、三家遊說、Nvidia 的就職捐款和宴會廳、參院聽證問到的錢；執行者是 Claude，有利益揭露）。
 - `taipei-urban-renewal-math-queue`（2026-12-04，Q66；同日 v2 加危老 vs 都更對照表和圖，v3 補公辦都更三段門檻，v4 改寫成入門版（TLDR＋圖解、建商那一半、大陳 vs 頂溪、送件到動工流程）；v5 算例改正（室內只看抵給建商幾成，台北個案 31–54% 範圍）、主軸改「多數也不好湊」、新增「225% 從哪來」；原稿在 `research/taipei-urban-renewal-math-queue/`）：都更不必全體同意，卡在算術和排隊（雙北都更同意門檻、225 與容積上限算術、危老 vs 都更、雙北地方獎勵辦法與自治條例、大街廓 300%、5099、頂溪公辦都更、選後政見）。接 `chunghe-yonghe-story`；Q27 老屋口徑見附錄。
