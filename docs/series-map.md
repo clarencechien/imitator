@@ -190,6 +190,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `china-models-two-ledgers`（2026-12-09，Q102 v1.2；原稿與舊版在 `research/china-models-two-ledgers/`）：說中國模型是抄的，說封鎖沒用，兩句都只對一半（訓練帳：中國算力約一成、MoE 架構、蒸餾指控只撐得起後訓練、中國國產晶片約占四成；跑的帳：電腦跑得動的 20 GB 和排行前段是兩群模型、開放權重排名、Router 價格、台灣只管 DeepSeek 雲端服務）。互相連結 `ai-short-drama-money-to-bytedance`。
 - `ai-short-drama-money-to-bytedance`（2026-12-09，Q103 v1.3；原稿與舊版在 `research/ai-short-drama-money-to-bytedance/`）：AI 短劇贏了上架數，錢繞回字節（中國官方 94% 與中國視聽協會 64% 兩套口徑、AI 短劇製作流程與每分鐘成本、七成收入來自廣告、字節四環：即夢／巨量引擎／紅果抖音／番茄小說、抽卡師像流水線底層、真人演員衝擊由下往上、盜版與 YouTube、台灣紅果衝上免費榜）。互相連結 `china-models-two-ledgers`。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
+- `decimal-thief-no-verdict`（2026-12-12，Q142 v1.1，單篇、不屬系列；原稿、v1 與檢查紀錄在 `research/decimal-thief-no-verdict/`）：小數點神偷查無判決，最早原文是 1977《紐約客》的假設句；有文件的積少成多案件拿的不是利息零頭；愛國者飛彈 100 小時偏 687 公尺；台灣存款利息算到元、四捨五入寫在條款。主軸：零頭不是被偷走的，是被規則決定的。
 
 ## 2025 冷飯重製（新取代舊）
 
