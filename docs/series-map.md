@@ -82,7 +82,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 3 Starlink 偏鄉 | `starlink-price-up-not-just-rural`（Q156 v2） | BEAD 改成最低價得標後，最難接的地點交給 Starlink；它不拿補助換少一點約束，分區定價後變貴的地點是變便宜的十倍；別的業者不來；頻譜三件事證據強弱不同；台灣最後 |
 | 4 發射成本 | 未發佈（Q162 排隊；待辦：財務長 Wells Fargo 會議摘要查完再看要不要回補第 2、3 篇） | 發射到底多便宜：牌價 vs 內部成本，攤到每個 Starlink 用戶 |
 | 舊篇（2025） | `spacex`、`small-money-on-spacex` | 第 1 篇已連「小額資金怎麼買 SpaceX」；視為背景，不重製 |
-| 相關 | Tesla 電池 Q160（排隊）、合併案 Q45 併入第 1 篇 | |
+| 相關 | Tesla 電池 `tesla-battery-third-not-in-cars`（Q160 v2，2026-12-13）：Tesla 一年用約 150 GWh 電池，三成進儲能；自己做的 4680 是車用高鎳三元，儲能用的磷酸鐵鋰幾乎都是買的；「能源公司」只成立三成。合併案 Q45 併入第 1 篇 | |
 
 ## 一般人 + AI（做軟體、用 agent）
 
