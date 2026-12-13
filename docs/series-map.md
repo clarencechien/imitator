@@ -1,6 +1,6 @@
 # 系列地圖
 
-更新：2026-12-11。目的：進 thread 讀一次就知道該開哪幾個 slug，不用在三百多個檔名裡 grep。
+更新：2026-12-12。目的：進 thread 讀一次就知道該開哪幾個 slug，不用在三百多個檔名裡 grep。
 每筆報告一句話只是主軸，細節看原文。**標「推測」的是從標題與 debugafterdark 的
 `docs/report-candidates.md` 對出來的，沒有逐篇讀過，用之前先確認。**
 
@@ -98,6 +98,17 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 
 系列區只當索引，每篇的完整紀錄仍在下面「自動研究」區。
 
+## 能源與碳：電費最後誰付（規劃中，2026-12-12 開）
+
+都還沒發佈，先記關連；順序和進度以研究專案 `research/questions.md` 為準。四題共用「成本最後會不會進到電費和物價」這條線，發佈時互相連結，不重講。
+
+| 題 | slug | 主軸 |
+|---|---|---|
+| 電價補貼 | 未發佈（Q31 排隊） | 台灣電價便宜嗎、凍漲的錢誰付 |
+| 核電重啟 | 未發佈（Q153 送 GPT） | 核電重啟會讓電費變便宜嗎 |
+| 碳費與碳交易 | 未發佈（Q164 送 GPT） | 每噸 300 元的碳費會不會讓工廠減碳、會不會轉嫁到電費物價 |
+| 碳排揭露 | 未發佈（Q108 GPT 初稿 B） | 要公司揭露碳排，會不會真的減碳（Q164 講價格、Q108 講揭露） |
+
 ## 2026 系列（已發佈）
 
 **保險課**
@@ -157,7 +168,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `power-makers-keep-the-money`（2026-12-04，Q67；同日 v1.1 更正（光寶 800V 規格時程、董監質押等）；v1.2 補三家 5.5 kW 效率實測、80 PLUS 型號、標檢局 30–750 kW 公告、104 職缺、飛宏專利、康舒現增；v1.4（12/5）補新一代 80 PLUS 實測、康舒 OmniOn 價格分攤、飛宏保固準備與召回查詢、反例新巨；v1.5 2026-12-07 拿掉製作痕跡；舊版在 `research/power-makers-keep-the-money/`）：都做電源，差在賺來的錢留不留得住（台達、光寶、康舒、飛宏三率與 EPS、康舒費用拆解、部門別、技術階梯、充電樁門檻、財報之外的領先指標）。接 `ai-power-which-segment`。
 - `ai-19-percent-40-hours`（2026-11-26，Q23 v2；原稿在 `research/ai-19-percent-40-hours/`）：「AI 讓工程師慢 19%」和「AI 能做 40 小時的工作」是同一家說的（METR 兩把尺、2025–2026 改過幾次數字、你的工作先問是哪一種題）。v1 沒上線，留在原稿資料夾。
 - `ai-built-it-few-users`（2026-11-27，Q24 v3；2026-12-08 v3.1 收窄三處：5.4 萬只有九月、四個公開案例沒交代事前有沒有算、Firestore 是超過免費額度後付費（硬上限分組改成一對三），舊版 `research/ai-built-it-few-users/report-v3.html`；原稿在 `research/ai-built-it-few-users/`）：AI 幫你做出來了，一開始很順是因為人還少（方法夠你做出來，省不掉的是驗證、權限、回復、上限四件事；有背景的人都會撞）。接 `ai-19-percent-40-hours`（METR）、`funclass-cost-case-study` 和 `reef-chart`（撞礁案例）。v1、v2 沒上線，留在原稿資料夾。
-- `ai-rack-taiwan-share`（2026-11-29，Q32；原稿在 `research/ai-rack-taiwan-share/`）：一台 AI 機櫃賣 100 元，台灣賺約 9 元（中間情境；鴻海、廣達、緯創毛利率 4.75%–6.02%，五家台灣大廠的營業利益近八成在台積電）。
+- `ai-rack-taiwan-share`（2026-11-29，Q32；原稿在 `research/ai-rack-taiwan-share/`）：一台 AI 機櫃賣 100 元，台灣賺約 9 元（中間情境；鴻海、廣達、緯創毛利率 4.75%–6.02%，五家台灣大廠的營業利益近八成在台積電）。 相關排隊：Q165（管制變嚴對台灣伺服器廠接單的影響，送 GPT 12/12）。
 - `export-boom-jobs`（2026-11-29，Q33；v2 2026-12-11 改用勞動部表 12-2／12-4、主計總處薪資與生產力表 2／表 20 的官方數字，工廠國人 −2.2 萬、移工 +4.5 萬；舊版 `research/export-boom-jobs/report-v1.html`，改動在 `verify-v2.md`；原稿在 `research/export-boom-jobs/`）：出口多了快六成，多出來的工作大半不在新聞裡（國人製造業就業在減，增加的是移工和常住口徑）。下篇是 Q60（AI 把工廠帶回台灣了嗎），排隊中。
 - `ai-fewer-junior-bootcamps`（2026-11-29，Q01；原稿在 `research/ai-fewer-junior-bootcamps/`）：轉職班少近七成，大半掉在 ChatGPT 之前（產業新尖兵數位資訊類、訓後就業率、資策會 Java 班的 AI 時數、AppWorks School 與 ALPHA Camp 收場）。
 - `quartz-ai-work`（2026-11-29，R06；原稿在 `research/quartz-ai-work/`）：別拿瑞士錶活回來這件事安慰自己（量剩一半、價錢兩倍半、人剩七成，長大的只有最貴那一段）。取代 2025 的 `quartz-crisis`、`paradigm-shifts`。
@@ -169,7 +180,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `sms-otp-who-pays`（2026-12-01，Q49；原稿在 `research/sms-otp-who-pays/`）：換掉簡訊驗證碼，補到的是最小的那個洞：網銀的錢被轉走誰賠（盜轉、木馬、被騙轉三條路各對到哪條法規、誰舉證；11 月 165 財損 52.7 億、假投資約四成；英國被騙轉退款 61% 對照；金管會 14 項自評與簡訊 OTP 退場時程）。
 - `ai-crypto-one-missing-bit`（2026-12-02，Q71；12/3 v2 加 NSA／八家公司後量子聲明更新，標題改「AI 還沒公開算開你的網銀，但換鎖的時鐘撥快了」；12/8 v2.1 加「12 月 5 日之後」、Cloudflare 提前到 2027、連到續篇；原稿在 `research/ai-crypto-one-missing-bit/`）：AI 沒算開你的網銀，逼台灣換證的是少 1 個位元（Anthropic 格密碼論文與 CIRG 評估：對 ML-KEM／ML-DSA 不實用；RSA 公開紀錄 896 位元；TWCA 5.3 萬張憑證撤換；後量子遷移時程；三個網路說法查證）。延伸 `zkp-report`。
 - `crypto-lock-change-has-a-date`（2026-12-08，Q120 v1.2，Q71 續篇；原稿在 `research/crypto-lock-change-has-a-date/`）：沒有人說哪一把鎖破了，但換鎖有了日期（Anthropic／OpenAI 12/5 聲明、NSA 公告排除法、Chrome 與 Windows 2027 封鎖 P-256 憑證機構、台灣 24 家銀行憑證鏈、比特幣 12/5 急跌、憑證效期縮短、IoT 換演算法的成本）。
-- `founder-came-back`（2026-12-03，Q64 v2；12/4 v3 補法務長 Teter 閉門作證與 12/3 參院公開聽證；原稿在 `research/founder-came-back/`）：創辦人回來了，不等於沒事了（黃仁勳辭職 11 天又復職、回鍋執行長平均成績比新人差、Nvidia 年報不點名、Tesla 點名 Musk 卻沒有接班人、SpaceX 招股書、被踢走回不去的 CEO、12/1 證詞的 EAR「知情」分階、美超微與上海機櫃案）。
+- `founder-came-back`（2026-12-03，Q64 v2；12/4 v3 補法務長 Teter 閉門作證與 12/3 參院公開聽證；原稿在 `research/founder-came-back/`）：創辦人回來了，不等於沒事了（黃仁勳辭職 11 天又復職、回鍋執行長平均成績比新人差、Nvidia 年報不點名、Tesla 點名 Musk 卻沒有接班人、SpaceX 招股書、被踢走回不去的 CEO、12/1 證詞的 EAR「知情」分階、美超微與上海機櫃案）。 相關排隊：Q165（AI 伺服器轉運到中國，台灣廠商的責任與管制工具，送 GPT 12/12），發佈時互連。
 - `spacex-impossible-vs-elon-dates`（2026-12-07，Q100 v2，併入 Q45 Tesla／SpaceX 合併；同日 v2.2 加 Tesla 8-K 合併談判終止（舊版 `research/spacex-impossible-vs-elon-dates/report-v2.1.html`）；v2.1 回應 Musk「會遲到但一定交付」，加準時／提早 6 件，九件改稱「最有名的九個日期」；原稿在 `research/spacex-impossible-vs-elon-dates/`）：Elon 說做得到的多半成真，他說的日期九件準時零件；「12 月合併」不是他說的。接 `founder-came-back`；Robotaxi 對帳（`elonmusk`、`tesla-vs-waymo`、`ray-on-robotaxi`）待 R02 重製。
 - `spacex-earns-on-starlink-spends-on-ai`（2026-12-11，Q127 v1.1，Q100 下篇；原稿與 v1 在 `research/spacex-earns-on-starlink-spends-on-ai/`）：SpaceX 賺錢靠 Starlink，花錢蓋 AI 機房，AI 營收三分之二來自同一個房客（2026Q3 10-Q：AI 部門營收 51.9%、Customer B 34.5%、營業利益 85% 在 Starlink、資本支出 84% 在 AI；Colossus 2 進度與 30 天翻倍；Grok 日期；Anthropic 利益揭露）。12/11 上篇補「這個系列」與兩處下篇連結。
 - `starlink-price-up-not-just-rural`（2026-12-11 首發 v1.2，2026-12-12 v2 整篇重寫，SpaceX 系列第 3 篇；原稿、v1–v1.2 與 v2 研究筆記在 `research/starlink-price-up-not-just-rural/`）：照 Clarence 的順序重排：BEAD（424.5 億美元，2025-06 改最低價得標）→ 四種手段 → 不拿補助的原因 → 漲價是真的（Hasan 普查：新客戶報價變貴 3,560 萬地點 vs 變便宜 360 萬）→ 別的業者為什麼不來（HughesNet 破產）→ 頻譜三件事 → 台灣。附錄 I 是對 v1.2 的更正表。發射成本留給第 4 篇 Q162。slug 沿用首發。
