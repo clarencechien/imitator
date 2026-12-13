@@ -72,6 +72,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | Apple 在中國 | 未發佈（R07） | |
 | HTC | 未發佈（Q39） | |
 | 台積電和台達電（番外） | 未發佈（Q40） | |
+| 同一車名各地做 | 未發佈（Q167 排隊，延伸 Q160 `tesla-battery-third-not-in-cars`） | Model Y 三廠、台灣組裝的 Toyota／Honda／Ford 跟進口同名車一不一樣；福特六和外銷；車的安全看什麼 |
 
 ## SpaceX（製作中）
 
