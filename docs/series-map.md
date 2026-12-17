@@ -113,7 +113,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 做出來之後 | `ai-built-it-few-users`（Q24 v3.1；podcast EP73 12/12） | 方法夠你做出來，少了什麼要等用的人變多才看得到（帳單、基本功） |
 | 賣給第二家店（上） | `app-cheap-second-shop-hard`（Q69 v1.5） | 懂產業的人下場做軟體，成功率多高：下場換到的是知道賣給誰、錢從哪裡收，成功率還是千分之幾；頁 08 才講 AI，連到「做出來之後」 |
 | 自己用 vs 拿去賣（下） | `ai-apps-more-made-few-paid`（Q131 v1.1） | AI 讓一般人做得出來之後：做的變多了，收得到錢的還是少數；接上集結論 |
-| 自架 agent | 未發佈（Q50 排隊） | 人人都在自架 agent，真的有必要嗎（toC／toB） |
+| 自架 agent | `self-hosted-agent-side-job`（2026-12-17，Q50 v2） | 五家現成的全天候助理 12 月都上線；自己架是多一份兼差，在家或在雲都一樣；台灣的理由是 LINE；多開 agent 是拿 token 換時間。連 `agent-arch-3`、`loop-engineering`、`agent-survival-2026h2`、`agent-guide-2026h2` |
 | 用 agent 管生活 | 未發佈（Q161 排隊） | 把人生放進系統，一般人真的需要嗎（Muse） |
 | 一人部門 | 未發佈（Q152 排隊） | 一個人管 23 個 agent 抵十人，被省掉的是誰 |
 | 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 Q143、前端已死？Q195（排隊）、Shopify PR 變 4 倍事故率反降 Q199（排隊，接 Q42 誰把關、Q24 `ai-built-it-few-users` 的 DORA） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
