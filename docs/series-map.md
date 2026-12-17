@@ -102,7 +102,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 3 Starlink 偏鄉 | `starlink-price-up-not-just-rural`（Q156 v2.1，12/14 衛星回傳改為財務長親口說過；v2 在 `research/starlink-price-up-not-just-rural/report-v2.html`） | BEAD 改成最低價得標後，最難接的地點交給 Starlink；它不拿補助換少一點約束，分區定價後變貴的地點是變便宜的十倍；別的業者不來；頻譜三件事證據強弱不同；台灣最後 |
 | 4 發射成本 | `spacex-cheapest-still-raising-price`（Q162 v1.1，2026-12-14；v1 在 `research/spacex-cheapest-still-raising-price/report-v1.html`） | Falcon 9 牌價四年漲兩成，每公斤還是全世界最便宜；對手的售價、有的連成本都在它的牌價之上；回收省下的錢留在公司養 Starlink 和星艦。財務長會議摘要查過：第 2 篇不用改，第 3 篇的衛星回傳可出 v2.1（等 Clarence） |
 | 5 Wi-Fi 直連衛星 | 未發佈（Q178 排隊，2026-12-14 收） | SpaceX 12/7 向 FCC 要求多開 205 MHz（5.8、7 GHz）讓一般 Wi-Fi、藍牙裝置直連衛星；接第 3 篇頁 06 頻譜那段，講免執照頻段和手機直連差在哪 |
-| 6 自家 AI 晶片 | 未發佈（Q198 排隊，2026-12-17 收） | 路透：SpaceX 找博通做自家 AI 晶片、最快 2028 完成設計、台積電代工；大公司自研晶片真的比買輝達省嗎、要幾年；接第 2 篇 AI 花錢，2028 日期進第 1 篇對帳 |
+| 6 自家 AI 晶片 | 未發佈（Q198 排隊，2026-12-17 收） | 路透：SpaceX 找博通做自家 AI 晶片、最快 2028 完成設計、台積電代工，Elon 12/17 回「Not real」，報導真假列為第一件要查的；大公司自研晶片真的比買輝達省嗎、要幾年；接第 2 篇 AI 花錢，2028 日期進第 1 篇對帳 |
 | 舊篇（2025） | `spacex`、`small-money-on-spacex` | 第 1 篇已連「小額資金怎麼買 SpaceX」；視為背景，不重製 |
 | 相關 | Tesla 電池 `tesla-battery-third-not-in-cars`（Q160 v2，2026-12-13）：Tesla 一年用約 150 GWh 電池，三成進儲能；自己做的 4680 是車用高鎳三元，儲能用的磷酸鐵鋰幾乎都是買的；「能源公司」只成立三成。合併案 Q45 併入第 1 篇 | |
 
@@ -116,7 +116,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 自架 agent | 未發佈（Q50 排隊） | 人人都在自架 agent，真的有必要嗎（toC／toB） |
 | 用 agent 管生活 | 未發佈（Q161 排隊） | 把人生放進系統，一般人真的需要嗎（Muse） |
 | 一人部門 | 未發佈（Q152 排隊） | 一個人管 23 個 agent 抵十人，被省掉的是誰 |
-| 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 Q143、前端已死？Q195（排隊） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
+| 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 Q143、前端已死？Q195（排隊）、Shopify PR 變 4 倍事故率反降 Q199（排隊，接 Q42 誰把關、Q24 `ai-built-it-few-users` 的 DORA） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
 
 系列區只當索引，每篇的完整紀錄仍在下面「自動研究」區。
 
