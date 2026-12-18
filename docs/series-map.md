@@ -240,7 +240,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `jetbrains-first-loss-spends-faster`（2026-12-17，Q140 v1.2，單篇、不屬系列；原稿、v1、v1.1 與審稿在 `research/jetbrains-first-loss-spends-faster/`）：JetBrains 第一次虧錢，客人沒跑，是它自己花得比賺得快（捷克公司 2025 淨損主要是匯損 15.2 億克朗；營業利益率 30.5%→4.7%，新增服務費用七成付給自家關係企業；IDE 授權費還沒被搶走，被拿走的是新長出來的那一段；集團合併報表未取得）。互連 `harness-probe-report`、`who-is-using-micro`、`ai-apps-more-made-few-paid`。
 - `life-system-most-dont-need`（2026-12-18，Q161 v1.3；原稿、v1–v1.2 與審稿、頁 07 核對紀錄在 `research/life-system-most-dont-need/`）：要把人生放進系統嗎？要當正本的那幾樣，已經有人替你管（健康存摺 1,248 萬人；歷代工具留下一到兩成多；Muse 三個月約六成四下載是廣告買的；Link 虛擬卡在 PChome 實測刷過，但官方名單沒台灣）。系列：一般人 + AI。
 - `musk-code-ends-typing-shrinks`（2026-12-18，Q143 v1.1，單篇、不屬系列；原稿與 v1 在 `research/musk-code-ends-typing-shrinks/`）：馬斯克說寫程式年底消失：AI 直出機器碼到 12 月沒有發生，在變小的是人親手打字（2/10 xAI 全員大會原話、傳了兩輪的轉述鏈、GitHub 代理人合併請求 17%→40%+、職缺）。同一段話的 Grok「兩到三個月最強」沒兌現，已補進 `spacex-impossible-vs-elon-dates` v2.3。
-- `ai-watch-pin-old-trick-anyone-can-try`（2026-12-18，Q200 v1.1，單篇、不屬系列；原稿、v1、核對紀錄與自己重現的步驟在 `research/ai-watch-pin-old-trick-anyone-can-try/`）：AI 偷看你打密碼，招數是舊的，新的是誰都能試（六則網傳示範逐一判定：看拇指猜 PIN 是唯一拿得出能跟亂猜比的數字，但條件很窄；鍵盤聲音、筆尖猜字、瞳孔反光、骰子、單張照片各有條件或查無出處；手機解鎖碼與金融卡密碼分開談）。接 Q71／`crypto-lock-change-has-a-date` 的「AI 與密碼」。
+- `ai-watch-pin-old-trick-anyone-can-try`（2026-12-18，Q200 v1.2，單篇、不屬系列；v1.2 補頁 03「我們自己試」：PIN 測試素材 Codex 與 Claude 都不做，改數拇指點幾下，見 clarencechien/astra63poc；原稿、v1、v1.1、核對紀錄與自己重現的步驟在 `research/ai-watch-pin-old-trick-anyone-can-try/`）：AI 偷看你打密碼，招數是舊的，新的是誰都能試（六則網傳示範逐一判定：看拇指猜 PIN 是唯一拿得出能跟亂猜比的數字，但條件很窄；鍵盤聲音、筆尖猜字、瞳孔反光、骰子、單張照片各有條件或查無出處；手機解鎖碼與金融卡密碼分開談）。接 Q71／`crypto-lock-change-has-a-date` 的「AI 與密碼」。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
