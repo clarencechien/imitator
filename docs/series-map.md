@@ -99,7 +99,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 
 | 篇 | slug | 主軸 |
 |---|---|---|
-| 1 日期對帳 | `spacex-impossible-vs-elon-dates`（Q100 v2.2） | Elon 說做得到的多半成真，他說的日期九件準時零件 |
+| 1 日期對帳 | `spacex-impossible-vs-elon-dates`（Q100 v2.3，12/18 加 Grok 寫程式模型「兩到三個月最強」沒兌現） | Elon 說做得到的多半成真，他說的日期九件準時零件 |
 | 2 營收與花錢 | `spacex-earns-on-starlink-spends-on-ai`（Q127 v1.1） | 賺錢靠 Starlink，花錢蓋 AI 機房，AI 營收三分之二來自同一個房客 |
 | 3 Starlink 偏鄉 | `starlink-price-up-not-just-rural`（Q156 v2.1，12/14 衛星回傳改為財務長親口說過；v2 在 `research/starlink-price-up-not-just-rural/report-v2.html`） | BEAD 改成最低價得標後，最難接的地點交給 Starlink；它不拿補助換少一點約束，分區定價後變貴的地點是變便宜的十倍；別的業者不來；頻譜三件事證據強弱不同；台灣最後 |
 | 4 發射成本 | `spacex-cheapest-still-raising-price`（Q162 v1.1，2026-12-14；v1 在 `research/spacex-cheapest-still-raising-price/report-v1.html`） | Falcon 9 牌價四年漲兩成，每公斤還是全世界最便宜；對手的售價、有的連成本都在它的牌價之上；回收省下的錢留在公司養 Starlink 和星艦。財務長會議摘要查過：第 2 篇不用改，第 3 篇的衛星回傳可出 v2.1（等 Clarence） |
@@ -119,7 +119,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 自架 agent | `self-hosted-agent-side-job`（2026-12-17，Q50 v2） | 五家現成的全天候助理 12 月都上線；自己架是多一份兼差，在家或在雲都一樣；台灣的理由是 LINE；多開 agent 是拿 token 換時間。連 `agent-arch-3`、`loop-engineering`、`agent-survival-2026h2`、`agent-guide-2026h2` |
 | 用 agent 管生活 | `life-system-most-dont-need`（2026-12-18，Q161 v1.3） | 多數人不必替人生再建一套系統：要當正本的錢、病歷、稅已經有機構在管；AI 代理人用不用得上，看你有沒有固定、重複、錯了能取消的雜事；台灣付錢那一步官方還沒開（Stripe Link 名單沒台灣），有人繞得過去。接 `self-hosted-agent-side-job` |
 | 一人部門 | 未發佈（Q152 排隊） | 一個人管 23 個 agent 抵十人，被省掉的是誰 |
-| 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 Q143、前端已死？Q195（排隊）、Shopify PR 變 4 倍事故率反降 Q199（排隊，接 Q42 誰把關、Q24 `ai-built-it-few-users` 的 DORA） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
+| 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 `musk-code-ends-typing-shrinks`（Q143 v1.1）、前端已死？Q195（排隊）、Shopify PR 變 4 倍事故率反降 Q199（排隊，接 Q42 誰把關、Q24 `ai-built-it-few-users` 的 DORA） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
 
 系列區只當索引，每篇的完整紀錄仍在下面「自動研究」區。
 
@@ -238,6 +238,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `decimal-thief-no-verdict`（2026-12-12，Q142 v1.1，單篇、不屬系列；原稿、v1 與檢查紀錄在 `research/decimal-thief-no-verdict/`）：小數點神偷查無判決，最早原文是 1977《紐約客》的假設句；有文件的積少成多案件拿的不是利息零頭；愛國者飛彈 100 小時偏 687 公尺；台灣存款利息算到元、四捨五入寫在條款。主軸：零頭不是被偷走的，是被規則決定的。
 - `jetbrains-first-loss-spends-faster`（2026-12-17，Q140 v1.2，單篇、不屬系列；原稿、v1、v1.1 與審稿在 `research/jetbrains-first-loss-spends-faster/`）：JetBrains 第一次虧錢，客人沒跑，是它自己花得比賺得快（捷克公司 2025 淨損主要是匯損 15.2 億克朗；營業利益率 30.5%→4.7%，新增服務費用七成付給自家關係企業；IDE 授權費還沒被搶走，被拿走的是新長出來的那一段；集團合併報表未取得）。互連 `harness-probe-report`、`who-is-using-micro`、`ai-apps-more-made-few-paid`。
 - `life-system-most-dont-need`（2026-12-18，Q161 v1.3；原稿、v1–v1.2 與審稿、頁 07 核對紀錄在 `research/life-system-most-dont-need/`）：要把人生放進系統嗎？要當正本的那幾樣，已經有人替你管（健康存摺 1,248 萬人；歷代工具留下一到兩成多；Muse 三個月約六成四下載是廣告買的；Link 虛擬卡在 PChome 實測刷過，但官方名單沒台灣）。系列：一般人 + AI。
+- `musk-code-ends-typing-shrinks`（2026-12-18，Q143 v1.1，單篇、不屬系列；原稿與 v1 在 `research/musk-code-ends-typing-shrinks/`）：馬斯克說寫程式年底消失：AI 直出機器碼到 12 月沒有發生，在變小的是人親手打字（2/10 xAI 全員大會原話、傳了兩輪的轉述鏈、GitHub 代理人合併請求 17%→40%+、職缺）。同一段話的 Grok「兩到三個月最強」沒兌現，已補進 `spacex-impossible-vs-elon-dates` v2.3。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
