@@ -1,6 +1,6 @@
 # 系列地圖
 
-更新：2026-12-12。目的：進 thread 讀一次就知道該開哪幾個 slug，不用在三百多個檔名裡 grep。
+更新：2026-12-18。目的：進 thread 讀一次就知道該開哪幾個 slug，不用在三百多個檔名裡 grep。
 每筆報告一句話只是主軸，細節看原文。**標「推測」的是從標題與 debugafterdark 的
 `docs/report-candidates.md` 對出來的，沒有逐篇讀過，用之前先確認。**
 
@@ -105,6 +105,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 4 發射成本 | `spacex-cheapest-still-raising-price`（Q162 v1.1，2026-12-14；v1 在 `research/spacex-cheapest-still-raising-price/report-v1.html`） | Falcon 9 牌價四年漲兩成，每公斤還是全世界最便宜；對手的售價、有的連成本都在它的牌價之上；回收省下的錢留在公司養 Starlink 和星艦。財務長會議摘要查過：第 2 篇不用改，第 3 篇的衛星回傳可出 v2.1（等 Clarence） |
 | 5 Wi-Fi 直連衛星 | 未發佈（Q178 排隊，2026-12-14 收） | SpaceX 12/7 向 FCC 要求多開 205 MHz（5.8、7 GHz）讓一般 Wi-Fi、藍牙裝置直連衛星；接第 3 篇頁 06 頻譜那段，講免執照頻段和手機直連差在哪 |
 | 6 自家 AI 晶片 | 未發佈（Q198 排隊，2026-12-17 收） | 路透：SpaceX 找博通做自家 AI 晶片、最快 2028 完成設計、台積電代工，Elon 12/17 回「Not real」，報導真假列為第一件要查的；大公司自研晶片真的比買輝達省嗎、要幾年；接第 2 篇 AI 花錢，2028 日期進第 1 篇對帳 |
+| 相關排隊 | 未發佈（Q207 排隊，2026-12-18 收） | 美國先進製程（EUV 世代）晶圓廠到 2030 年誰最多：網傳台積電亞利桑那 5 座、三星 2 座、Intel 3 座，Tesla 也說要自己蓋；用產能（片／月）而不只座數比。接第 6 篇自研晶片找誰代工；台積電這一面另見 Q113（矽盾，送 GPT） |
 | 舊篇（2025） | `spacex`、`small-money-on-spacex` | 第 1 篇已連「小額資金怎麼買 SpaceX」；視為背景，不重製 |
 | 相關 | Tesla 電池 `tesla-battery-third-not-in-cars`（Q160 v2，2026-12-13）：Tesla 一年用約 150 GWh 電池，三成進儲能；自己做的 4680 是車用高鎳三元，儲能用的磷酸鐵鋰幾乎都是買的；「能源公司」只成立三成。合併案 Q45 併入第 1 篇 | |
 
@@ -201,7 +202,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `power-makers-keep-the-money`（2026-12-04，Q67；同日 v1.1 更正（光寶 800V 規格時程、董監質押等）；v1.2 補三家 5.5 kW 效率實測、80 PLUS 型號、標檢局 30–750 kW 公告、104 職缺、飛宏專利、康舒現增；v1.4（12/5）補新一代 80 PLUS 實測、康舒 OmniOn 價格分攤、飛宏保固準備與召回查詢、反例新巨；v1.5 2026-12-07 拿掉製作痕跡；舊版在 `research/power-makers-keep-the-money/`）：都做電源，差在賺來的錢留不留得住（台達、光寶、康舒、飛宏三率與 EPS、康舒費用拆解、部門別、技術階梯、充電樁門檻、財報之外的領先指標）。接 `ai-power-which-segment`。
 - `ai-19-percent-40-hours`（2026-11-26，Q23 v2；原稿在 `research/ai-19-percent-40-hours/`）：「AI 讓工程師慢 19%」和「AI 能做 40 小時的工作」是同一家說的（METR 兩把尺、2025–2026 改過幾次數字、你的工作先問是哪一種題）。v1 沒上線，留在原稿資料夾。 相關排隊：Q179（英國稅務局 Copilot 試驗：自填省時換算成 7,500 萬英鎊，對照 METR 實測）
 - `ai-built-it-few-users`（2026-11-27，Q24 v3；2026-12-08 v3.1 收窄三處：5.4 萬只有九月、四個公開案例沒交代事前有沒有算、Firestore 是超過免費額度後付費（硬上限分組改成一對三），舊版 `research/ai-built-it-few-users/report-v3.html`；原稿在 `research/ai-built-it-few-users/`）：AI 幫你做出來了，一開始很順是因為人還少（方法夠你做出來，省不掉的是驗證、權限、回復、上限四件事；有背景的人都會撞）。接 `ai-19-percent-40-hours`（METR）、`funclass-cost-case-study` 和 `reef-chart`（撞礁案例）。v1、v2 沒上線，留在原稿資料夾。
-- `ai-rack-taiwan-share`（2026-11-29，Q32；原稿在 `research/ai-rack-taiwan-share/`）：一台 AI 機櫃賣 100 元，台灣賺約 9 元（中間情境；鴻海、廣達、緯創毛利率 4.75%–6.02%，五家台灣大廠的營業利益近八成在台積電）。 相關排隊：Q165（管制變嚴對台灣伺服器廠接單的影響，送 GPT 12/12）；Q166（AI 晶片走私有沒有用、多貴、貨從哪一段流出，排隊 12/13）。 相關排隊：Q172（輝達財務義務對台灣供應鏈的影響，排隊 12/13）。
+- `ai-rack-taiwan-share`（2026-11-29，Q32；原稿在 `research/ai-rack-taiwan-share/`）：一台 AI 機櫃賣 100 元，台灣賺約 9 元（中間情境；鴻海、廣達、緯創毛利率 4.75%–6.02%，五家台灣大廠的營業利益近八成在台積電）。 相關排隊：Q165（管制變嚴對台灣伺服器廠接單的影響，送 GPT 12/12）；Q166（AI 晶片走私有沒有用、多貴、貨從哪一段流出，排隊 12/13）。 相關排隊：Q172（輝達財務義務對台灣供應鏈的影響，排隊 12/13）。 相關排隊：Q207（美國先進製程晶圓廠座數，台積、三星、Intel、Tesla 比產能，排隊 12/18）。
 - `export-boom-jobs`（2026-11-29，Q33；v2 2026-12-11 改用勞動部表 12-2／12-4、主計總處薪資與生產力表 2／表 20 的官方數字，工廠國人 −2.2 萬、移工 +4.5 萬；舊版 `research/export-boom-jobs/report-v1.html`，改動在 `verify-v2.md`；原稿在 `research/export-boom-jobs/`）：出口多了快六成，多出來的工作大半不在新聞裡（國人製造業就業在減，增加的是移工和常住口徑）。下篇是 Q60（AI 把工廠帶回台灣了嗎），排隊中。
 - `ai-fewer-junior-bootcamps`（2026-11-29，Q01；原稿在 `research/ai-fewer-junior-bootcamps/`）：轉職班少近七成，大半掉在 ChatGPT 之前（產業新尖兵數位資訊類、訓後就業率、資策會 Java 班的 AI 時數、AppWorks School 與 ALPHA Camp 收場）。 相關排隊：Q204（AI 代寫求職信之後雇主改看信譽，沒評價的新人吃虧）。
 - `quartz-ai-work`（2026-11-29，R06；原稿在 `research/quartz-ai-work/`）：別拿瑞士錶活回來這件事安慰自己（量剩一半、價錢兩倍半、人剩七成，長大的只有最貴那一段）。取代 2025 的 `quartz-crisis`、`paradigm-shifts`。 相關排隊：Q204（AI 代寫求職信之後雇主改看信譽，沒評價的新人吃虧）。
@@ -222,7 +223,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 - `taipei-urban-renewal-math-queue`（2026-12-04，Q66；同日 v2 加危老 vs 都更對照表和圖，v3 補公辦都更三段門檻，v4 改寫成入門版（TLDR＋圖解、建商那一半、大陳 vs 頂溪、送件到動工流程）；v5 算例改正（室內只看抵給建商幾成，台北個案 31–54% 範圍）、主軸改「多數也不好湊」、新增「225% 從哪來」；原稿在 `research/taipei-urban-renewal-math-queue/`）：都更不必全體同意，卡在算術和排隊（雙北都更同意門檻、225 與容積上限算術、危老 vs 都更、雙北地方獎勵辦法與自治條例、大街廓 300%、5099、頂溪公辦都更、選後政見）。接 `chunghe-yonghe-story`；Q27 老屋口徑見附錄。
 - `starbucks-15-dollar-still-there`（2026-12-05，Q70；同日 v1.1；v1.2 2026-12-07 拿掉製作痕跡；舊版 `research/starbucks-15-dollar-still-there/`）：罵了七週，那 15 元還在（去冰補滿收費沒改、常態優惠早就綁在統一集團的卡和點數、統一超營收照不到星巴克、股價沒有證據）。 相關排隊：Q185（金星買一送一是不是業績掉：統一星巴克營收淨利、促銷頻率、路易莎與超商咖啡）
 - `rate-hike-principal-month`（2026-12-05，Q58；同日 v1.1 補逐題答案、標題適用範圍、斷頭潮量級；v1.2 2026-12-07 拿掉製作痕跡；舊版 `research/rate-hike-principal-month/`）：該怕的不是央行升息，是開始還本金那個月（新青安「3+3」補貼退場、寬限期到期時間表、半碼月付試算、存款族與房貸族）。央行 12/17 理監事會後可能更新。
-- `factory-back-not-jobs`（2026-12-05，Q60，接 `export-boom-jobs`（Q33）的下篇；v1.2 2026-12-07 拿掉製作痕跡；舊版 `research/factory-back-not-jobs/report-v1.1.html`）：別把「工廠回台」當成工作回來了（在台生產比重算的是訂單金額；搬線的是貿易戰、拉高比重的是 AI 訂單；電子資訊業僱用 +2.9% 但被其他行業蓋過；愈新的投資案愈吃資本）。
+- `factory-back-not-jobs`（2026-12-05，Q60，接 `export-boom-jobs`（Q33）的下篇；v1.2 2026-12-07 拿掉製作痕跡；舊版 `research/factory-back-not-jobs/report-v1.1.html`）：別把「工廠回台」當成工作回來了（在台生產比重算的是訂單金額；搬線的是貿易戰、拉高比重的是 AI 訂單；電子資訊業僱用 +2.9% 但被其他行業蓋過；愈新的投資案愈吃資本）。 相關排隊：Q207（最先進的那一段往美國走：台積、三星、Intel、Tesla 在美國的 EUV 世代廠座數與產能，排隊 12/18）。
 - `account-locked-everything`（2026-12-05，Q68；v1.1 2026-12-07 重整並加入樂高 YouTuber 被告案例；舊版 `research/account-locked-everything/report-v1.html`）：帳號被鎖，停的是全部，先留一條後路（Google 停用一級影響整個帳號；EU DSA 透明度報告的停權與申訴推翻數；誤判率沒有數字）。
 - `globalization-cheap-only-shippable`（2026-12-07，Q101 v1.2；原稿在 `research/globalization-cheap-only-shippable/`）：全球化只讓裝得上船的東西變便宜，而且是 19 世紀才開始（香料價差三種時期、貨櫃化、美台 CPI 分項、iPhone 與比亞迪海鷗、304 不鏽鋼鍋的礦到貨架、中國衝擊與消費占比、各國對中國電動車關稅）。下篇 下篇 `china-subsidy-builds-through-losses`（Q132，2026-12-15，頁尾「這個系列」互連）；接 `export-boom-jobs`、`flying-geese-servers-back`。
 - `china-subsidy-builds-through-losses`（2026-12-15，Q132 v1.3，Q101 下篇；原稿、v1–v1.2 與各版核對紀錄在 `research/china-subsidy-builds-through-losses/`）：誰都在補貼，中國差在補得多、虧了還繼續蓋（面板、太陽能、造船、記憶體、電動車的補貼帳；日韓也補也救過虧損公司，但比率低、救完多半退出；算得出因果的只有造船）。
