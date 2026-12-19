@@ -120,7 +120,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 用 agent 管生活 | `life-system-most-dont-need`（2026-12-18，Q161 v1.3） | 多數人不必替人生再建一套系統：要當正本的錢、病歷、稅已經有機構在管；AI 代理人用不用得上，看你有沒有固定、重複、錯了能取消的雜事；台灣付錢那一步官方還沒開（Stripe Link 名單沒台灣），有人繞得過去。接 `self-hosted-agent-side-job` |
 | 一人部門 | 未發佈（Q152 排隊） | 一個人管 23 個 agent 抵十人，被省掉的是誰 |
 | 介紹的人不介紹了 | 未發佈（Q208 排隊） | 會賣的人自己帶 agent 把事做完，靠介紹接案的資深顧問、設計師、代理商案子變少變便宜；是一人部門的另一端（被省掉的外包、代理商）。連 Q171 AI 裁員理由、Q204 求職信 |
-| 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 `musk-code-ends-typing-shrinks`（Q143 v1.1）、前端已死？Q195（排隊）、Shopify PR 變 4 倍事故率反降 Q199（排隊，接 Q42 誰把關、Q24 `ai-built-it-few-users` 的 DORA）、Claude Code 最佳實踐轉向環境配置 Q212（排隊，接 Q42 誰把關、agent-arch 架構系列）、Anthropic 內部 195 倍提速 Q214（排隊，接 Q80 省了時間更忙、Q36 內部模型、Q42 誰把關） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
+| 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 `musk-code-ends-typing-shrinks`（Q143 v1.1）、前端已死？Q195（排隊）、Shopify PR 變 4 倍事故率反降 Q199（排隊，接 Q42 誰把關、Q24 `ai-built-it-few-users` 的 DORA）、Claude Code 最佳實踐轉向環境配置 Q212（排隊，接 Q42 誰把關、agent-arch 架構系列）、Anthropic 內部 195 倍提速 Q214（排隊，接 Q80 省了時間更忙、Q36 內部模型、Q42 誰把關）、Rattle 用數學證明 AI 的 code Q216（排隊，接 Q42 誰把關、Q199 事故率、Q212 護欄） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
 
 系列區只當索引，每篇的完整紀錄仍在下面「自動研究」區。
 
