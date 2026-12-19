@@ -118,12 +118,13 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 做出來之後 | `ai-built-it-few-users`（Q24 v3.1；podcast EP73 12/12） | 方法夠你做出來，少了什麼要等用的人變多才看得到（帳單、基本功） |
 | 賣給第二家店（上） | `app-cheap-second-shop-hard`（Q69 v1.5） | 懂產業的人下場做軟體，成功率多高：下場換到的是知道賣給誰、錢從哪裡收，成功率還是千分之幾；頁 08 才講 AI，連到「做出來之後」 |
 | 自己用 vs 拿去賣（下） | `ai-apps-more-made-few-paid`（Q131 v1.1） | AI 讓一般人做得出來之後：做的變多了，收得到錢的還是少數；接上集結論 |
-| 自架 agent | `self-hosted-agent-side-job`（2026-12-17，Q50 v2） | 五家現成的全天候助理 12 月都上線；自己架是多一份兼差，在家或在雲都一樣；台灣的理由是 LINE；多開 agent 是拿 token 換時間。連 `agent-arch-3`、`loop-engineering`、`agent-survival-2026h2`、`agent-guide-2026h2` |
+| 自架 agent | `self-hosted-agent-side-job`（2026-12-17，Q50 v2；12-19 v3 台灣四家付費能用、少了付款和簡訊） | 五家現成的全天候助理 12 月都上線；自己架是多一份兼差，在家或在雲都一樣；台灣的理由是 LINE；多開 agent 是拿 token 換時間。連 `agent-arch-3`、`loop-engineering`、`agent-survival-2026h2`、`agent-guide-2026h2` |
 | 用 agent 管生活 | `life-system-most-dont-need`（2026-12-18，Q161 v1.3） | 多數人不必替人生再建一套系統：要當正本的錢、病歷、稅已經有機構在管；AI 代理人用不用得上，看你有沒有固定、重複、錯了能取消的雜事；台灣付錢那一步官方還沒開（Stripe Link 名單沒台灣），有人繞得過去。接 `self-hosted-agent-side-job` |
 | 一人部門 | 未發佈（Q152 排隊） | 一個人管 23 個 agent 抵十人，被省掉的是誰 |
 | 介紹的人不介紹了 | 未發佈（Q208 排隊） | 會賣的人自己帶 agent 把事做完，靠介紹接案的資深顧問、設計師、代理商案子變少變便宜；是一人部門的另一端（被省掉的外包、代理商）。連 Q171 AI 裁員理由、Q204 求職信 |
 | 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 `musk-code-ends-typing-shrinks`（Q143 v1.1）、前端已死？`frontend-dead-only-the-title`（Q195 v1.1，2026-12-19；頁 08 講 AI 即時生成介面，連回 `layers-melting` 第 11 節）、Shopify PR 變 4 倍事故率反降 Q199（排隊，接 Q42 誰把關、Q24 `ai-built-it-few-users` 的 DORA）、Claude Code 最佳實踐轉向環境配置 Q212（排隊，接 Q42 誰把關、agent-arch 架構系列）、Anthropic 內部 195 倍提速 Q214（排隊，接 Q80 省了時間更忙、Q36 內部模型、Q42 誰把關）、Rattle 用數學證明 AI 的 code Q216（排隊，接 Q42 誰把關、Q199 事故率、Q212 護欄） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
 | 相關 | Q226 AI 明年快 10 倍？1% 對 99%（排隊，Elad Gil、TWNIC 52.45%、電力化的歷史） | Q214 的下篇：同一份 Anthropic 12/15 報告，Q214 問 195 倍在量什麼，Q226 問用過 AI 和改了流程的落差；發佈時互連，接 Q80 |
+| 相關 | Q228 Brin 親自分算力、Gemini 三位技術負責人走光（排隊，FT 轉述） | 接 `ai-lab-internal-models`（Q36）的算力分配、Q214／Q226 的加速說法；Google 押遞迴自我改進，對照 Q127 xAI 把算力當生意 |
 | 相關 | agent 帳單與架構：Q217 快取斷點、清 context 帳單差 3.4 倍；Q221 多 agent 是否比單一 agent 強（皆送 GPT，2026-12-19） | 接 agent 團隊與架構系列，發佈時互連 |
 
 系列區只當索引，每篇的完整紀錄仍在下面「自動研究」區。
