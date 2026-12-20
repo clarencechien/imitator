@@ -46,6 +46,8 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 
 **防守篇**（已上線，不改標籤，新篇發佈時互相連結）：`sms-otp-who-pays`（盜轉誰賠）、`death-bet-mutual-aid`（往生互助會）、`meta-lawsuit-1`／`-2`（詐騙）、`rate-hike-principal-month`（房貸，Q109 引用）。
 
+**防守篇候選（送 GPT，2026-12-20）**：Q246 交易所被駭、幣誰來賠（接 `sms-otp-who-pays` 盜轉誰賠、Q202 個資外洩賠償；跟 R12 不同，不談幣價）；Q247 預測市場是投資還是賭博（番外，台灣首次談賭博／運彩；接 Q112 民調）。
+
 **舊素材與要取代的舊版**：`tisa-0050`（2025，Q97 的素材）、`inheritance`（2025，R10 重製後取代）、`5m1y`／`5m1y-info`／`yp-intro`（2025 小資理財，推測可當總論素材）。
 
 **跟其他系列的界線**：保險課三篇講保險公司端，Q17／Q16 講保戶端；退休系列 R09 只講退休後失能和長照，Q17 講整體保障缺口；R11 講怎麼投，Q97 講帳戶制度；R10 接 R08（以房養老）；Q126 引用 `taiwan-money-again`；Q54 和 FOMO、ETF 系列互相引用，不重講。
@@ -149,6 +151,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 一人部門 | 未發佈（Q152 排隊） | 一個人管 23 個 agent 抵十人，被省掉的是誰 |
 | 介紹的人不介紹了 | 未發佈（Q208 排隊） | 會賣的人自己帶 agent 把事做完，靠介紹接案的資深顧問、設計師、代理商案子變少變便宜；是一人部門的另一端（被省掉的外包、代理商）。連 Q171 AI 裁員理由、Q204 求職信 |
 | 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 `musk-code-ends-typing-shrinks`（Q143 v1.1）、前端已死？`frontend-dead-only-the-title`（Q195 v1.1，2026-12-19；頁 08 講 AI 即時生成介面，連回 `layers-melting` 第 11 節）、Shopify PR 變 4 倍事故率反降 Q199（排隊，接 Q42 誰把關、Q24 `ai-built-it-few-users` 的 DORA）、Claude Code 最佳實踐轉向環境配置 Q212（排隊，接 Q42 誰把關、agent-arch 架構系列）、Anthropic 內部 195 倍提速 Q214（排隊，接 Q80 省了時間更忙、Q36 內部模型、Q42 誰把關）、Rattle 用數學證明 AI 的 code Q216（排隊，Rattle＋12/20 併入 GitHub Next×MSR PDD Kit 當對照組；接 Q42 誰把關、Q199 事故率、Q212 護欄） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
+| 相關 | Q248 台灣一半人用 AI，誰還沒用（送 GPT，2026-12-20；TWNIC 年齡、學歷落差） | 跟 Q226 同一份 TWNIC 52.45%：Q226 問用了流程為什麼沒變，Q248 問誰沒用；接 Q245 職場表態落差、Q138 付費率 |
 | 相關 | Q226 AI 明年快 10 倍？1% 對 99%（排隊，Elad Gil、TWNIC 52.45%、電力化的歷史） | Q214 的下篇：同一份 Anthropic 12/15 報告，Q214 問 195 倍在量什麼，Q226 問用過 AI 和改了流程的落差；發佈時互連，接 Q80 |
 | 相關 | Q228 Brin 親自分算力、Gemini 三位技術負責人走光（排隊，FT 轉述） | 接 `ai-lab-internal-models`（Q36）的算力分配、Q214／Q226 的加速說法；Google 押遞迴自我改進，對照 Q127 xAI 把算力當生意 |
 | 相關 | agent 帳單與架構：Q217 快取斷點、清 context 帳單差 3.4 倍；Q221 多 agent 是否比單一 agent 強（皆送 GPT，2026-12-19） | 接 agent 團隊與架構系列，發佈時互連 |
