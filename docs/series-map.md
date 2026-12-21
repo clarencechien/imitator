@@ -151,6 +151,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 `musk-code-ends-typing-shrinks`（Q143 v1.1）、前端已死？`frontend-dead-only-the-title`（Q195 v1.1，2026-12-19；頁 08 講 AI 即時生成介面，連回 `layers-melting` 第 11 節）、Shopify PR 變 4 倍事故率反降 Q199（排隊，接 Q42 誰把關、Q24 `ai-built-it-few-users` 的 DORA）、Claude Code 最佳實踐轉向環境配置 Q212（排隊，接 Q42 誰把關、agent-arch 架構系列）、Anthropic 內部 195 倍提速 Q214（排隊，接 Q80 省了時間更忙、Q36 內部模型、Q42 誰把關）、Rattle 用數學證明 AI 的 code Q216（排隊，Rattle＋12/20 併入 GitHub Next×MSR PDD Kit 當對照組；接 Q42 誰把關、Q199 事故率、Q212 護欄） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
 | 相關 | Q226 AI 明年快 10 倍？1% 對 99%（排隊，Elad Gil、TWNIC 52.45%、電力化的歷史） | Q214 的下篇：同一份 Anthropic 12/15 報告，Q214 問 195 倍在量什麼，Q226 問用過 AI 和改了流程的落差；發佈時互連，接 Q80 |
 | 相關 | Q228 Brin 親自分算力、Gemini 三位技術負責人走光（排隊，FT 轉述） | 接 `ai-lab-internal-models`（Q36）的算力分配、Q214／Q226 的加速說法；Google 押遞迴自我改進，對照 Q127 xAI 把算力當生意 |
+| 相關 | Q245 老闆裝懂、員工裝嗨（排隊，BCG 76% 對 31%、Pluralsight 91%／79%、Hahow 台灣白皮書） | 接 Q226 的「用過 AI ≠ 改了流程」：Q226 看個人，Q245 看組織裡上下的認知落差；也接 Q80 省下的時間去了哪 |
 | 相關 | agent 帳單與架構：Q217 快取斷點、清 context 帳單差 3.4 倍；Q221 多 agent 是否比單一 agent 強（皆送 GPT，2026-12-19） | 接 agent 團隊與架構系列，發佈時互連 |
 
 系列區只當索引，每篇的完整紀錄仍在下面「自動研究」區。
