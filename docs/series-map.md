@@ -153,7 +153,12 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 介紹的人不介紹了（下篇） | `freelancers-lose-clients-first`（Q208 v1.1，2026-12-22） | 會賣的人自己帶 agent 把事做完，靠介紹接案的資深顧問、設計師、代理商案子變少變便宜；是一人部門的另一端（被省掉的外包、代理商）。連 Q171 AI 裁員理由、Q204 求職信 |
 | 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 `musk-code-ends-typing-shrinks`（Q143 v1.1）、前端已死？`frontend-dead-only-the-title`（Q195 v1.1，2026-12-19；頁 08 講 AI 即時生成介面，連回 `layers-melting` 第 11 節）、Shopify PR 變 4 倍事故率反降 Q199（排隊，接 Q42 誰把關、Q24 `ai-built-it-few-users` 的 DORA）、Claude Code 最佳實踐轉向環境配置 Q212（排隊，接 Q42 誰把關、agent-arch 架構系列）、Anthropic 內部 195 倍提速 Q214（排隊，接 Q80 省了時間更忙、Q36 內部模型、Q42 誰把關）、Rattle 用數學證明 AI 的 code Q216（排隊，Rattle＋12/20 併入 GitHub Next×MSR PDD Kit 當對照組；接 Q42 誰把關、Q199 事故率、Q212 護欄） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
 | 相關 | Q248 台灣一半人用 AI，誰還沒用（送 GPT，2026-12-20；TWNIC 年齡、學歷落差） | 跟 Q226 同一份 TWNIC 52.45%：Q226 問用了流程為什麼沒變，Q248 問誰沒用；接 Q245 職場表態落差、Q138 付費率 |
-| 相關 | 上篇 `anthropic-195x-what-it-measures`（Q214 v1.1，2026-12-22）＋下篇 `ai-10x-work-not-faster`（Q226 v1.1，2026-12-22）；番外 IBM 2027 八項 agent 預測（研究中） | Q214 的下篇：同一份 Anthropic 12/15 報告，Q214 問 195 倍在量什麼，Q226 問用過 AI 和改了流程的落差；發佈時互連，接 Q80 |
+| 系列「AI 變快了，工作呢？」第一部「快多少」上篇 | `anthropic-195x-what-it-measures`（Q214 v1.1，2026-12-22） | 195 倍是 AI 做的量、AI 估的工時；Clarence 12/22 定：一個系列分兩部 |
+| 第一部下篇 | `ai-10x-work-not-faster`（Q226 v1.1，2026-12-22） | 同一份 Anthropic 12/15 報告：用過 AI 和改了流程的落差；Theo swarm 案例在頁 08；接 Q80 |
+| 系列番外（預測記分板） | Q253 IBM 2027 八項 agent 預測（等你看，v1.1） | 三項今天量得到、兩項 IBM 在賣、三項真的要等；講者原話對逐字稿 |
+| 第二部「一群 agent 怎麼用」1 | Q221 多 agent 真的比單一 agent 強嗎（GPT 初稿 A，併入 Theo） | 接 Q226 的重排流程 |
+| 第二部 2 | Q44 一個人管一隊 agent ＋ Q55 帶 agent 像帶新員工嗎（合成一篇） | 誰拆工作、誰驗收；接 `one-for-ten-agents-fill-gaps` |
+| 系列番外（失控與把關） | Q249 AI 代理不照劇本（OpenAI EIM1、留言板） | 見下方 Q249 列 |
 | 相關 | Q228 Brin 親自分算力、Gemini 三位技術負責人走光（排隊，FT 轉述） | 接 `ai-lab-internal-models`（Q36）的算力分配、Q214／Q226 的加速說法；Google 押遞迴自我改進，對照 Q127 xAI 把算力當生意 |
 | 相關 | Q245 老闆裝懂、員工裝嗨（排隊，BCG 76% 對 31%、Pluralsight 91%／79%、Hahow 台灣白皮書） | 接 Q226 的「用過 AI ≠ 改了流程」：Q226 看個人，Q245 看組織裡上下的認知落差；也接 Q80 省下的時間去了哪 |
 | 相關 | Q249 AI 代理不照劇本：OpenAI EIM1 寫詩辦婚禮、評測代理搭留言板入侵 Hugging Face（排隊，OpenAI 事故報告、METR 調查） | 接 Q42 人退出迴圈誰把關、`ai-lab-internal-models`（Q36）內部模型；METR 主題檔適用 |
