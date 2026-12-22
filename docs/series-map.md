@@ -117,14 +117,17 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 
 題目與關聯記在 `research/questions.md`（各列問題欄的「相關：…」）。Clarence 12/8：Q129 與 R07、Q39、Q40 相關。
 
+2026-12-22 定 4 集＋2 番外，順序 R07 → Q264 → Q39 → Q40；由系列自己的 thread 負責，不走每日自動研究。主軸（暫定）：錢留在哪一邊，要看誰換得掉誰。
+
 | 篇 | slug | 主軸 |
 |---|---|---|
-| 充電器（上） | `charger-smallest-who-makes-it`（2026-12-08，Q129 v2.2；v1 未上線，原稿與 v1 在 `research/charger-smallest-who-makes-it/`；延伸 `power-makers-keep-the-money`） | 最小的充電器誰都做得出來，差在熱和誰負責；台灣品牌牆插充電器查得到的幾乎都是中國製，差在自己的廠還是代工 |
-| 行動電源（下） | `power-bank-same-cells-solid-claims`（2026-12-08，Q144 v2.1；同日 v2.2 更正標檢局新制已正式公告、搭機規定分 2026／2027；舊版 `report-v2.1.html`；原稿在 `research/power-bank-same-cells-solid-claims/`） | 牌子不同、電芯同一家；片狀、磁吸、插頭、大廠電芯、「固態」哪個標籤都不保證不燒，能比的只有 Wh |
-| Apple 在中國 | 未發佈（R07） | |
-| HTC | 未發佈（Q39） | |
-| 台積電和台達電（番外） | 未發佈（Q40） | |
-| 同一車名各地做 | 未發佈（Q167 排隊，延伸 Q160 `tesla-battery-third-not-in-cars`） | Model Y 三廠、台灣組裝的 Toyota／Honda／Ford 跟進口同名車一不一樣；福特六和外銷；車的安全看什麼 |
+| 1 Apple 在中國 | 未發佈（R07） | 品牌把製造放在別人家，搬得走的是哪一層；延伸 `ziyan-guangpu` 的三問 |
+| 2 宏碁、華碩分家 | 未發佈（Q264） | 品牌和代工一起做，客戶為什麼會抽單；從 2000 年講起，台灣相容機的起家在 IBM 系列 Q256 |
+| 3 HTC | 未發佈（Q39） | 代工廠自己掛牌，少了哪一樣；捷安特當做成了的對照 |
+| 4 台積電和台達電 | 未發佈（Q40） | 收尾：不做品牌，怎麼讓客戶換不掉；台達數字引用 `power-makers-keep-the-money`，組裝廠毛利引用 `ai-rack-taiwan-share` |
+| 番外 1 充電器（上） | `charger-smallest-who-makes-it`（2026-12-08，Q129 v2.2；v1 未上線，原稿與 v1 在 `research/charger-smallest-who-makes-it/`；延伸 `power-makers-keep-the-money`） | 最小的充電器誰都做得出來，差在熱和誰負責；台灣品牌牆插充電器查得到的幾乎都是中國製，差在自己的廠還是代工 |
+| 番外 2 行動電源（下） | `power-bank-same-cells-solid-claims`（2026-12-08，Q144 v2.1；同日 v2.2 更正標檢局新制已正式公告、搭機規定分 2026／2027；舊版 `report-v2.1.html`；原稿在 `research/power-bank-same-cells-solid-claims/`） | 牌子不同、電芯同一家；片狀、磁吸、插頭、大廠電芯、「固態」哪個標籤都不保證不燒，能比的只有 Wh |
+| 相關：同一車名各地做 | 未發佈（Q167 排隊，延伸 Q160 `tesla-battery-third-not-in-cars`） | Model Y 三廠、台灣組裝的 Toyota／Honda／Ford 跟進口同名車一不一樣；福特六和外銷；車的安全看什麼 |
 
 ## SpaceX（製作中）
 
