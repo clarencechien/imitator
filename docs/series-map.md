@@ -157,15 +157,15 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 相關 | Q248 台灣一半人用 AI，誰還沒用（送 GPT，2026-12-20；TWNIC 年齡、學歷落差） | 跟 Q226 同一份 TWNIC 52.45%：Q226 問用了流程為什麼沒變，Q248 問誰沒用；接 Q245 職場表態落差、Q138 付費率 |
 | 系列「AI 變快了，工作呢？」第一部「快多少」上篇 | `anthropic-195x-what-it-measures`（Q214 v1.1，2026-12-22） | 195 倍是 AI 做的量、AI 估的工時；Clarence 12/22 定：一個系列分兩部 |
 | 第一部下篇 | `ai-10x-work-not-faster`（Q226 v1.1，2026-12-22） | 同一份 Anthropic 12/15 報告：用過 AI 和改了流程的落差；Theo swarm 案例在頁 08；接 Q80 |
-| 系列番外（預測記分板） | Q253 IBM 2027 八項 agent 預測（等你看，v1.1） | 三項今天量得到、兩項 IBM 在賣、三項真的要等；講者原話對逐字稿 |
-| 第二部「一群 agent 怎麼用」1 | Q221 多 agent 真的比單一 agent 強嗎（GPT 初稿 A，併入 Theo） | 接 Q226 的重排流程 |
-| 第二部 2 | Q44 一個人管一隊 agent ＋ Q55 帶 agent 像帶新員工嗎（合成一篇） | 誰拆工作、誰驗收；接 `one-for-ten-agents-fill-gaps` |
+| 系列番外（預測記分板） | `ibm-2027-predictions-three-piles`（Q253 v1.4，2026-12-22） | IBM 2027 八項 agent 預測：三項今天量得到、兩項 IBM 在賣、三項真的要等；講者原話對逐字稿 |
+| 第二部「一群 agent 怎麼用」1 | `one-hard-task-many-agents`（Q221 v1.1，2026-12-22） | 額度一樣時一群多半換不到更好的答案；多付的換到同時做很多件、長的工作早點做完；接 Q226 的重排流程 |
+| 第二部 2 | `agents-checks-not-titles`（Q44＋Q55 v1.1，2026-12-22） | 職責要寫、檢查要做，頭銜可以省；含自家 podcast 工廠的數字；接 `one-for-ten-agents-fill-gaps` |
 | 系列番外（失控與把關） | Q249 AI 代理不照劇本（OpenAI EIM1、留言板） | 見下方 Q249 列 |
 | 相關 | Q228 Brin 親自分算力、Gemini 三位技術負責人走光（排隊，FT 轉述） | 接 `ai-lab-internal-models`（Q36）的算力分配、Q214／Q226 的加速說法；Google 押遞迴自我改進，對照 Q127 xAI 把算力當生意 |
 | 相關 | Q245 老闆裝懂、員工裝嗨（排隊，BCG 76% 對 31%、Pluralsight 91%／79%、Hahow 台灣白皮書） | 接 Q226 的「用過 AI ≠ 改了流程」：Q226 看個人，Q245 看組織裡上下的認知落差；也接 Q80 省下的時間去了哪 |
 | 相關 | Q249 AI 代理不照劇本：OpenAI EIM1 寫詩辦婚禮、評測代理搭留言板入侵 Hugging Face（排隊，OpenAI 事故報告、METR 調查） | 接 Q42 人退出迴圈誰把關、`ai-lab-internal-models`（Q36）內部模型；METR 主題檔適用 |
 | 相關 | Q252 OpenAI 第一份公益報告（送 GPT） | 12 億週活躍、沒有第三方查核：公益公司被要求什麼、誰在查；跟 Q249 同屬「AI 公司自己交的報告」 |
-| 相關 | agent 帳單與架構：Q217 快取斷點、清 context 帳單差 3.4 倍；Q221 多 agent 是否比單一 agent 強（皆送 GPT，2026-12-19） | 接 agent 團隊與架構系列，發佈時互連 |
+| 相關 | agent 帳單與架構：Q217 快取斷點、清 context 帳單差 3.4 倍（送 GPT，2026-12-19）；多 agent 是否比單一 agent 強見 `one-hard-task-many-agents`（Q221） | 接 agent 團隊與架構系列，發佈時互連 |
 
 系列區只當索引，每篇的完整紀錄仍在下面「自動研究」區。
 
