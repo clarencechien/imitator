@@ -1,0 +1,605 @@
+<!doctype html>
+<!-- 主軸：要用一群 agent，人的力氣花在「誰來檢查、做到哪裡算完」比花在「誰叫什麼頭銜」有根據：頭銜在事實題上沒測到幫助，失敗多半出在交代不清和沒驗好。但這是從旁證拼出來的方向，沒有人把兩種管法放在同一批工作上比過，加檢查的實驗也有一組沒幫上；標準寫不出來的工作，最後一關還是人。 -->
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="imitator-style" content="v3">
+<meta name="imitator-register" content="過站 — 一張隨工件走的流程卡，每一站問同一件事：這一站誰蓋章，蓋章的標準寫在哪">
+<meta name="imitator-reference" content="1950 年代工廠隨工件走的檢驗流程卡（shop traveler）：淺牛皮卡紙、黑線印的工序欄、每過一站蓋一枚藍紫色的檢驗章">
+<meta name="imitator-paper" content="hsl(40 34% 92%)">
+<meta name="imitator-accent" content="hsl(262 44% 36%)">
+<title>管一群 AI，先想誰來檢查，頭銜可以不取</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* CHASSIS */
+
+/* ── this report's voice ── */
+/* REGISTER:  過站 — 一張隨工件走的流程卡，每一站問同一件事：這一站誰蓋章，蓋章的標準寫在哪。
+   REFERENCE: 1950 年代工廠隨工件走的檢驗流程卡（shop traveler）：淺牛皮卡紙、黑線印的工序欄、每過一站蓋一枚藍紫色的檢驗章。
+   PAPER:     流程卡的淺牛皮卡紙 — 偏橘的淺褐，hue 40，飽和度 34%。
+   VOICE:     檢驗章的藍紫只給判定標記、章節編號和連結；等寬體管欄位名和數字；人把關的那一格用印泥淡色鋪底。
+   NOT:       組織圖。這篇沒有一張圖在畫誰向誰報告。
+   RECENT:    同系列前兩篇 paper 128° 50° · accent 236° 288°。系列要同一色系，所以紙色刻意靠近 50°、章色落在 236° 和 288° 之間，沒有照「離 15° 以上」那一條。 */
+:root {
+  --paper: hsl(40 34% 92%); --card: hsl(40 38% 96.5%);
+  --ink: hsl(32 30% 11%); --ink-2: hsl(32 16% 26%); --mist: hsl(34 12% 35%);
+  --rule: hsl(38 26% 81%); --rule-hard: hsl(36 20% 63%);
+  --accent: hsl(262 44% 36%); --accent-soft: hsl(262 42% 89%);
+  --bar: hsl(40 36% 88%);
+  --disp: "IBM Plex Sans Condensed", "Noto Sans TC", sans-serif;
+  --sans: "Noto Sans TC", ui-sans-serif, system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 3px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --paper: hsl(34 18% 8%); --card: hsl(34 16% 11%);
+    --ink: hsl(40 26% 88%); --ink-2: hsl(40 14% 73%); --mist: hsl(38 10% 61%);
+    --rule: hsl(34 14% 19%); --rule-hard: hsl(34 12% 31%);
+    --accent: hsl(262 60% 81%); --accent-soft: hsl(262 26% 22%);
+    --bar: hsl(34 18% 14%);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: hsl(34 18% 8%); --card: hsl(34 16% 11%);
+  --ink: hsl(40 26% 88%); --ink-2: hsl(40 14% 73%); --mist: hsl(38 10% 61%);
+  --rule: hsl(34 14% 19%); --rule-hard: hsl(34 12% 31%);
+  --accent: hsl(262 60% 81%); --accent-soft: hsl(262 26% 22%);
+  --bar: hsl(34 18% 14%);
+}
+pre { font-family: var(--mono); }
+
+/* 卡頭：上緣一道粗線、下緣一道細線，像流程卡的表頭 */
+.card-head { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--rule-hard); padding-block: var(--sp-4) var(--sp-5); margin-bottom: var(--sp-5); }
+.card-head .eyebrow { margin-top: 0; }
+
+/* 工序表：隔行一道淺色，欄位名用等寬體 */
+table.register tbody tr:nth-child(even) td { background: var(--bar); }
+table.register th { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .04em; border-bottom: 1px solid var(--rule-hard); }
+table.register tr.group td { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .14em; color: var(--accent); background: var(--card); border-top: 2px solid var(--rule-hard); padding-top: 1rem; }
+table.register td.src { font-family: var(--mono); font-size: var(--fs-xs); color: var(--mist); }
+figure .table-scroll { margin-inline: 0; }
+
+/* 檢驗章 */
+.tick { display: inline-block; font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; color: var(--accent); border: 1px solid var(--accent); border-radius: 2px; padding: .05em .5em; white-space: nowrap; vertical-align: .1em; }
+.tick.open { border-style: dashed; }
+
+/* 數字磚 */
+.stat .tick { margin-bottom: .5rem; }
+.stat .n { display: block; font-family: var(--mono); font-weight: 600; font-size: clamp(1.45rem, 3.2vw, 2.1rem); line-height: 1.15; color: var(--ink); }
+.stat .l { display: block; color: var(--ink-2); font-size: .95rem; line-height: 1.6; margin-top: .4rem; }
+.stat .s { display: block; font-family: var(--mono); font-size: .78rem; color: var(--mist); margin-top: .35rem; }
+
+blockquote.en { font-family: var(--mono); font-size: .95rem; border-left: 2px solid var(--accent); padding-left: var(--sp-4); margin-inline: 0; color: var(--ink-2); }
+.small { font-size: var(--fs-sm); color: var(--mist); }
+.answer-list { padding-left: 1.2em; }
+.answer-list li::marker { color: var(--accent); }
+.note .answer-list { font-size: var(--fs-sm); }
+.pull { font-family: var(--sans); font-weight: 500; }
+figure > .title { font-family: var(--sans); }
+.chart .axis, .chart .label { font-family: var(--mono); font-size: 14px; }
+.chart .label { fill: var(--ink-2); }
+
+/* 三種結論：每一種一張小卡，卡頭蓋一枚章 */
+.verdicts { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-block: var(--sp-5); }
+.verdicts > div { min-width: 0; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: var(--sp-4); }
+.verdicts h3 { margin: 0 0 var(--sp-2); font-size: 1.05rem; }
+.verdicts ul { margin: 0; padding-left: 1.1em; font-size: .95rem; line-height: 1.7; color: var(--ink-2); }
+.verdicts li + li { margin-top: .35em; }
+
+/* 系列導覽：像流程卡上「上一站／本站」的欄位 */
+.series-nav { border: 1px solid var(--rule-hard); border-radius: var(--radius); background: var(--card); margin-block: var(--sp-5); font-size: var(--fs-sm); line-height: 1.7; color: var(--ink-2); }
+.series-nav > div { padding: var(--sp-3) var(--sp-4); }
+.series-nav > div + div { border-top: 1px solid var(--rule); }
+.series-nav .k { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .1em; color: var(--accent); margin-right: .6em; white-space: nowrap; }
+.series-nav .here { color: var(--ink); font-weight: 500; }
+</style>
+<body>
+<div class="progress"></div>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">theme · auto</button>
+<main>
+<article class="report">
+<header class="card-head">
+<p class="eyebrow">流程卡 · AI 與工作 · 第二部 第 2 篇</p>
+<h1 class="display">管一群 AI，<br>先想誰來<em>檢查</em>，<br>頭銜可以不取</h1>
+<p class="lede">這個節目每一集上線前，都要過一盞檢查「前後段聲音一不一致」的警示燈。最近 50 集，這盞燈每一集都亮：573 段錄音標了 314 段，節目照樣上線。真正擋住東西的是製作人的耳朵，41 集裡第一版試聽就過的只有 10 集。手上有一群 agent（能自己動手做事的 AI）的人，常把力氣花在替它們取頭銜、排組織圖。找得到的研究和我們自己的數字，問的都是另一件事：誰來檢查，檢查的標準寫在哪裡。</p>
+</header>
+<nav class="series-nav" aria-label="這個系列">
+<div><span class="k">第一部 · 上篇</span><a href="https://imitator.ai-apps.work/r/anthropic-195x-what-it-measures">〈「快 195 倍」是 AI 做的量、AI 估的工時〉</a>　AI 公司說自己快了 195 倍，那個數字量的是什麼。</div>
+<div><span class="k">第一部 · 下篇</span><a href="https://imitator.ai-apps.work/r/ai-10x-work-not-faster">〈AI 快十倍，你的工作為什麼沒變快〉</a>　工具到了，做法還沒換。</div>
+<div><span class="k">第二部 · 第 1 篇</span>〈一件難事，拆給一群 AI 多半沒有比較好〉（還沒發佈）　一件難事交給一個調好的 AI，很多件互不相干的小事才派一群。</div>
+<div><span class="k">第二部 · 第 2 篇 · 本篇</span><span class="here">〈管一群 AI，先想誰來檢查，頭銜可以不取〉</span>　既然要用一群，人管的是檢查，還是人設。</div>
+</nav>
+
+<section class="reveal"><p class="eyebrow">頁 00 · 答案先講</p><h2>該管的是檢查站，不是人設；但這個答案是拼出來的，還沒有人直接比過</h2>
+<p>一般人的直覺是把 agent 當新進員工：給頭銜（工程師、設計師、主管），排一張組織圖，再派一個「幕僚長」管其他人。很多產品的畫面也長這樣。這一篇把找得到的研究、幾家公司自己的說法，和這個節目自己的製作數字排在一起，看力氣該花在哪。</p>
+<div class="tiles wide stagger">
+<div class="stat"><span class="tick">頭銜</span><span class="n">1.5%</span><span class="l">1,642 份多 agent 系統的執行紀錄裡，失敗出在「不守自己的角色」的比例。另一份研究試了 162 種角色提示，事實題上沒測到幫助。</span><span class="s">MAST 2025 · Zheng 等 2024</span></div>
+<div class="stat"><span class="tick">檢查</span><span class="n">+15.6 · +0.75</span><span class="l">同一份研究改流程、加檢查之後的進步，單位是百分點。寫小程式那組從 25.0% 到 40.6%；數學那組從 84.75% 到 85.50%，輸給只改提示的 89.75%。</span><span class="s">MAST 2025 · 自己算的</span></div>
+<div class="stat"><span class="tick">人</span><span class="n">24%</span><span class="l">這個節目可量的 41 集裡，第一版試聽就過的比例（10 集）。自動檢查擋得住錯字，擋不住語氣。</span><span class="s">自己量自己 · 沒有對照組</span></div>
+</div>
+<p>三個數字合起來的意思是：頭銜這一邊，目前找不到它有用的量測；檢查這一邊，有幫上忙的例子，也有沒幫上的例子；而標準寫不出來的工作，再多檢查站也替不了人。</p>
+<div class="pull reveal">頭銜是寫給人看的，檢查站是寫給工作看的。現有的證據偏向後者，可是還沒有人把這兩種管法放在同一批工作上比過。</div>
+<p>所以結論要分三種講。</p>
+<div class="verdicts wide">
+<div><h3><span class="tick">站得住的</span></h3><ul>
+<li>頭銜式的角色提示，在事實題上沒測到幫助（頁 01）。</li>
+<li>多 agent 系統的失敗，多半出在交代不清、彼此沒對齊、沒驗好；不守角色是最少的幾項之一（頁 02）。</li>
+<li>做出來的量變多、檢查沒跟上，問題會跟著變多。這是相關，不是因果（頁 04）。</li>
+<li>到目前為止，每一階負責的都還是人（頁 05）。</li>
+</ul></div>
+<div><h3><span class="tick">有條件的</span></h3><ul>
+<li>加檢查有用：要看題目。同一份研究的四組裡，兩組是改流程最好，兩組是改提示最好（頁 03）。</li>
+<li>檢查可以交給 agent、自動放行：只在出錯代價小、對錯測得出來的那一塊（頁 08）。</li>
+<li>工序不能寫死、要給目標：這是一家公司自己的經驗（頁 04）。</li>
+<li>我們自己的數字：只能說明哪裡還靠人，不能證明哪種管法比較好（頁 06）。</li>
+</ul></div>
+<div><h3><span class="tick open">還不知道的</span></h3><ul>
+<li>同一批工作，一組管人設、一組管檢查，誰好。沒有找到這種實驗。</li>
+<li>頭銜在新一代模型、在寫作和設計這類工作上有沒有用。</li>
+<li>檢查站設幾個算夠。設太多的樣子倒是有人看過（頁 04）。</li>
+<li>台灣的團隊一個人管幾個 agent。沒有調查（頁 09）。</li>
+</ul></div>
+</div>
+<h3>讀者用得上的分法</h3>
+<p>先問兩個問題。第一，這件事做得好不好，標準寫不寫得出來？第二，做錯了代價大不大？兩個答案交叉，分成四格。</p>
+<figure class="wide reveal"><p class="title">標準寫得出來的交給檢查站，寫不出來的那一格還是人</p><div class="chart"><svg viewBox="0 0 640 348" role="img" aria-label="兩個問題分出四格：標準寫得出來而且出錯代價小的，設檢查站後自動放行；寫得出來但代價大的，最後一關留人；寫不出來、代價小的，一對一來回；寫不出來、代價大的，人自己把關。" font-size="14"><title>兩個問題分出四格：標準寫得出來而且出錯代價小的，設檢查站後自動放行；寫得出來但代價大的，最後一關留人；寫不出來、代價小的，一對一來回；寫不出來、代價大的，人自己把關。</title><text class="axis" x="330" y="22" text-anchor="middle">標準寫得出來嗎</text><text class="axis" x="205" y="44" text-anchor="middle">寫得出來（對錯測得出來）</text><text class="axis" x="480" y="44" text-anchor="middle">寫不出來（好壞要人判斷）</text><text class="axis" x="14" y="112" text-anchor="start">出錯</text><text class="axis" x="14" y="132" text-anchor="start">代價小</text><text class="axis" x="14" y="246" text-anchor="start">出錯</text><text class="axis" x="14" y="266" text-anchor="start">代價大</text><rect x="70" y="56" width="265" height="120" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="82" y="86" text-anchor="start" style="font-weight:700">設檢查站，過了就放行</text><text class="label" x="82" y="118" text-anchor="start">例：格式、測試、更新套件</text><text class="axis" x="82" y="148" text-anchor="start">依據：自動合併的研究（頁 08）</text><rect x="345" y="56" width="265" height="120" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="357" y="86" text-anchor="start" style="font-weight:700">一對一來回，邊做邊寫下標準</text><text class="label" x="357" y="118" text-anchor="start">例：還在摸索的新東西</text><text class="axis" x="357" y="148" text-anchor="start">依據：兩家廠商的建議（頁 04）</text><rect x="70" y="190" width="265" height="120" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="82" y="220" text-anchor="start" style="font-weight:700">檢查站照設，最後一關留人</text><text class="label" x="82" y="252" text-anchor="start">例：付款、登入、個資</text><text class="axis" x="82" y="282" text-anchor="start">依據：一家公司的做法（頁 08）</text><rect x="345" y="190" width="265" height="120" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="357" y="220" text-anchor="start" style="font-weight:700">人自己把關，先做出好樣本</text><text class="label" x="357" y="252" text-anchor="start">例：語氣、口味、該不該做</text><text class="axis" x="357" y="282" text-anchor="start">依據：自家數字、豐田的順序</text><text class="axis" x="70" y="336" text-anchor="start">右下那一格用色塊標出：這一格目前沒有檢查站可以代替人。</text></svg></div><figcaption>這張圖是把後面幾頁的證據整理成一個分法，不是哪一份研究的結論。四格的依據強弱不同：左上有學術研究，左下和右上各只有一兩家公司的說法，右下靠的是我們自己的數字和豐田的做法。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>標準</th><th>出錯代價</th><th>怎麼管</th><th>例子</th><th>依據</th></tr></thead><tbody>
+<tr><td>寫得出來</td><td>小</td><td>設檢查站，過了就放行</td><td>格式、測試、更新套件</td><td>公開專案自動合併的研究（頁 08）</td></tr>
+<tr><td>寫得出來</td><td>大</td><td>檢查站照設，最後一關留人</td><td>付款、登入、個資</td><td>Vercel 的做法，媒體報導（頁 08）</td></tr>
+<tr><td>寫不出來</td><td>小</td><td>一對一來回，邊做邊把標準寫下來</td><td>還在摸索的新東西</td><td>OpenAI、Warp 的建議，廠商自己說的（頁 04）</td></tr>
+<tr><td>寫不出來</td><td>大</td><td>人自己把關，先做出好樣本</td><td>語氣、口味、該不該做</td><td>自家數字（頁 06）、豐田的順序（頁 07）</td></tr>
+</tbody></table></div></details></figure>
+<p>還有一種情況不在圖上：只有你一個人，或團隊小到沒人有空顧這套機制。那就不用蓋檢查站的流水線，一次帶幾個 agent、自己看結果就夠。這句話出自一家賣這種流水線工具的廠商（頁 04）。</p>
+<p>這是系列第二部的第 2 篇。前一篇處理「一群 agent 贏不贏得了一個」，結論是一件難事先交給一個調好的 agent，很多件互不相干的小事才值得派一群。這一篇從那裡接下去：既然有些事真的要派一群，人該管什麼。</p>
+<aside class="note"><p class="head">利益揭露</p><p>本篇由 Claude 撰寫，Claude 是 Anthropic 的模型。文中 Anthropic 的數字一律標「公司自己說的」，沒有外部驗證。OpenAI、Cognition、Warp、Stripe、Vercel、Faros 的數字是各家自己報的，也都標出來。頁 06 的自家案例，是同一套製作流程自己量自己：量的人就是做的人，沒有對照組，也沒有外人查核。主要論證用的是學術研究：MAST、Zheng 等，以及兩份公開專案合併請求的研究。</p></aside>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 01 · 三個詞 · 頭銜沒測到幫助</p><h2>頭銜、職責、檢查站是三件事，大家最常花力氣的是第一件</h2>
+<p>談「怎麼管 agent」的文章，常把三件事混在一起講。先分開。</p>
+<ul class="answer-list">
+<li><b>頭銜</b>：告訴 agent 它是誰。「你是資深設計師」「你是技術長」。</li>
+<li><b>職責</b>：告訴它負責什麼、做到哪裡算完、什麼事要先問。「你只負責 A，做到 B 才算完，C 要問我。」</li>
+<li><b>檢查站</b>：它做完之後，由另一方來驗，沒過就停在那裡。另一方可以是程式、另一個 agent，或是人。</li>
+</ul>
+<figure class="wide reveal"><p class="title">三個詞裡，只有頭銜找不到有用的量測</p><div class="chart"><svg viewBox="0 0 640 236" role="img" aria-label="三個常被混在一起的詞：頭銜是你是資深設計師這種稱呼，事實題上沒測到幫助；職責是負責什麼、做到哪裡算完、什麼要先問；檢查站是做完由另一方驗、不過就停。後兩者有幫助的例子，但不是萬靈丹。" font-size="14"><title>三個常被混在一起的詞：頭銜是你是資深設計師這種稱呼，事實題上沒測到幫助；職責是負責什麼、做到哪裡算完、什麼要先問；檢查站是做完由另一方驗、不過就停。後兩者有幫助的例子，但不是萬靈丹。</title><rect x="10" y="14" width="200" height="104" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="110" y="44" text-anchor="middle" style="font-weight:700;font-size:17px">頭銜</text><text class="label" x="110" y="72" text-anchor="middle">「你是資深</text><text class="label" x="110" y="92" text-anchor="middle">設計師」</text><line x1="110" x2="110" y1="118" y2="138" style="stroke:var(--rule-hard)"/><text class="axis" x="110" y="158" text-anchor="middle">目前的證據</text><text class="label" x="110" y="182" text-anchor="middle">事實題上沒測到幫助；</text><text class="label" x="110" y="202" text-anchor="middle">失敗很少出在這裡</text><text class="label" x="110" y="222" text-anchor="middle">（1.5%）</text><rect x="220" y="14" width="200" height="104" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="320" y="44" text-anchor="middle" style="font-weight:700;font-size:17px">職責</text><text class="label" x="320" y="72" text-anchor="middle">「你只負責 A，做到</text><text class="label" x="320" y="92" text-anchor="middle">B 才算完，C 要問我」</text><line x1="320" x2="320" y1="118" y2="138" style="stroke:var(--rule-hard)"/><text class="axis" x="320" y="158" text-anchor="middle">目前的證據</text><text class="label" x="320" y="182" text-anchor="middle">有幫助的例子；</text><text class="label" x="320" y="202" text-anchor="middle">但實驗裡都跟檢查</text><text class="label" x="320" y="222" text-anchor="middle">綁在一起改</text><rect x="430" y="14" width="200" height="104" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="530" y="44" text-anchor="middle" style="font-weight:700;font-size:17px">檢查站</text><text class="label" x="530" y="72" text-anchor="middle">做完由另一方驗，</text><text class="label" x="530" y="92" text-anchor="middle">不過就停</text><line x1="530" x2="530" y1="118" y2="138" style="stroke:var(--rule-hard)"/><text class="axis" x="530" y="158" text-anchor="middle">目前的證據</text><text class="label" x="530" y="182" text-anchor="middle">有幫助的例子；</text><text class="label" x="530" y="202" text-anchor="middle">也有沒幫上的一組。</text><text class="label" x="530" y="222" text-anchor="middle">不是萬靈丹</text></svg></div><figcaption>「目前的證據」是這一篇整理的判讀，出處在頁 01 到頁 03。職責和檢查站在實驗裡常常被一起改，所以分不出各自的功勞（頁 03）。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>詞</th><th>長什麼樣子</th><th>目前的證據</th><th>來源</th></tr></thead><tbody>
+<tr><td>頭銜</td><td>「你是資深設計師」</td><td>162 種角色、2,410 題事實題，沒測到幫助；失敗出在不守角色的占 1.5%</td><td><a href="https://arxiv.org/abs/2311.10054">Zheng 等</a>、<a href="https://arxiv.org/abs/2503.13657">MAST</a></td></tr>
+<tr><td>職責</td><td>負責什麼、做到哪算完、什麼要先問</td><td>有幫助的例子（25.0% → 34.4%），但那次改動同時加強了驗證</td><td><a href="https://arxiv.org/abs/2503.13657">MAST</a></td></tr>
+<tr><td>檢查站</td><td>做完由另一方驗，不過就停</td><td>有幫助的例子（25.0% → 40.6%），也有沒幫上的一組（84.75% → 85.50%）</td><td><a href="https://arxiv.org/abs/2503.13657">MAST</a></td></tr>
+</tbody></table></div></details></figure>
+<h3>頭銜：162 種都試了</h3>
+<p>密西根大學等校的研究者整理了 162 種角色，涵蓋六類人際關係和八個專業領域，放進系統提示，再拿 2,410 題事實題去問四個模型家族。<a href="https://arxiv.org/abs/2311.10054">論文摘要</a>的結論是：</p>
+<blockquote class="en">"adding personas in system prompts does not improve model performance across a range of questions compared to the control setting where no persona is added."</blockquote>
+<p>（在系統提示裡加角色，跟不加角色比，各類問題上的表現都沒有提升。）這篇發表在 EMNLP 2024 Findings。</p>
+<p>兩個限制要講清楚。第一，它只測事實題，也就是有標準答案的題目。寫文案、定語氣這類工作，告訴模型「你是誰」可能有用，這份研究沒有測。第二，用的是 2023 到 2024 年的模型。新一代模型上有沒有重測，這次沒有找到。所以這裡寫「沒測到幫助」，不寫「沒有用」。</p>
+<p>做 AI 工程師產品 Devin 的 Cognition，在 2026 年 4 月的<a href="https://cognition.com/blog/multi-agents-working">文章</a>裡把「you're a senior software engineer」（你是資深軟體工程師）這種提示叫作 "gimmicky techniques"（花招）。這是一家廠商的意見，不是實驗。</p>
+<h3>職責：產品文件自己就這樣寫</h3>
+<p>Google 的 Antigravity 有一個 /swarm 指令，讓一個協調的 agent 把工作拆給一群工人。它的<a href="https://antigravity.google/docs/swarm/">文件</a>描述每個工人拿到的交代：</p>
+<blockquote class="en">"Its brief, which says what it owns, what it must not touch, and what "done" looks like"</blockquote>
+<p>（它的交代單寫明它負責什麼、不能碰什麼、「做完」長什麼樣子。）文件舉的工人名字是 @parser、@api-tests、@docs，照負責的那一塊取名，不是照職稱。這是產品的設計，不是效果的證明，但可以看出做產品的人把力氣放在哪一個詞上。</p>
+<h3>為什麼大家還是愛取頭銜</h3>
+<p>頭銜好懂。一張寫著「執行長、技術長、工程師、測試」的圖，人一眼就看得懂誰在做什麼。這個好處是真的，只是它是給人看的。下一頁看失敗紀錄：agent 做壞的時候，壞在哪裡。</p>
+<p class="mark">比較站得住的講法：頭銜在有標準答案的題目上沒測到幫助；寫作和設計這類工作沒有人測過。職責和檢查站才是要花力氣寫清楚的兩件事。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 02 · 失敗紀錄 · 不守角色只占 1.5%</p><h2>一群 agent 做壞的時候，多半壞在交代不清和沒驗好</h2>
+<p>加州大學柏克萊分校等單位的研究者，收集了 7 個開源多 agent 框架的 1,642 份執行紀錄，一份一份標出失敗的原因，歸成 14 種。這套分類叫 MAST，<a href="https://arxiv.org/abs/2503.13657">論文</a>在 2025 年發表。</p>
+<p>先看失敗有多常見。論文寫，這 7 個框架的失敗率從 41% 到 86.7%。各框架跑的測驗不同，論文自己註明不能直接互相比，但沒有一個框架的失敗率低於四成。用的是 2024 到 2025 年的模型。</p>
+<figure class="wide reveal"><p class="title">14 種失敗裡，「不守自己的角色」是倒數第二少的</p><div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>交代與設計 44.2%</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>agent 之間沒對齊 32.35%</span><span class="key"><span class="swatch" style="background:var(--c3)"></span>驗收 23.5%</span></div><div class="chart"><svg viewBox="0 0 640 418" role="img" aria-label="多 agent 系統 14 種失敗各占多少：重複同一步 15.7%、說的跟做的不一樣 13.2%、不知道何時算做完 12.4%、違反任務要求 11.8% 最多；不守自己的角色只有 1.5%。" font-size="14"><title>多 agent 系統 14 種失敗各占多少：重複同一步 15.7%、說的跟做的不一樣 13.2%、不知道何時算做完 12.4%、違反任務要求 11.8% 最多；不守自己的角色只有 1.5%。</title><text class="label" x="160" y="25" text-anchor="end">違反任務要求</text><path d="M170,10 h302.8 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-302.8 z" style="fill:var(--c1)"/><text class="axis" x="484.8" y="25" text-anchor="start">11.8%</text><text class="label" x="160" y="52" text-anchor="end" style="font-weight:700">不守自己的角色</text><path d="M170,37 h35.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-35.0 z" style="fill:var(--c1)"/><text class="axis" x="217.0" y="52" text-anchor="start">1.5%　← 頭銜管的是這一項</text><text class="label" x="160" y="79" text-anchor="end">重複同一步</text><path d="M170,64 h404.2 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-404.2 z" style="fill:var(--c1)"/><text class="axis" x="586.2" y="79" text-anchor="start">15.7%</text><text class="label" x="160" y="106" text-anchor="end">忘了前面的對話</text><path d="M170,91 h68.8 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-68.8 z" style="fill:var(--c1)"/><text class="axis" x="250.8" y="106" text-anchor="start">2.8%</text><text class="label" x="160" y="133" text-anchor="end">不知道何時算做完</text><path d="M170,118 h318.4 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-318.4 z" style="fill:var(--c1)"/><text class="axis" x="500.40000000000003" y="133" text-anchor="start">12.4%</text><text class="label" x="160" y="170" text-anchor="end">對話無故重來</text><path d="M170,155 h53.2 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-53.2 z" style="fill:var(--c2)"/><text class="axis" x="235.2" y="170" text-anchor="start">2.2%</text><text class="label" x="160" y="197" text-anchor="end">該問清楚卻沒問</text><path d="M170,182 h172.8 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-172.8 z" style="fill:var(--c2)"/><text class="axis" x="354.79999999999995" y="197" text-anchor="start">6.8%</text><text class="label" x="160" y="224" text-anchor="end">做到一半偏題</text><path d="M170,209 h188.4 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-188.4 z" style="fill:var(--c2)"/><text class="axis" x="370.4" y="224" text-anchor="start">7.4%</text><text class="label" x="160" y="251" text-anchor="end">資訊沒講給別人</text><path d="M170,236 h18.1 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-18.1 z" style="fill:var(--c2)"/><text class="axis" x="200.1" y="251" text-anchor="start">0.85%</text><text class="label" x="160" y="278" text-anchor="end">不理別人的意見</text><path d="M170,263 h45.4 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-45.4 z" style="fill:var(--c2)"/><text class="axis" x="227.4" y="278" text-anchor="start">1.9%</text><text class="label" x="160" y="305" text-anchor="end">說的跟做的不一樣</text><path d="M170,290 h339.2 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-339.2 z" style="fill:var(--c2)"/><text class="axis" x="521.2" y="305" text-anchor="start">13.2%</text><text class="label" x="160" y="342" text-anchor="end">太早收工</text><path d="M170,327 h157.2 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-157.2 z" style="fill:var(--c3)"/><text class="axis" x="339.20000000000005" y="342" text-anchor="start">6.2%</text><text class="label" x="160" y="369" text-anchor="end">沒驗或沒驗完</text><path d="M170,354 h209.2 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-209.2 z" style="fill:var(--c3)"/><text class="axis" x="391.2" y="369" text-anchor="start">8.2%</text><text class="label" x="160" y="396" text-anchor="end">驗錯了</text><path d="M170,381 h232.6 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-232.6 z" style="fill:var(--c3)"/><text class="axis" x="414.6" y="396" text-anchor="start">9.1%</text><line x1="170" x2="170" y1="6" y2="406" style="stroke:var(--rule-hard)"/></svg></div><figcaption>單位：占所有標出來的失敗的百分比。三大類的合計是把 14 項加起來，自己算的；因為四捨五入，三類加起來是 100.05%。中文名稱是這一篇的翻譯。來源：<a href="https://arxiv.org/abs/2503.13657">Cemri 等，MAST，arXiv 2503.13657</a>。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>大類</th><th>失敗種類</th><th>原文名稱</th><th>占比</th></tr></thead><tbody>
+<tr><td>交代與設計</td><td>違反任務要求</td><td>Disobey task specification</td><td class="nowrap">11.8%</td></tr>
+<tr><td>交代與設計</td><td>不守自己的角色</td><td>Disobey role specification</td><td class="nowrap">1.5%</td></tr>
+<tr><td>交代與設計</td><td>重複同一步</td><td>Step repetition</td><td class="nowrap">15.7%</td></tr>
+<tr><td>交代與設計</td><td>忘了前面的對話</td><td>Loss of conversation history</td><td class="nowrap">2.80%</td></tr>
+<tr><td>交代與設計</td><td>不知道何時算做完</td><td>Unaware of termination conditions</td><td class="nowrap">12.4%</td></tr>
+<tr><td>沒對齊</td><td>對話無故重來</td><td>Conversation reset</td><td class="nowrap">2.20%</td></tr>
+<tr><td>沒對齊</td><td>該問清楚卻沒問</td><td>Fail to ask for clarification</td><td class="nowrap">6.80%</td></tr>
+<tr><td>沒對齊</td><td>做到一半偏題</td><td>Task derailment</td><td class="nowrap">7.40%</td></tr>
+<tr><td>沒對齊</td><td>資訊沒講給別人</td><td>Information withholding</td><td class="nowrap">0.85%</td></tr>
+<tr><td>沒對齊</td><td>不理別人的意見</td><td>Ignored other agent's input</td><td class="nowrap">1.90%</td></tr>
+<tr><td>沒對齊</td><td>說的跟做的不一樣</td><td>Reasoning-action mismatch</td><td class="nowrap">13.2%</td></tr>
+<tr><td>驗收</td><td>太早收工</td><td>Premature termination</td><td class="nowrap">6.20%</td></tr>
+<tr><td>驗收</td><td>沒驗或沒驗完</td><td>No or incomplete verification</td><td class="nowrap">8.20%</td></tr>
+<tr><td>驗收</td><td>驗錯了</td><td>Incorrect verification</td><td class="nowrap">9.10%</td></tr>
+</tbody></table></div></details></figure>
+<p>最多的四項是：重複同一步、說的跟做的不一樣、不知道何時算做完、違反任務要求，合起來 53.1%（自己算的）。這四項都跟「你是誰」無關。它們是「做到哪裡算完」沒講清楚，或是做完沒有人對一下。</p>
+<p>頭銜直接管得到的那一項，不守自己的角色，占 1.5%。這不代表角色提示沒用，只代表 agent 很少因為「忘了自己是工程師」而做壞。</p>
+<p>驗收那一類合計 23.5%，裡面有一項值得多看一眼：「驗錯了」占 9.1%，比「沒驗」的 8.2% 還多。有設檢查站，不等於檢查站有用。論文自己也這樣寫：</p>
+<blockquote class="en">"the presence of a verifier is not a silver bullet, as overall MAS success rates can still be low."</blockquote>
+<p>（有驗證者不是萬靈丹，多 agent 系統整體的成功率仍然可能很低。）它舉的例子是 ChatDev 寫出來的西洋棋程式：編譯過了，審查階段也走完了，執行起來卻有錯，因為沒有人拿實際的棋規去對。論文說，很多驗證者只做表面檢查，像是程式能不能編譯、有沒有留下待辦註解。</p>
+<p class="mark">比較站得住的講法：失敗多半出在「做到哪算完」和「誰來對一下」，很少出在不守角色。但驗錯的比沒驗的還多，檢查站本身也要被檢查。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 03 · 改什麼有用 · 兩組方向不同</p><h2>加檢查在寫程式那邊有效，在數學那邊輸給改提示；兩組要一起看</h2>
+<p>知道壞在哪裡之後，同一批研究者做了一件事：挑兩套系統，各試兩種改法，看哪一種救得回來。這是目前最接近「管人設還是管檢查」的實驗，所以值得把它拆開看。先講結論：它沒有辦法回答這個問題，原因在後面。</p>
+<h3>兩套系統，各兩種改法</h3>
+<p><b>ChatDev</b> 是一套模擬軟體公司的系統，裡面的 agent 有執行長、技術長、工程師、審查員這些角色。第一種改法是改提示：把各角色的說明寫得更清楚，規定只有上級能結束對話，並且加強審查員的說明，要它注意各題的邊界情況。第二種是改流程：原本工作一路往下走不回頭，改成可以繞回來，要等技術長確認所有審查意見都處理完才結束。</p>
+<p><b>AG2</b> 的數學解題系統原本是一個學生加一個會寫程式的助手。第一種改法是改提示：把提示整理出結構，並新增一段專門講驗證。第二種是改流程：拆成解題、寫程式、驗證三個角色，只有驗證的那一個能宣布結束。</p>
+<figure class="wide reveal"><p class="title">四組實驗裡，改流程贏兩組，改提示贏兩組</p><div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>原本</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>改提示</span><span class="key"><span class="swatch" style="background:var(--c3)"></span>改流程</span></div><div class="chart"><svg viewBox="0 0 640 300" role="img" aria-label="同一份研究的四組介入實驗：ChatDev 寫小程式 25.0、34.4、40.6；ChatDev 程式題庫 89.6、90.3、91.5；AG2 數學題用 GPT-4 是 84.75、89.75、85.50；用 GPT-4o 是 84.25、89.00、88.83。ChatDev 兩組改流程最高，AG2 兩組改提示最高。" font-size="14"><title>同一份研究的四組介入實驗：ChatDev 寫小程式 25.0、34.4、40.6；ChatDev 程式題庫 89.6、90.3、91.5；AG2 數學題用 GPT-4 是 84.75、89.75、85.50；用 GPT-4o 是 84.25、89.00、88.83。ChatDev 兩組改流程最高，AG2 兩組改提示最高。</title><line class="grid" x1="34" x2="632" y1="250.0" y2="250.0"/><text class="axis" x="28" y="255.0" text-anchor="end">0</text><line class="grid" x1="34" x2="632" y1="160.0" y2="160.0"/><text class="axis" x="28" y="165.0" text-anchor="end">50</text><line class="grid" x1="34" x2="632" y1="70.0" y2="70.0"/><text class="axis" x="28" y="75.0" text-anchor="end">100</text><text class="label" x="110" y="22" text-anchor="middle" style="font-weight:700">ChatDev 寫小程式</text><text class="axis" x="110" y="42" text-anchor="middle">32 題</text><path d="M52,250 v-41.0 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v41.0 z" style="fill:var(--c1)"/><text class="axis" x="64" y="199.0" text-anchor="middle">25.0</text><path d="M94,250 v-57.9 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v57.9 z" style="fill:var(--c2)"/><text class="axis" x="106" y="164.07999999999998" text-anchor="middle">34.4</text><path d="M136,250 v-69.1 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v69.1 z" style="fill:var(--c3)"/><text class="axis" x="148" y="170.92000000000002" text-anchor="middle">40.6</text><text class="axis" x="148" y="268" text-anchor="middle">最高</text><text class="label" x="260" y="22" text-anchor="middle" style="font-weight:700">ChatDev 程式題庫</text><text class="axis" x="260" y="42" text-anchor="middle">HumanEval</text><path d="M202,250 v-157.3 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v157.3 z" style="fill:var(--c1)"/><text class="axis" x="214" y="82.72000000000003" text-anchor="middle">89.6</text><path d="M244,250 v-158.5 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v158.5 z" style="fill:var(--c2)"/><text class="axis" x="256" y="63.46000000000001" text-anchor="middle">90.3</text><path d="M286,250 v-160.7 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v160.7 z" style="fill:var(--c3)"/><text class="axis" x="298" y="79.30000000000001" text-anchor="middle">91.5</text><text class="axis" x="298" y="268" text-anchor="middle">最高</text><text class="label" x="410" y="22" text-anchor="middle" style="font-weight:700">AG2 數學題</text><text class="axis" x="410" y="42" text-anchor="middle">GPT-4，200 題</text><path d="M352,250 v-148.6 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v148.6 z" style="fill:var(--c1)"/><text class="axis" x="364" y="91.44999999999999" text-anchor="middle">84.75</text><path d="M394,250 v-157.6 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v157.6 z" style="fill:var(--c2)"/><text class="axis" x="406" y="64.44999999999999" text-anchor="middle">89.75</text><text class="axis" x="406" y="268" text-anchor="middle">最高</text><path d="M436,250 v-149.9 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v149.9 z" style="fill:var(--c3)"/><text class="axis" x="448" y="90.1" text-anchor="middle">85.50</text><text class="label" x="560" y="22" text-anchor="middle" style="font-weight:700">AG2 數學題</text><text class="axis" x="560" y="42" text-anchor="middle">GPT-4o，200 題</text><path d="M502,250 v-147.7 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v147.7 z" style="fill:var(--c1)"/><text class="axis" x="514" y="92.35" text-anchor="middle">84.25</text><path d="M544,250 v-156.2 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v156.2 z" style="fill:var(--c2)"/><text class="axis" x="556" y="65.80000000000001" text-anchor="middle">89.00</text><text class="axis" x="556" y="268" text-anchor="middle">最高</text><path d="M586,250 v-155.9 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v155.9 z" style="fill:var(--c3)"/><text class="axis" x="598" y="84.106" text-anchor="middle">88.83</text><text class="axis" x="34" y="292" text-anchor="start">單位：答對或完成的百分比。每組三根：原本、改提示、改流程。</text></svg></div><figcaption>單位：答對或完成的百分比。ChatDev 寫小程式那組只有 32 題，換回題數是 8、11、13 題，自己算的。AG2 兩組各 200 題、跑六次取平均。來源：<a href="https://arxiv.org/abs/2503.13657">MAST 論文附錄 H、表 5</a>。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>系統與題目</th><th>原本</th><th>改提示</th><th>改流程</th><th>最高的是</th></tr></thead><tbody>
+<tr><td>ChatDev，寫小程式（32 題）</td><td class="nowrap">25.0%</td><td class="nowrap">34.4%</td><td class="nowrap">40.6%</td><td>改流程</td></tr>
+<tr><td>ChatDev，程式題庫 HumanEval</td><td class="nowrap">89.6%</td><td class="nowrap">90.3%</td><td class="nowrap">91.5%</td><td>改流程</td></tr>
+<tr><td>AG2，數學題，GPT-4（200 題）</td><td class="nowrap">84.75%</td><td class="nowrap">89.75%</td><td class="nowrap">85.50%</td><td>改提示</td></tr>
+<tr><td>AG2，數學題，GPT-4o（200 題）</td><td class="nowrap">84.25%</td><td class="nowrap">89.00%</td><td class="nowrap">88.83%</td><td>改提示（差 0.17）</td></tr>
+</tbody></table></div></details></figure>
+<h3>這四組說了什麼</h3>
+<p>ChatDev 的兩組，改流程都最高。寫小程式那組從 25.0% 到 40.6%，是四組裡進步最大的。</p>
+<p>AG2 的兩組，改提示都最高。用 GPT-4 的那組，改流程只從 84.75% 到 85.50%，論文說統計上分不出跟原本有沒有差別（p 值 0.4）；改提示到了 89.75%。換成 GPT-4o，兩種改法幾乎一樣，89.00% 和 88.83%。</p>
+<p>所以「把流程改成有檢查的，一定比較好」這句話，這份研究不支持。它支持的是比較小的一句：兩種改法都有幫上忙的時候，哪一種比較好要看題目和模型。作者自己的總結也很保守，他們說這些做法 "are not universal"（不是到處都適用），而且 ChatDev 那邊的改善 "do not constitute substantial improvements"（稱不上大幅改善）。</p>
+<h3>為什麼它回答不了「人設還是檢查」</h3>
+<p>三個原因，都要明講。</p>
+<p>第一，兩種改法裡都有檢查。ChatDev 的「改提示」包含加強審查員；AG2 的「改提示」就是加一段驗證。所以這不是「不加檢查」對「加檢查」，比較像「把檢查寫進提示」對「把檢查做進流程」。四組裡，凡是有進步的，都動了驗證。</p>
+<p>第二，樣本很小。寫小程式那組 32 題，34.4% 和 40.6% 之間只差 2 題。</p>
+<p>第三，沒有一組是「只改頭銜」。ChatDev 本來就有執行長、技術長這些頭銜，基準線 25.0% 就是帶著頭銜跑出來的。頭銜有沒有幫忙，這個實驗看不出來。</p>
+<p>把範圍放大：這次找了學術論文和各家的工程文章，<b>沒有找到任何一個實驗，是拿同一批工作，一組只管人設、一組只管檢查來比的</b>。這是整篇最大的一個洞。頁 00 的答案，是用頁 01 的「頭銜沒測到幫助」、頁 02 的「失敗不在角色」和這一頁的「有進步的都動了驗證」三件旁證拼起來的。</p>
+<p class="mark">比較站得住的講法：把檢查做進流程，在寫程式那套系統上最好，在數學那套上輸給改提示。有進步的幾組都動了驗證，但沒有實驗把人設和檢查分開比過。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 04 · 檢查站怎麼設 · 多半是廠商自己說的</p><h2>動手的留一條線，其他人負責看；檢查太少會出事，太多會長出官僚</h2>
+<p>前三頁說力氣該花在檢查站。這一頁看實際在做的人怎麼設。這裡的來源大多是公司自己的文章，等級比前面的學術研究低，每一條都標出來。</p>
+<h3>一群一起動手，不如一個動手、其他人看</h3>
+<p>Cognition 在 2025 年 6 月發過一篇文章，標題就叫〈<a href="https://cognition.com/blog/dont-build-multi-agents">Don't Build Multi-Agents</a>〉（別做多 agent）。十個月後它修正了說法。<a href="https://cognition.com/blog/multi-agents-working">2026 年 4 月的文章</a>說，多數多 agent 的做法還是沒人用，但有一小類行得通：</p>
+<blockquote class="en">"setups where multiple agents contribute intelligence to a task while writes stay single-threaded."</blockquote>
+<p>（多個 agent 一起出主意，但動手寫的維持一條線。）它舉自己的例子：寫程式的 agent 寫完，由另一個 agent 來審。它說這個審查的 agent 平均每個合併請求抓到 2 個錯，其中約 58% 屬於嚴重的（邏輯錯、漏掉邊界情況、資安漏洞）。它還說，審查的 agent 不看前面的對話、從乾淨的狀態開始，審得比較深。<span class="tick">廠商自報</span>這些數字沒有第三方驗證。</p>
+<p>Anthropic 的 Katelyn Lesse 2026 年 12 月在 <a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/">Lex Fridman 的節目</a>裡講過相同的方向：</p>
+<blockquote class="en">"if you give some of these agents jobs that aren’t just brute force executing, you could get much better outcomes within, you know, the same budget or the same number of tokens."</blockquote>
+<p>（讓其中一些 agent 做別的工作，不是全部埋頭執行，在同樣的預算或同樣多的 token 下，結果可以好很多。）她舉的第一個例子，就是一個專門替別人的成果打分數、沒過就要它重做的 agent。<span class="tick">公司自己說的</span>她沒有給數字。這裡說的是分工作，不是分頭銜。</p>
+<p>「合併請求」（英文縮寫 PR）是改好的程式碼送出來、等人同意併進主線的那一步，後面會一直出現。</p>
+<p>學術研究有一條方向相同的結果。一篇 2026 年 7 月刊在《Nature Machine Intelligence》的<a href="https://doi.org/10.1038/s42256-026-01268-y">論文</a>比了 260 種組態，其中一項結果是：沒有集中驗證的架構，題目越難，越容易把錯誤傳下去。各做各的那種架構把錯誤放大 17.2 倍，有人集中把關的是 4.4 倍。這篇論文主要在答「一群贏不贏一個」，系列前一篇會細講（還沒發佈），這裡只借這一句。</p>
+<h3>檢查沒跟上的時候</h3>
+<p>Google 的 DORA 團隊每年調查軟體業的做法。2025 年那一份問了近 5,000 人，九成在工作上用 AI。<a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">發佈文</a>的總結是：</p>
+<blockquote class="en">"Without robust control systems, like strong automated testing, mature version control practices, and fast feedback loops, an increase in change volume leads to instability."</blockquote>
+<p>（沒有夠強的控制系統，像自動測試、成熟的版本控制、快速回饋，改動的量一多就會不穩。）這是調查裡的相關，不是實驗證明的因果。</p>
+<p>另一組數字來自 Faros AI。它賣的就是量測工程團隊的工具，資料是它客戶的系統紀錄：22,000 名開發者、4,000 個團隊、最近 12 個月。<span class="tick">廠商自報</span></p>
+<figure class="wide reveal"><p class="title">沒審就合併的增幅半年內從三成變成七成六</p><div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>前一份報告（2026 年 4 月）</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>這一份（2026 年 9 月）</span></div><div class="chart"><svg viewBox="0 0 640 192" role="img" aria-label="一家量測工具廠商的兩份報告：沒審就合併的 PR 增幅從 31.3% 變成 76.3%；每個 PR 的事故增幅從 242.7% 變成 14.5%；測試階段花的時間增加 300.6%。" font-size="14"><title>一家量測工具廠商的兩份報告：沒審就合併的 PR 增幅從 31.3% 變成 76.3%；每個 PR 的事故增幅從 242.7% 變成 14.5%；測試階段花的時間增加 300.6%。</title><text class="label" x="180" y="38" text-anchor="end">沒審就合併的 PR</text><path d="M190,12 h33.6 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-33.6 z" style="fill:var(--c1)"/><text class="axis" x="235.56" y="27" text-anchor="start">+31.3%</text><path d="M190,34 h87.6 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-87.6 z" style="fill:var(--c2)"/><text class="axis" x="289.56" y="49" text-anchor="start">+76.3%</text><text class="label" x="180" y="98" text-anchor="end">每個 PR 的事故</text><path d="M190,72 h287.2 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-287.2 z" style="fill:var(--c1)"/><text class="axis" x="489.23999999999995" y="87" text-anchor="start">+242.7%</text><path d="M190,94 h13.4 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-13.4 z" style="fill:var(--c2)"/><text class="axis" x="215.4" y="109" text-anchor="start">+14.5%</text><text class="label" x="180" y="158" text-anchor="end">測試階段花的時間</text><text class="axis" x="194" y="147" text-anchor="start">（前一份沒有這一項）</text><path d="M190,154 h356.7 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-356.7 z" style="fill:var(--c2)"/><text class="axis" x="558.72" y="169" text-anchor="start">+300.6%</text><line x1="190" x2="190" y1="6" y2="178" style="stroke:var(--rule-hard)"/></svg></div><figcaption>單位：Faros 報告裡的增幅。兩份報告的樣本和比法不同，Faros 自己說前一份看的是 AI「從少用到多用」的轉換期，這一份看的是用得更深之後，所以兩根長條不能直接相減。來源：<a href="https://www.faros.ai/blog/ai-speed-trap-takeaways">Faros AI，2026-09-18</a>。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>項目</th><th>前一份報告</th><th>這一份</th></tr></thead><tbody>
+<tr><td>沒審就合併的 PR</td><td class="nowrap">+31.3%</td><td class="nowrap">+76.3%</td></tr>
+<tr><td>每個 PR 的事故</td><td class="nowrap">+242.7%</td><td class="nowrap">+14.5%</td></tr>
+<tr><td>測試階段花的時間</td><td>沒有這一項</td><td class="nowrap">+300.6%</td></tr>
+</tbody></table></div></details></figure>
+<p>三件事同時發生：沒審就併進去的變多，測試階段塞住，每個 PR 的事故還在增加（雖然增幅比前一份小很多）。寫的那一段變快之後，壓力移到了檢查這一段。這跟<a href="https://imitator.ai-apps.work/r/ai-10x-work-not-faster">系列第一部下篇</a>講的「瓶頸換位置」是同一件事。</p>
+<h3>檢查太多的樣子：一天請求許可 61,435 次</h3>
+<p>檢查站不是越多越好。Anthropic 在 2026 年 12 月的<a href="https://www.anthropic.com/institute/scaling-agents">報告</a>裡寫了一個自己的例子：有一組 agent 開始要求每個簡單指令都附上自己的腳本、版本號、規劃備忘、演練和事後報告，結果</p>
+<blockquote class="en">"In one day, the team asked another agent for permission 61,435 times. It had also brought on 11 more agents to process the paperwork"</blockquote>
+<p>（一天之內，這組 agent 向另一個 agent 請求許可 61,435 次，還多找了 11 個 agent 來處理文書。）<span class="tick">公司自己說的</span>這個例子的前後文，<a href="https://imitator.ai-apps.work/r/anthropic-195x-what-it-measures">系列第一部上篇</a>頁 06 有細講。放在這裡的意思是：agent 自己也會長出官僚。每加一個檢查站，要問它擋下過什麼。</p>
+<h3>工序也不能寫死</h3>
+<p>把檢查設好，不等於把每一步怎麼做都規定好。OpenAI 在 2026 年 4 月開源了一套叫 Symphony 的協調工具，<a href="https://openai.com/index/open-source-codex-orchestration-symphony">文章</a>裡寫了他們為什麼要做，和中途學到什麼。<span class="tick">廠商自報</span></p>
+<p>起因是人顧不來。他們觀察到，多數人順手管三到五個工作階段，再多就會忘記哪個在做什麼：</p>
+<blockquote class="en">"we had a system bottleneck: human attention. We had effectively built a team of extremely capable junior engineers, then assigned our human engineers to micromanaging them."</blockquote>
+<p>（我們的系統瓶頸是人的注意力。我們等於組了一隊很能幹的初級工程師，再派人類工程師去事事盯著他們。）</p>
+<p>做 Claude Code 的 Boris Cherny 在同一集 <a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/">Lex Fridman 的節目</a>裡，形容一個人同時開到六個工作階段的感覺：</p>
+<blockquote class="en">"And I think we accidentally designed this product experience where it feels like TikTok or something. Your attention is fragmented."</blockquote>
+<p>（我覺得我們不小心把產品做成了像 TikTok 那樣的體驗。你的注意力是碎的。）他說自己寫程式大約九成改在 Claude Projects 裡做，由一個 Claude 去派工給其他 Claude。<span class="tick">公司自己說的</span></p>
+<p>中途學到的是：</p>
+<blockquote class="en">"treating agents as rigid nodes in a state machine doesn't work well."</blockquote>
+<p>（把 agent 當成流程圖裡的固定節點，效果不好。）後來改成給目標，文章的說法是「就像好主管交代目標給部屬」。它還寫，部分團隊頭三週合併的 PR 增加了 500%；文章沒有給品質的數字。</p>
+<p>這一條是對「把 agent 當產線管」最有份量的反對，因為它來自做得最大的公司之一。所以這篇的講法是檢查要硬、做法要鬆：做到哪裡算完、誰來驗，寫死；中間怎麼做，留給 agent。</p>
+<h3>不用蓋的情況</h3>
+<p>Warp 是賣「軟體工廠」工具的公司，也就是把一群 agent 用程式定義成一條有量測、可回復的流水線。它在 2026 年 12 月的<a href="https://www.warp.dev/blog/software-factories-vs-agent-teams-explained">文章</a>裡寫：</p>
+<blockquote class="en">"If you are a solo developer or a small team with nobody to own platform work, an agent team is the correct amount of machinery."</blockquote>
+<p>（如果你單打獨鬥，或是小團隊裡沒人顧平台，一隊 agent 就是剛好的份量。）它接著說，還在摸索的新專案也一樣，沒有可以重複的路，就先用手帶。同一篇也寫，Warp 自己的工程團隊目前只有 20% 到 30% 的 PR 走這條流水線。<span class="tick">廠商自報</span></p>
+<p class="mark">比較站得住的講法：動手的一條線、另一方來驗，是幾家公司各自走到的做法；檢查沒跟上會出事，設太多會變成 agent 之間的公文往返。這一頁除了兩份學術研究，都是公司自己說的。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 05 · 怎麼走到這裡 · 一頁講完</p><h2>四個階段裡，拆工作的換手了，驗收換了一半，負責的沒換過</h2>
+<p>為什麼現在大家在談「管一群」？因為寫程式的 AI 在兩年內換了四種用法。網路上有一種「四階」的說法，出自一則作者不明的業界貼文，不是標準分類。這裡借它的樣子，日期全部回各家官方頁對過，只問三件事：誰拆工作、誰驗收、誰負責。</p>
+<figure class="wide reveal"><p class="title">拆工作交給了 agent，驗收交了一半，負責的一直是人</p><div class="chart"><svg viewBox="0 0 640 272" role="img" aria-label="四個階段裡誰拆工作、誰驗收、誰負責：拆工作從人換成協調的 agent；驗收換了一半，agent 先驗、人最後看；負責的一直是人。" font-size="14"><title>四個階段裡誰拆工作、誰驗收、誰負責：拆工作從人換成協調的 agent；驗收換了一半，agent 先驗、人最後看；負責的一直是人。</title><text class="label" x="153.0" y="22" text-anchor="middle" style="font-weight:700">一、聊天</text><text class="label" x="291.0" y="22" text-anchor="middle" style="font-weight:700">二、終端機裡的 agent</text><text class="label" x="429.0" y="22" text-anchor="middle" style="font-weight:700">三、平行多個</text><text class="label" x="567.0" y="22" text-anchor="middle" style="font-weight:700">四、協調者拆工作</text><text class="axis" x="8" y="72" text-anchor="start">誰拆工作</text><rect x="86" y="36" width="134" height="60" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="153.0" y="72" text-anchor="middle">人</text><rect x="224" y="36" width="134" height="60" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><rect x="224" y="36" width="67.0" height="60" rx="3" style="fill:var(--accent-soft)"/><rect x="224" y="36" width="134" height="60" rx="3" style="fill:none;stroke:var(--rule-hard)"/><text class="label" x="291.0" y="63" text-anchor="middle">人給任務，</text><text class="label" x="291.0" y="83" text-anchor="middle">agent 拆步驟</text><rect x="362" y="36" width="134" height="60" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="429.0" y="63" text-anchor="middle">人，</text><text class="label" x="429.0" y="83" text-anchor="middle">一件一件派</text><rect x="500" y="36" width="134" height="60" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="567.0" y="72" text-anchor="middle">協調的 agent</text><text class="axis" x="8" y="140" text-anchor="start">誰驗收</text><rect x="86" y="104" width="134" height="60" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="153.0" y="140" text-anchor="middle">人，逐段看</text><rect x="224" y="104" width="134" height="60" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><rect x="224" y="104" width="67.0" height="60" rx="3" style="fill:var(--accent-soft)"/><rect x="224" y="104" width="134" height="60" rx="3" style="fill:none;stroke:var(--rule-hard)"/><text class="label" x="291.0" y="131" text-anchor="middle">人看結果，</text><text class="label" x="291.0" y="151" text-anchor="middle">測試幫忙</text><rect x="362" y="104" width="134" height="60" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="429.0" y="131" text-anchor="middle">人，</text><text class="label" x="429.0" y="151" text-anchor="middle">一份一份審</text><rect x="500" y="104" width="134" height="60" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><rect x="500" y="104" width="67.0" height="60" rx="3" style="fill:var(--accent-soft)"/><rect x="500" y="104" width="134" height="60" rx="3" style="fill:none;stroke:var(--rule-hard)"/><text class="label" x="567.0" y="131" text-anchor="middle">agent 先驗，</text><text class="label" x="567.0" y="151" text-anchor="middle">人最後看</text><text class="axis" x="8" y="208" text-anchor="start">誰負責</text><rect x="86" y="172" width="134" height="60" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="153.0" y="208" text-anchor="middle">人</text><rect x="224" y="172" width="134" height="60" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="291.0" y="208" text-anchor="middle">人</text><rect x="362" y="172" width="134" height="60" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="429.0" y="208" text-anchor="middle">人</text><rect x="500" y="172" width="134" height="60" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="567.0" y="208" text-anchor="middle">還是人</text><rect x="86" y="250" width="16" height="14" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="axis" x="108" y="262" text-anchor="start">人</text><rect x="140" y="250" width="16" height="14" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="axis" x="162" y="262" text-anchor="start">agent</text><rect x="216" y="250" width="8" height="14" style="fill:var(--accent-soft)"/><rect x="216" y="250" width="16" height="14" rx="3" style="fill:none;stroke:var(--rule-hard)"/><text class="axis" x="238" y="262" text-anchor="start">兩邊各一半</text></svg></div><figcaption>「誰負責」那一列是這一篇的歸納，沒有哪一份官方文件這樣寫。四階的分法來自一則作者不明的貼文。各階的代表產品和日期在下面的表裡。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>階段</th><th>代表產品與日期</th><th>誰拆工作</th><th>誰驗收</th><th>誰負責</th></tr></thead><tbody>
+<tr><td>一、聊天</td><td>一問一答，人複製貼上</td><td>人</td><td>人，逐段看</td><td>人</td></tr>
+<tr><td>二、終端機裡的 agent</td><td><a href="https://www.anthropic.com/news/claude-3-7-sonnet">Claude Code 研究預覽 2025-02-24</a>、<a href="https://www.anthropic.com/news/claude-4">正式開放 2025-05-22</a></td><td>人給任務，agent 拆步驟</td><td>人看結果，測試幫忙</td><td>人</td></tr>
+<tr><td>三、平行多個 agent</td><td>Cursor 背景 agent（<a href="https://cursor.com/changelog/0-50">2025-05-15 預覽</a>、<a href="https://cursor.com/changelog/1-0">06-04 正式</a>）；<a href="https://openai.com/index/introducing-codex">Codex 雲端 2025-05-16</a>；GitHub Copilot coding agent（<a href="https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/">2025-05-19 預覽</a>、<a href="https://github.blog/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/">09-25 正式</a>）</td><td>人，一件一件派</td><td>人，一份一份審</td><td>人</td></tr>
+<tr><td>四、協調者拆工作</td><td><a href="https://code.claude.com/docs/en/agent-teams">Claude Code agent teams 2026-02-05</a>（仍標實驗性、預設關閉）；<a href="https://openai.com/index/open-source-codex-orchestration-symphony">Symphony 2026-04-27</a>；<a href="https://claude.com/resources/articles/projects-redesigned">Claude Projects 改版 2026-09-17</a>（測試版）；<a href="https://antigravity.google/docs/swarm/">Antigravity /swarm 2026-11-10</a>（預覽）</td><td>協調的 agent</td><td>agent 先驗，人最後看</td><td>還是人</td></tr>
+</tbody></table></div></details></figure>
+<p>每一階是被什麼推上去的，可以各用一句話講（這是這一篇的判讀）：</p>
+<ul class="answer-list">
+<li><b>一到二</b>：模型會寫，但碰不到檔案。讓它自己讀檔、改檔、跑測試，人就不用複製貼上。</li>
+<li><b>二到三</b>：等一個 agent 做完太慢，搬到雲端同時跑好幾個。2025 年 5 月一個月內，Cursor、OpenAI、GitHub 都推出了這種用法。</li>
+<li><b>三到四</b>：人顧不來。頁 04 引過 OpenAI 的說法，瓶頸變成人的注意力。</li>
+</ul>
+<p>第四階的產品，查詢日都還掛著「實驗性」「測試版」或「預覽」。Claude Code 的 agent teams <a href="https://code.claude.com/docs/en/agent-teams">文件</a>寫它是實驗功能、預設關閉，而且會增加協調成本、明顯多花 token（計費單位）。<span class="tick">公司自己說的</span>Claude Projects 的改版<a href="https://claude.com/resources/articles/projects-redesigned">文章</a>寫，由 Claude 界定範圍、派工、協調平行的工作串、審成果、再組起來，一開始只開放給部分付費用戶。Antigravity 的 /swarm <a href="https://antigravity.google/docs/swarm/">文件</a>寫所有方案都能用，協調者通常每二到四個工人配一個驗證者。</p>
+<p>這幾個第四階產品有一個共同點：都把「驗」做成內建的一站。Claude Projects 寫協調者會審成果，/swarm 預設配驗證者。做產品的人把賭注放在檢查，不在頭銜。這是產品設計的方向，不是效果的證明。</p>
+<p>所謂第五階「agent 自己交付軟體」到了沒，頁 08 再看。</p>
+<p class="mark">比較站得住的講法：兩年內拆工作的人換成了 agent，驗收換了一半；負責的那一格沒有動過，所以人要管的東西集中到「驗」這一站。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 06 · 自家工廠 · 自己量自己</p><h2>我們自己只蓋了半條產線：燈每集都亮，最後一關是一個人的耳朵</h2>
+<p>這個節目和這一系列報告，都是 agent 做的，由一位製作人把關。所以這個問題我們自己也在答。下面是到 2026 年 12 月 22 日為止的數字。先講限制：量的人就是做的人，沒有對照組，標準一路在變，沒有外人查核。這些數字能說明「哪裡還靠人」，不能證明哪一種管法比較好。</p>
+<h3>做了多少</h3>
+<p>節目從 2026 年 11 月 4 日開始，48 天做了 90 集，成品約 14.9 小時，程式提交 635 次。節目的合併請求 203 個，全部合併，沒有一個被退回，從開出到合併的中位數是 1.6 分鐘。報告這邊 191 個，合併了 190 個。</p>
+<p>「幾乎全部合併」聽起來像品質很好，其實不是那個意思。一兩分鐘就併進去，代表合併請求在這裡只是一顆發佈按鈕。真正的檢查發生在按下去之前。</p>
+<h3>四個檢查站</h3>
+<figure class="wide reveal"><p class="title">四站裡，工具擋得住的是前兩站；第三站的燈每集都亮，第四站只有人</p><div class="chart"><svg viewBox="0 0 640 206" role="img" aria-label="這個節目上線前的四個檢查站：用詞由工具掃；唸錯字由工具先標、人再聽；前後聲音一致有警示燈但不停線，50 集每集都亮；口音和語氣只能靠製作人的耳朵。" font-size="14"><title>這個節目上線前的四個檢查站：用詞由工具掃；唸錯字由工具先標、人再聽；前後聲音一致有警示燈但不停線，50 集每集都亮；口音和語氣只能靠製作人的耳朵。</title><rect x="2" y="12" width="146" height="132" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="75.0" y="38" text-anchor="middle" style="font-weight:700">用詞、台灣用語</text><text class="axis" x="75.0" y="62" text-anchor="middle">工具掃</text><line x1="16" x2="134" y1="74" y2="74" style="stroke:var(--rule)"/><text class="label" x="75.0" y="98" text-anchor="middle">掃到就列出來改</text><line x1="149" x2="159" y1="78" y2="78" style="stroke:var(--ink-2);stroke-width:1.5"/><path d="M158,73 l7,5 l-7,5 z" style="fill:var(--ink-2)"/><rect x="166" y="12" width="146" height="132" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="239.0" y="38" text-anchor="middle" style="font-weight:700">唸錯字</text><text class="axis" x="239.0" y="62" text-anchor="middle">工具先標，人再聽</text><line x1="180" x2="298" y1="74" y2="74" style="stroke:var(--rule)"/><text class="label" x="239.0" y="98" text-anchor="middle">44／50 集在門檻內</text><line x1="313" x2="323" y1="78" y2="78" style="stroke:var(--ink-2);stroke-width:1.5"/><path d="M322,73 l7,5 l-7,5 z" style="fill:var(--ink-2)"/><rect x="330" y="12" width="146" height="132" rx="3" style="fill:var(--card);stroke:var(--accent);stroke-width:2.5"/><text class="label" x="403.0" y="38" text-anchor="middle" style="font-weight:700">前後聲音一致</text><text class="axis" x="403.0" y="62" text-anchor="middle">警示燈，不停線</text><line x1="344" x2="462" y1="74" y2="74" style="stroke:var(--rule)"/><text class="label" x="403.0" y="98" text-anchor="middle">50 集每集都亮，</text><text class="label" x="403.0" y="118" text-anchor="middle">照樣放行</text><line x1="477" x2="487" y1="78" y2="78" style="stroke:var(--ink-2);stroke-width:1.5"/><path d="M486,73 l7,5 l-7,5 z" style="fill:var(--ink-2)"/><rect x="494" y="12" width="146" height="132" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="567.0" y="38" text-anchor="middle" style="font-weight:700">口音、語氣</text><text class="axis" x="567.0" y="62" text-anchor="middle">製作人的耳朵</text><line x1="508" x2="626" y1="74" y2="74" style="stroke:var(--rule)"/><text class="label" x="567.0" y="98" text-anchor="middle">第一版就過的</text><text class="label" x="567.0" y="118" text-anchor="middle">只有 24%</text><text class="axis" x="2" y="174" text-anchor="start">粗框那一站：有燈，沒有人因為它亮而停下來。色塊那一站：沒有工具可以代替。</text><text class="axis" x="2" y="196" text-anchor="start">過了這四站才上線。</text></svg></div><figcaption>範圍：第 40 到 89 集，共 50 集；第一版通過率的範圍是第 49 到 89 集，共 41 集。自己量自己，沒有對照組。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>檢查站</th><th>誰擋</th><th>實況</th></tr></thead><tbody>
+<tr><td>稿子用詞、台灣用語</td><td>工具</td><td>掃到就列出來改</td></tr>
+<tr><td>唸錯字</td><td>兩套語音辨識各聽一次，工具先標，人再聽</td><td>50 集裡 44 集的平均錯字率在 3.5% 的門檻內；「兩套都聽錯的地方要 0 處」只有 6 集做到。辨識本身也會聽錯</td></tr>
+<tr><td>前後段聲音一致</td><td>工具標</td><td>50 集每一集都有段落被標；573 段標了 314 段（55%，自己算的），照樣放行。其中 276 次標的是段落接縫的音量，43 次是語速，16 次是音高</td></tr>
+<tr><td>口音、語氣、像不像人在講話</td><td>製作人的耳朵</td><td>製作的做法文件寫明：自動檢查都判斷不了口音</td></tr>
+</tbody></table></div></details></figure>
+<p>前兩站是對錯寫得出來的：用詞有清單，錯字有門檻。這兩站交給工具，大致擋得住。</p>
+<p>第三站是這一節最該坦白的地方。50 集，每一集都亮燈，沒有一集因此停下來。一盞每次都亮的燈，跟沒有燈一樣。它要嘛門檻訂錯了，要嘛該擋而沒擋。被標的多半是段落接縫的音量（276 次），所以門檻太嚴的可能性比較大；這是推論，沒有逐段回去聽過。頁 02 說「驗錯了」比「沒驗」還多，頁 04 說檢查站每加一個要問它擋下過什麼。這盞燈就是我們自己的例子：它一集也沒擋下過。</p>
+<p>第四站沒有工具。口音對不對、語氣像不像人在講話，目前只有製作人聽得出來。</p>
+<p>報告這邊的檢查站是：一個模型寫完初稿，另一個模型先看一遍、列出要改的地方，製作人最後看。62 份初稿的第一輪意見，全部是「改了才能用」，沒有一份直接通過。這個 62 比 0 有兩種讀法：初稿真的每一份都有問題，或是負責看的那一個模型從來不給滿分。現有的資料分不出來。</p>
+<h3>第一版就過的，四集裡一集</h3>
+<figure class="wide reveal"><p class="title">41 集裡，第一版試聽就過的 10 集，多數要到第二版</p><div class="chart"><svg viewBox="0 0 640 160" role="img" aria-label="41 集裡，試聽到第幾版才過：第 1 版 10 集，第 2 版 25 集，第 3 版 4 集，第 4 版和第 5 版各 1 集。" font-size="14"><title>41 集裡，試聽到第幾版才過：第 1 版 10 集，第 2 版 25 集，第 3 版 4 集，第 4 版和第 5 版各 1 集。</title><text class="label" x="110" y="25" text-anchor="end">第 1 版就過</text><path d="M120,10 h176.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-176.0 z" style="fill:var(--c1)"/><text class="axis" x="308" y="25" text-anchor="start">10 集</text><text class="label" x="110" y="55" text-anchor="end">第 2 版</text><path d="M120,40 h446.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-446.0 z" style="fill:var(--c1)"/><text class="axis" x="578" y="55" text-anchor="start">25 集</text><text class="label" x="110" y="85" text-anchor="end">第 3 版</text><path d="M120,70 h68.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-68.0 z" style="fill:var(--c1)"/><text class="axis" x="200" y="85" text-anchor="start">4 集</text><text class="label" x="110" y="115" text-anchor="end">第 4 版</text><path d="M120,100 h14.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-14.0 z" style="fill:var(--c1)"/><text class="axis" x="146" y="115" text-anchor="start">1 集</text><text class="label" x="110" y="145" text-anchor="end">第 5 版</text><path d="M120,130 h14.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-14.0 z" style="fill:var(--c1)"/><text class="axis" x="146" y="145" text-anchor="start">1 集</text><line x1="120" x2="120" y1="4" y2="154" style="stroke:var(--rule-hard)"/></svg></div><figcaption>範圍：第 49 到 89 集，共 41 集。算法是每一集試聽稿的最大版本號，假設最後一版就是通過的那一版。第一版通過率 24% 是 10 除以 41，自己算的。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>試聽到第幾版才過</th><th>集數</th></tr></thead><tbody>
+<tr><td>第 1 版</td><td>10</td></tr><tr><td>第 2 版</td><td>25</td></tr><tr><td>第 3 版</td><td>4</td></tr><tr><td>第 4 版</td><td>1</td></tr><tr><td>第 5 版</td><td>1</td></tr><tr><td>合計</td><td>41</td></tr>
+</tbody></table></div></details></figure>
+<p>每一集的稿子、錄音、自動檢查都跑完之後，製作人聽第一版。聽完就放行的是 10 集，24%。25 集要改一輪，6 集要改兩輪以上。也就是說，前面三站都過了的東西，四次裡有三次在第四站被擋下來。</p>
+<p>報告也類似：63 個題目裡，83% 至少改過一版，中位數是 2 版，最多的一題改到第 8 版。</p>
+<h3>機器挑的錄音，被改掉的越來越多；但流程換過</h3>
+<p>每一段旁白會生成好幾個版本，由工具挑一個。挑完之後，有些會被換掉。照「做久了機器會越挑越準」的直覺，被換掉的比例應該往下走。</p>
+<figure class="wide reveal"><p class="title">被改掉的比例從 7% 到 79%，但中間換過挑選流程，不能讀成機器變差</p><div class="chart"><svg viewBox="0 0 640 256" role="img" aria-label="自動挑選的錄音後來被改掉的比例，分五批：7%、39%、54%、45%、79%。第 57 集起換了挑選流程，前後不能直接比。" font-size="14"><title>自動挑選的錄音後來被改掉的比例，分五批：7%、39%、54%、45%、79%。第 57 集起換了挑選流程，前後不能直接比。</title><line class="grid" x1="44" x2="632" y1="200.0" y2="200.0"/><text class="axis" x="38" y="205.0" text-anchor="end">0%</text><line class="grid" x1="44" x2="632" y1="115.0" y2="115.0"/><text class="axis" x="38" y="120.0" text-anchor="end">50%</text><line class="grid" x1="44" x2="632" y1="30.0" y2="30.0"/><text class="axis" x="38" y="35.0" text-anchor="end">100%</text><path d="M80,200 v-7.9 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v7.9 z" style="fill:var(--c1)"/><text class="axis" x="92" y="181.1" text-anchor="middle">7%</text><text class="axis" x="92" y="220" text-anchor="middle">第 1–20 集</text><path d="M192,200 v-62.3 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v62.3 z" style="fill:var(--c1)"/><text class="axis" x="204" y="126.69999999999999" text-anchor="middle">39%</text><text class="axis" x="204" y="220" text-anchor="middle">21–40</text><path d="M304,200 v-87.8 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v87.8 z" style="fill:var(--c1)"/><text class="axis" x="316" y="101.2" text-anchor="middle">54%</text><text class="axis" x="316" y="220" text-anchor="middle">41–56</text><path d="M416,200 v-72.5 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v72.5 z" style="fill:var(--c1)"/><text class="axis" x="428" y="116.5" text-anchor="middle">45%</text><text class="axis" x="428" y="220" text-anchor="middle">57–75</text><path d="M528,200 v-130.3 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v130.3 z" style="fill:var(--c1)"/><text class="axis" x="540" y="58.69999999999999" text-anchor="middle">79%</text><text class="axis" x="540" y="220" text-anchor="middle">76–89</text><line x1="372" x2="372" y1="16" y2="200" style="stroke:var(--accent);stroke-width:1.5"/><text class="label" x="380" y="28" text-anchor="start">第 57 集起換了挑選流程</text><text class="axis" x="44" y="246" text-anchor="start">左右兩邊的流程不同，不能直接比高低。早期的修改也沒有好好標記。</text></svg></div><figcaption>單位：該批集數裡，自動挑選的錄音後來被換掉的段落比例。第 57 集起，流程改成「工具先選、製作人挑戰」，改動變成流程的一部分。最近一批 156 段被改的裡面，有註明是製作人親自改的 66 段（42%，自己算的）；早期沒有好好標記，不能說早期沒人改。全部 1,027 段裡被改掉 433 段。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>集數</th><th>被改掉的比例</th><th>每集生成的錄音次數</th><th>備註</th></tr></thead><tbody>
+<tr><td>第 1–20 集</td><td>7%</td><td>37</td><td>早期標記不全</td></tr>
+<tr><td>第 21–40 集</td><td>39%</td><td>46</td><td></td></tr>
+<tr><td>第 41–56 集</td><td>54%</td><td>57</td><td></td></tr>
+<tr><td>第 57–75 集</td><td>45%</td><td>39</td><td>換了挑選流程</td></tr>
+<tr><td>第 76–89 集</td><td>79%</td><td>59</td><td>156 段被改，66 段註明製作人親自改</td></tr>
+</tbody></table></div></details></figure>
+<p>數字是往上走的，從 7% 到 79%。但這張圖不能讀成「機器越挑越差」，原因有三個，而且三個混在一起分不開。第一，第 57 集起換了挑選流程，工具先選、製作人再挑戰，改動本來就是新流程的一步。第二，製作人的標準在變嚴，做法文件引用了 36 個不同集數學到的教訓，改過 45 次。第三，集數變長，每集生成的錄音從 37 次變成 59 次。早期那個 7% 還有一個問題：當時沒有好好標記誰改了什麼，實際被改的可能更多。</p>
+<p>這張圖站得住的讀法只有一個：做到第 89 集，機器挑的結果仍然大量被人改。「標準寫出來之後就可以放手」這件事，在聲音上還沒有發生。</p>
+<h3>量得到的成本，和量不到的</h3>
+<figure class="wide reveal"><p class="title">每集語音費從 0.90 美元降到 0.48，中間有一次因為重錄漲到 1.77</p><div class="chart"><svg viewBox="0 0 640 238" role="img" aria-label="每集語音等費用的估算，美元：0.90、重錄變多時 1.77、換較便宜的模型後 0.82 再到 0.65、改整批送後 0.57，最低 0.48。" font-size="14"><title>每集語音等費用的估算，美元：0.90、重錄變多時 1.77、換較便宜的模型後 0.82 再到 0.65、改整批送後 0.57，最低 0.48。</title><line class="grid" x1="44" x2="632" y1="190.0" y2="190.0"/><text class="axis" x="38" y="195.0" text-anchor="end">0</text><line class="grid" x1="44" x2="632" y1="107.0" y2="107.0"/><text class="axis" x="38" y="112.0" text-anchor="end">1</text><line class="grid" x1="44" x2="632" y1="24.0" y2="24.0"/><text class="axis" x="38" y="29.0" text-anchor="end">2</text><path d="M72,190 v-70.7 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v70.7 z" style="fill:var(--c1)"/><text class="axis" x="84" y="108.3" text-anchor="middle">0.90</text><text class="axis" x="84" y="210" text-anchor="middle">第 52、</text><text class="axis" x="84" y="228" text-anchor="middle">53 集</text><path d="M168,190 v-142.9 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v142.9 z" style="fill:var(--c2)"/><text class="axis" x="180" y="36.09" text-anchor="middle">1.77</text><text class="axis" x="180" y="210" text-anchor="middle">第 54、55 集</text><text class="axis" x="180" y="228" text-anchor="middle">重錄變多</text><path d="M264,190 v-64.1 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v64.1 z" style="fill:var(--c1)"/><text class="axis" x="276" y="114.94" text-anchor="middle">0.82</text><text class="axis" x="276" y="210" text-anchor="middle">換較便宜</text><text class="axis" x="276" y="228" text-anchor="middle">的模型</text><path d="M360,190 v-50.0 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v50.0 z" style="fill:var(--c1)"/><text class="axis" x="372" y="129.05" text-anchor="middle">0.65</text><text class="axis" x="372" y="210" text-anchor="middle">同上，</text><text class="axis" x="372" y="228" text-anchor="middle">再降</text><path d="M456,190 v-43.3 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v43.3 z" style="fill:var(--c1)"/><text class="axis" x="468" y="135.69" text-anchor="middle">0.57</text><text class="axis" x="468" y="210" text-anchor="middle">改整批送</text><text class="axis" x="468" y="228" text-anchor="middle">（半價）</text><path d="M552,190 v-35.8 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v35.8 z" style="fill:var(--c1)"/><text class="axis" x="564" y="143.16" text-anchor="middle">0.48</text><text class="axis" x="564" y="210" text-anchor="middle">最低的</text><text class="axis" x="564" y="228" text-anchor="middle">一集</text></svg></div><figcaption>單位：美元，每集的語音生成等費用，是估算值；整批送半價那一項對過帳單。不含 Claude 的訂閱費，也不含製作人的時間。來源：這個節目公開的成本紀錄。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>做法</th><th>每集（美元）</th></tr></thead><tbody>
+<tr><td>第 52、53 集</td><td>0.90</td></tr><tr><td>第 54、55 集，重錄變多</td><td>1.77</td></tr><tr><td>換較便宜的模型</td><td>0.82</td></tr><tr><td>同上，再降</td><td>0.65</td></tr><tr><td>改整批送（半價）</td><td>0.57</td></tr><tr><td>最低的一集</td><td>0.48</td></tr>
+</tbody></table></div></details></figure>
+<p>單價可以靠換模型、改送法一路往下壓。但第 54、55 集重錄一多，成本就變成前兩集的將近兩倍（1.77 對 0.90，自己算的）。在這一次，省下來的是工序的單價，賠回去的是重做。</p>
+<p>量不到的有兩項，而且都比語音費大。報告這邊改用訂閱之後，每一題花多少就看不到了。製作人花了多少時間，從來沒有人記；只能推論至少把 14.9 小時的成品聽過一遍，加上重聽的版本只會更多。整條線上最貴的一項沒有量，這是離「產線」最遠的地方。</p>
+<h3>拿賣工廠的人出的四題考自己</h3>
+<p>頁 04 提過的 Warp 在同一篇<a href="https://www.warp.dev/blog/software-factories-vs-agent-teams-explained">文章</a>列了四個問題，答「有」的算一分：零到一分是一隊 agent，二到三分是蓋了一部分的工廠，四分才是工廠。這是一家廠商訂的標準，分數是我們自己打的。</p>
+<div class="table-scroll"><table class="register"><thead><tr><th>Warp 的問題</th><th>我們的答案</th><th>依據</th></tr></thead><tbody>
+<tr><td>成本：說得出最近十件工作各花多少錢、多少檢查時間嗎</td><td>一半</td><td>語音費算得出；檢查花的時間和訂閱沒算</td></tr>
+<tr><td>傳播：有人找到更好的做法，隔天大家都會照做嗎</td><td>有</td><td>做法文件改一次，下一集就照新的</td></tr>
+<tr><td>回復：agent 的做法改壞了，能像退版一樣退回去嗎</td><td>有</td><td>每次改動都有版本紀錄</td></tr>
+<tr><td>比較：能拿同一批工作比兩種做法，得到站得住的答案嗎</td><td>一半</td><td>做過同稿對照和盲聽，但樣本小，第二次盲聽的方向跟第一次相反</td></tr>
+</tbody></table></div>
+<p>兩題有、兩題一半，落在「蓋了一部分」那一格。工具是一塊一塊分開的，可是每一集、每一篇仍然由一個 agent 從頭跑到尾，靠同一個人收尾。稱它半條產線，比較接近實情。</p>
+<p class="mark">比較站得住的講法：對錯寫得出來的兩站，工具擋得住；每集都亮的那盞燈一集也沒擋下過；語氣這一站，做了 90 集還是一個人的耳朵。這些是自己量自己的數字，沒有對照組。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 07 · 製造業走過的路 · 只當對照</p><h2>工廠的順序是先用手做到會，再寫成標準；「師傅制是開倒車」剛好講反了</h2>
+<p>網路上有一種說法：agent 不是新員工，是一條新產線；還在一對一帶的是師傅制，是開倒車。產線這個比喻有一段查得到的歷史，可以拿來對。先講用途：這一頁只當對照，不當證明。工廠管的是人和機器，agent 兩者都不是。</p>
+<h3>「系統優先」的原句還有下半段</h3>
+<p>科學管理的代表人物 Taylor 在 1911 年的<a href="https://www.gutenberg.org/ebooks/6435">《科學管理原理》</a>寫了一句常被引用的話：</p>
+<blockquote class="en">"In the past the man has been first; in the future the system must be first. This in no sense, however, implies that great men are not needed. On the contrary, the first object of any good system must be that of developing first-class men"</blockquote>
+<p>（過去人優先，以後系統必須優先。但這絕不表示不需要能人。相反地，任何好系統的首要目標，都必須是培養一流的人。）被引用的通常只有第一句。</p>
+<h3>福特的裝配線有兩本帳</h3>
+<figure class="wide reveal"><p class="title">一輛車從 12.5 小時縮到 93 分鐘，同一年員工流動率 380%</p><div class="chart"><svg viewBox="0 0 640 234" role="img" aria-label="福特裝配線的兩本帳：一輛 T 型車從 12.5 小時縮到每 93 分鐘一輛；同一時間員工流動率 380%，要多 100 個工人得雇 963 人，隔年日薪從 2.34 美元加到 5 美元。" font-size="14"><title>福特裝配線的兩本帳：一輛 T 型車從 12.5 小時縮到每 93 分鐘一輛；同一時間員工流動率 380%，要多 100 個工人得雇 963 人，隔年日薪從 2.34 美元加到 5 美元。</title><text class="label" x="140" y="27" text-anchor="end">原本的做法</text><path d="M150,12 h386.0 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-386.0 z" style="fill:var(--c1)"/><text class="axis" x="548.0" y="27" text-anchor="start">12.5 小時</text><text class="label" x="140" y="61" text-anchor="end">1914 年初</text><path d="M150,46 h44.4 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-44.4 z" style="fill:var(--c1)"/><text class="axis" x="206.36" y="61" text-anchor="start">93 分鐘</text><line x1="150" x2="150" y1="6" y2="72" style="stroke:var(--rule-hard)"/><line x1="10" x2="630" y1="92" y2="92" style="stroke:var(--rule)"/><text class="axis" x="10" y="116" text-anchor="start">同一時間的另一本帳</text><rect x="10" y="128" width="200" height="96" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="24" y="160" text-anchor="start" style="font-weight:700;font-size:19px">380%</text><text class="axis" x="24" y="186" text-anchor="start">1913 年底的</text><text class="axis" x="24" y="206" text-anchor="start">員工流動率</text><rect x="220" y="128" width="200" height="96" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="234" y="160" text-anchor="start" style="font-weight:700;font-size:19px">963 人</text><text class="axis" x="234" y="186" text-anchor="start">要多 100 個工人，</text><text class="axis" x="234" y="206" text-anchor="start">得雇這麼多</text><rect x="430" y="128" width="200" height="96" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="444" y="160" text-anchor="start" style="font-weight:700;font-size:19px">2.34 → 5 美元</text><text class="axis" x="444" y="186" text-anchor="start">隔年 1 月的日薪，</text><text class="axis" x="444" y="206" text-anchor="start">工時九小時減為八</text></svg></div><figcaption>上半：組一輛 T 型車的時間，原本的固定式組裝對 1914 年初的移動式裝配線，約快 8 倍（750 分鐘除以 93 分鐘，自己算的）。下半：換算成時薪是 0.26 美元到 0.625 美元，約 2.4 倍，自己算的。來源：亨利福特博物館，<a href="https://askus.thehenryford.org/K12/faq/433848">裝配線說明</a>、<a href="https://www.thehenryford.org/collections/explore/artifact/35765">館藏說明</a>。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>項目</th><th>數值</th><th>期間</th></tr></thead><tbody>
+<tr><td>組一輛 T 型車</td><td>12.5 小時 → 每 93 分鐘一輛</td><td>1913 到 1914 年初</td></tr>
+<tr><td>員工流動率</td><td>380%</td><td>1913 年底</td></tr>
+<tr><td>要多 100 個工人，得雇的人數</td><td>963 人</td><td>同上</td></tr>
+<tr><td>日薪</td><td>九小時 2.34 美元 → 八小時 5 美元</td><td>1914 年 1 月</td></tr>
+</tbody></table></div></details></figure>
+<p>博物館的說明寫，工人不喜歡新的做法，用換工作來表達。福特用加薪把人留下來。</p>
+<h3>豐田：先用手做到透徹，再交給機器</h3>
+<p>豐田生產方式的兩根支柱之一叫「自働化」：機器發現異常就自己停下來，工人也能把整條線停掉。<a href="https://global.toyota/en/company/vision-and-philosophy/production-system/">豐田官網</a>對順序講得很明白：</p>
+<blockquote class="en">"rather than starting with a machine from the beginning, you must first try doing it thoroughly by hand, implement kaizen"</blockquote>
+<p>（不是一開始就上機器，要先用手徹底做過、做改善。）同一頁還有一句：</p>
+<blockquote class="en">"Only humans can implement kaizen for the sake of evolution."</blockquote>
+<p>（只有人能為了進步去做改善。）<span class="tick">公司自己說的</span></p>
+<p>同一頁也寫了警示燈該怎麼用：設備停下來的時候燈才亮，人只在異常的時候過去處理。我們那盞每集都亮的燈（頁 06），照這個標準不算警示燈。</p>
+<p>所以在產線的發明者那裡，師傅的手藝是產線的來源，不是產線的對立面。先有人做得出好東西，才寫得出標準；有了標準，才交給機器；機器異常要會停。「師傅制是開倒車」把順序講反了。</p>
+<h3>產線比較好的證據，本身有爭議</h3>
+<p>1989 年的國際比較裡，組一輛車的工時是：日本廠 16.8 小時，北美的美國廠 24.9 小時，歐洲廠 35.3 小時，日本最好的廠 13.2 小時（<a href="https://faculty.wharton.upenn.edu/wp-content/uploads/2012/05/MacDuffiePil_LeanWork_Chap9.pdf">MacDuffie 與 Pil</a>）。這是精實生產最常被引用的成績。</p>
+<p>另一組對照是兩座廠：用豐田方式、高度標準化的 NUMMI，每車約 21 小時；瑞典富豪讓小組自主組整輛車的 Uddevalla，約 40 小時。這個比較引來學者 Berggren 的<a href="https://sloanreview.mit.edu/article/pointcounterpoint-nummi-vs-uddevalla/">反駁</a>：兩座廠的車款設計、零件品質、產能利用率都不同，Uddevalla 當時只開到單班產能的一半左右，還在學習曲線的前段；而且豐田在日本的生產力進步，主要來自主管、領班和工程師組成的專職改善小組，不是一般工人的提案。</p>
+<h3>哪裡對得上，哪裡對不上</h3>
+<div class="cols">
+<div><h3>對得上的</h3><ul class="answer-list">
+<li><b>順序。</b>先用手做到會，再寫成標準，再交給機器。我們的第四站還停在第一步。</li>
+<li><b>異常要會停。</b>豐田的線會停；我們那盞燈亮了不停（頁 06）。</li>
+<li><b>速度的另一本帳。</b>福特快了 8 倍，同時付出流動率；頁 04 的資料是量變多、事故也變多。</li>
+</ul></div>
+<div><h3>對不上的（都是推論）</h3><ul class="answer-list">
+<li><b>agent 不會離職。</b>福特為流動率付的代價，這邊不存在。</li>
+<li><b>agent 幾個月就變強一次。</b>工序寫得越死，越快過時。OpenAI 放棄固定工序就是這個理由（頁 04）。</li>
+<li><b>產線靠重複。</b>軟體和節目每一件都不一樣。</li>
+<li><b>沖床每次出來一樣，agent 每次不一樣。</b>所以抽檢要更密。</li>
+<li><b>agent 自己會長出官僚。</b>61,435 次請求許可（頁 04），工廠的機器不會這樣。</li>
+</ul></div>
+</div>
+<p class="mark">比較站得住的講法：產線的老規矩是手藝在前、標準在後、異常要停。這三條借得過來；「照產線管就會比較好」借不過來，連工廠自己的證據都有爭議。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 08 · 自己交付到了沒 · 只到低風險那一塊</p><h2>agent 自己做完、自己放行，只在出錯代價小又測得出對錯的地方成立</h2>
+<p>四階之後，有人說下一階是「agent 自己交付軟體」，人完全退出。答案是：低風險、對錯測得出來的那一塊到了；整體沒有。</p>
+<h3>公開專案：多數 agent 送的東西沒有人看過</h3>
+<p>波蘭哥白尼大學的研究者用一個公開資料集，看 GitHub 上熱門專案裡 agent 送出的 33,596 個合併請求，有沒有人審。</p>
+<figure class="wide reveal"><p class="title">agent 送出的合併請求，有人參與審查的不到六分之一</p><div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>沒有任何審查紀錄</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>只有 agent 審過</span><span class="key"><span class="swatch" style="background:var(--c3)"></span>有人參與</span><span class="key"><span class="swatch" style="background:var(--c4)"></span>同一批專案裡被審過的比例</span></div><div class="chart"><svg viewBox="0 0 640 198" role="img" aria-label="公開專案裡 33,596 個 agent 送出的合併請求：61.4% 沒有任何審查紀錄，22.7% 只有 agent 審過，15.9% 有人參與。只看同一批專案，agent 送的有 71.1% 被審過，人送的是 65.5%。" font-size="14"><title>公開專案裡 33,596 個 agent 送出的合併請求：61.4% 沒有任何審查紀錄，22.7% 只有 agent 審過，15.9% 有人參與。只看同一批專案，agent 送的有 71.1% 被審過，人送的是 65.5%。</title><text class="label" x="10" y="20" text-anchor="start">33,596 個 agent 送出的合併請求</text><rect x="10.0" y="34" width="378.7" height="24" rx="2" style="fill:var(--c1)"/><text class="axis" x="200.34" y="78" text-anchor="middle">61.4%</text><rect x="390.7" y="34" width="138.7" height="24" rx="2" style="fill:var(--c2)"/><text class="axis" x="461.05" y="78" text-anchor="middle">22.7%</text><rect x="531.4" y="34" width="96.6" height="24" rx="2" style="fill:var(--c3)"/><text class="axis" x="580.71" y="78" text-anchor="middle">15.9%</text><line x1="10" x2="630" y1="96" y2="96" style="stroke:var(--rule)"/><text class="label" x="10" y="120" text-anchor="start">只看 agent 和人都有送件的同一批專案：有被審過的比例</text><text class="label" x="140" y="151" text-anchor="end">agent 送的</text><path d="M150,136 h323.1 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-323.1 z" style="fill:var(--c4)"/><text class="axis" x="485.05999999999995" y="151" text-anchor="start">71.1%</text><text class="label" x="140" y="183" text-anchor="end">人送的</text><path d="M150,168 h297.3 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-297.3 z" style="fill:var(--c4)"/><text class="axis" x="459.29999999999995" y="183" text-anchor="start">65.5%</text></svg></div><figcaption>上半：熱門專案裡 agent 送出的 33,596 個合併請求。「只有 agent 審過」22.7% 是 7,625 除以 33,596，自己算的。下半：只看 agent 和人都有送件的專案，agent 9,616 件、人 5,574 件。來源：<a href="https://arxiv.org/abs/2605.02273">Duma 等，arXiv 2605.02273</a>，已被 EASE 2026 接受。</figcaption>
+<details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>項目</th><th>件數</th><th>比例</th></tr></thead><tbody>
+<tr><td>agent 送的，沒有任何審查紀錄</td><td>20,621</td><td class="nowrap">61.4%</td></tr>
+<tr><td>agent 送的，只有 agent 審過</td><td>7,625</td><td class="nowrap">22.7%</td></tr>
+<tr><td>agent 送的，有人參與</td><td>5,350</td><td class="nowrap">15.9%</td></tr>
+<tr><td>同一批專案：agent 送的有被審過</td><td>6,835／9,616</td><td class="nowrap">71.1%</td></tr>
+<tr><td>同一批專案：人送的有被審過</td><td>3,650／5,574</td><td class="nowrap">65.5%</td></tr>
+</tbody></table></div></details></figure>
+<p>六成沒有任何審查紀錄，另外兩成多只有 agent 審過。有人參與的是 15.9%。</p>
+<p>但同一份研究有一個要一起看的數字。只比 agent 和人都有送件的那些專案，agent 送的有 71.1% 被審過，人送的是 65.5%。所以「沒人審」有一大部分是那些專案本來就不審，不全是 agent 帶來的。</p>
+<h3>合併了，不等於做到了</h3>
+<p>另一份 2026 年 9 月的<a href="https://arxiv.org/abs/2609.37985">預印本</a>（還沒經過同儕審查）看的是 agent 修「程式跑太慢」這類問題的合併請求。有一種情況特別快：操作 agent 的人自己按下合併。這種有 306 個，其中 209 個在一小時內併進去（68%，自己算的），而這 209 個裡 97% 沒有任何人留下文字。</p>
+<p>研究者重新跑了 30 個已經合併的修正，看它們有沒有真的變快。18 個達到自己宣稱的效果，3 個不足，9 個沒有明顯改善或反而變慢。也就是合併進去的東西，十個裡有四個沒做到它說的事。樣本只有 30 個，但方向跟頁 02 那個過了編譯卻不能下的棋一樣：有過關的紀錄，不等於有人對過結果。</p>
+<h3>放行看的是工作的種類</h3>
+<p>一份 2026 年在軟體資料探勘會議（MSR）發表的<a href="https://pcanelas.com/assets/poster/2026-poster-lgtm.pdf">海報</a>看了約 33,000 個 agent 合併請求、2,800 個專案。這一篇只讀到海報，沒有讀到論文全文。海報寫，自動合併是兩極的：一個專案不是全部自動併，就是全部不自動併。差別在工作的種類：</p>
+<blockquote class="en">"tests and CI reach 100% auto-merge in over half of repos, while features reach only 29%"</blockquote>
+<p>（測試和持續整合這兩類，過半的專案是全部自動合併；新功能只有 29%。）「過半」的精確數字在論文裡，這裡不猜。</p>
+<h3>公司自己說的：有的交給 agent，有的還是人看</h3>
+<div class="table-scroll"><table class="register"><thead><tr><th>公司</th><th>說了什麼</th><th>人還看不看</th><th>等級</th></tr></thead><tbody>
+<tr><td>Vercel</td><td>最大的程式庫每週四百多個 PR，58% 由 agent 審過就合併；平均合併時間從 29 小時降到 10.9 小時；671 個低風險 PR 沒有一個被退回</td><td>先分風險。登入、付款、基礎設施仍由人審</td><td><a href="https://codezine.jp/news/detail/23896">媒體報導</a>（CodeZine，2026 年 4 月）。Vercel 官方文章這次沒有打開</td></tr>
+<tr><td>Stripe</td><td>每週合併超過一千個完全由 agent 寫的 PR</td><td>全部有人審</td><td><a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">公司自己說的</a>，2026-02-09</td></tr>
+<tr><td>Anthropic</td><td>每天合併的程式變更，2026 年 5 月約 2,500 次，9 月超過 30,000 次（約 12 倍，自己算的）</td><td>文章只講了自家版本控制系統這一個專案：每個變更仍有人看，但看的是「想做什麼」，不是逐行讀</td><td><a href="https://www.anthropic.com/engineering/redesigning-source-control">公司自己說的</a></td></tr>
+<tr><td>Warp</td><td>自家工程團隊 20% 到 30% 的 PR 走自動化的流水線</td><td>其餘七到八成不走</td><td><a href="https://www.warp.dev/blog/software-factories-vs-agent-teams-explained">公司自己說的</a>，2026-12-08</td></tr>
+</tbody></table></div>
+<p>Vercel 和 Stripe 的做法不同，一家讓 agent 放行低風險的，一家全部留人，但兩家都先回答了「這一件做錯代價多大」。這是頁 00 那張四格圖的橫軸和縱軸。工廠也有同一條老規矩：攸關安全的零件全檢，一般零件抽檢。</p>
+<p class="mark">比較站得住的講法：測試、格式、文件這類出錯代價小的工作，已經有專案和公司讓 agent 自己放行；新功能、登入、付款還是人看。而且「合併了」不等於「做到了」，重跑 30 個只有 18 個達標。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 09 · 台灣 · 沒有直接量測</p><h2>台灣有一個掛「AI 軟體工廠」的案例，公開的只有省多少人，沒有退件率</h2>
+<h3>和潤：20 個專責 agent，6 道關卡</h3>
+<p>做汽車金融的和潤企業在 2026 年 10 月得了一個數位轉型獎，<a href="https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?SN=6336604001">時報新聞</a>的報導寫，它部署 20 個專責的 AI 代理，自稱「AI 軟體工廠」。舉的例子是一套內部任務管理系統：過去同等規模的專案約投入 500 人天以上，這次開發人力減少約九成。報導也寫，流程中設了 6 道自動檢查關卡、400 多項檢核，所有開發和測試都在公司內部的封閉環境裡跑。<span class="tick">媒體報導</span>這是公司自己的說法，只有一套內部系統，沒有第三方驗證。</p>
+<p>拿這一篇的三個詞去看：「20 個專責 agent」講的是分工，「6 道關卡、400 多項檢核」講的是檢查站。公開的數字只有省了多少人力。這 6 道關卡擋下過多少東西、擋錯過多少，報導沒有寫。照頁 06 我們自己的經驗，這才是判斷檢查站有沒有用的數字。</p>
+<h3>調查：有採用率，沒有「一個人管幾個」</h3>
+<p><a href="https://www.ithome.com.tw/news/175863">iThome 的 2026 年 CIO 大調查</a>寫，台灣企業採用「代理式 AI」的比例從前一年的 17% 升到 32%；另外有 32% 的大型企業要用 AI 增強軟體工程。這是採用率，沒有分是用一個 agent 還是一群，也沒有問怎麼管。</p>
+<p>另有<a href="https://www.gvm.com.tw/article/133316">遠見</a>的報導提到和碩每天約 1,800 名員工使用 AI 工具、AI 代理進到製造現場。<span class="tick open">未核實</span>這篇文章這次沒有打開，數字只放在附錄，不拿來推論。</p>
+<p>台灣團隊一個人同時管幾個 agent、用到頁 05 的哪一階，沒有找到調查。找過 iThome、JetBrains 的 2026 開發者調查（有中日韓合併的數字，沒有台灣）、遠見和 TWNIC。只能推論：企業這邊大多還在第二、三階。依據只有「代理式 AI 採用率三成」這一個數字，很弱。</p>
+<h3>能不能用</h3>
+<p>Antigravity 的 /swarm 文件寫所有方案都能用，網站介面有繁體中文。Claude Projects 的改版一開始只給部分 Pro 和 Max 用戶。台灣的帳號實際上看不看得到這些功能，這次沒有登入測試。</p>
+<p class="mark">比較站得住的講法：台灣有企業公開說自己設了關卡，但沒有人公開關卡擋下了什麼；「一個人管幾個 agent」沒有任何調查。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 10 · 大家怎麼說</p><h2>四句流行說法，逐句對數字</h2>
+<p>這一節的出處是社群貼文、轉貼的文章和影片，只用來呈現流行說法，不當事實依據。</p>
+<h3>「AI agent 不是新員工，是一條新產線；師傅制是開倒車」</h3>
+<p>出處：2026 年 11 月一篇被轉貼的中文文章，作者不明。對的一半：把力氣放在流程和檢查，比放在頭銜有根據（頁 01 到頁 03）。不對的一半有兩處。第一，豐田的順序是先用手做到透徹再上機器，師傅的手藝是產線的前一步，不是倒退（頁 07）。第二，做得最大的公司之一試過把 agent 當固定工序，後來改回給目標（頁 04）。</p>
+<h3>「四階之後，下一階是 agent 自己交付軟體」</h3>
+<p>出處：2026 年 11 月的業界貼文，作者不明。產品日期大致排得出這四階（頁 05）。但「自己交付」目前的第三方資料只支持一小塊：測試、持續整合這類工作，過半的專案全部自動合併；新功能只有 29%（頁 08）。而且合併了不等於做到了。</p>
+<h3>「流程是先做一、再做二、再做三；角色是『你是設計工程師』」</h3>
+<p>出處：開發者 Theo 2026 年 12 月 19 日的 <a href="https://www.youtube.com/watch?v=XR8DKGE-fMM">YouTube 影片</a>。影片有贊助商，也推他自己的產品。他的原話是：</p>
+<blockquote class="en">"A workflow is do one, then two, then three. A role is you are the design engineer."</blockquote>
+<p>他說後者是讓你覺得自己比實際重要的好方法。頭銜那一半，跟頁 01 的研究方向一致。他另外說適合派一群 agent 的工作不到十分之一，那是他個人的經驗，沒有數據。他自己怎麼蓋驗證流程，<a href="https://imitator.ai-apps.work/r/ai-10x-work-not-faster">系列第一部下篇</a>頁 08 寫過。要補一句：他把流程講成「先一、再二、再三」，而 OpenAI 的經驗是這種寫死的順序效果不好。兩個人都反對頭銜，對流程該多硬看法不同。</p>
+<h3>「一個人管 23 個 agent，抵十個人」</h3>
+<p>出處：2026 年 12 月的 Instagram 貼文。這句話另一篇報告〈<a href="https://imitator.ai-apps.work/r/one-for-ten-agents-fill-gaps">一人抵十人</a>〉查過，這裡不重複。跟這一篇有關的只有一點：OpenAI 自己觀察到的數字是多數人順手管三到五個工作階段（頁 04）。要管到 23 個，靠的不會是人一個一個盯，只能是檢查站。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 11 · 兩邊的證據</p><h2>說「該管檢查」的，和說「沒那麼簡單」的</h2>
+<div class="cols">
+<div><h3>支持把力氣放在檢查</h3><ul class="answer-list">
+<li><b>頭銜沒測到幫助。</b>162 種角色、2,410 題事實題、四個模型家族（Zheng 等，同儕審查過）。</li>
+<li><b>失敗不在角色。</b>1,642 份紀錄裡，不守角色占 1.5%；驗收相關占 23.5%（MAST）。</li>
+<li><b>有進步的都動了驗證。</b>MAST 四組介入實驗裡，每一種有效的改法都包含加強驗證。</li>
+<li><b>集中把關的架構，錯誤傳得比較少。</b>4.4 倍對 17.2 倍（Kim 等，《Nature Machine Intelligence》）。</li>
+<li><b>幾家公司各自走到同一個做法。</b>Cognition 讓另一個 agent 審；Antigravity 和 Claude Projects 把驗證做成內建的一站。都是公司自己說的。</li>
+<li><b>量上去、檢查沒跟上，事故跟著上去。</b>DORA 的調查和 Faros 的客戶資料。相關，不是因果。</li>
+</ul></div>
+<div><h3>反對，或要打折</h3><ul class="answer-list">
+<li><b>沒有直接對照。</b>沒有任何實驗把人設和檢查分開比。上面每一條都是旁證。</li>
+<li><b>改流程不一定贏。</b>MAST 的數學題兩組，改提示都比改流程好；GPT-4 那組改流程跟原本分不出差別。</li>
+<li><b>工序寫死行不通。</b>OpenAI 做 Symphony 時試過，後來改成給目標。來自做得最大的公司之一，是份量最重的一條。</li>
+<li><b>檢查會長成官僚。</b>一天請求許可 61,435 次。我們自己每集都亮的燈是小號的版本。</li>
+<li><b>檢查站會驗錯。</b>MAST 裡「驗錯了」比「沒驗」多；重跑 30 個已合併的修正只有 18 個達標。</li>
+<li><b>頭銜的研究範圍窄。</b>只測事實題和 2023 到 2024 年的模型。寫作、設計沒有人測。</li>
+<li><b>我們自己的數字會偏。</b>沒有對照組，標準一直在變，量的人就是做的人。</li>
+<li><b>產線的功勞有爭議。</b>Berggren 認為豐田的進步多半來自專職小組。製造業只能當對照。</li>
+</ul></div>
+</div>
+<p>還有一條跟這一篇的前提有關。系列前一篇（還沒發佈）的結論是，同一件難事拆給一群 agent，多半沒有比交給一個調好的 agent 好。Anthropic 2025 年的一篇<a href="https://www.anthropic.com/research/multi-agent-research-system">工程文章</a>說多 agent 做研究比單一 agent 好 90.2%，但同一篇也寫 token 用量約是聊天的 15 倍，兩邊花的算力不一樣。<span class="tick">公司自己說的</span>所以這一篇談的「怎麼管一群」，只適用在真的該派一群的那些工作上。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 12 · 還不知道的</p><h2>查不到的地方，和目前的說法</h2>
+<div class="table-scroll"><table class="register"><thead><tr><th>還不知道</th><th>查過哪裡</th><th>目前的說法</th></tr></thead><tbody>
+<tr><td>同一批工作，一組管人設、一組管檢查，哪個好</td><td>MAST、Kim 等、Zheng 等，以及 OpenAI、Cognition、Anthropic、Warp 的工程文章</td><td>沒有這種實驗。最接近的 MAST 介入實驗，兩種改法都含驗證，樣本 32 題和 200 題。目前只能說方向偏向檢查，這是推論</td></tr>
+<tr><td>頭銜在新一代模型、在寫作和設計上有沒有用</td><td>Zheng 等之後的重測，這次沒有找到</td><td>手上只有事實題。定語氣、文風的工作，角色提示可能有用；這是推論，沒有數字</td></tr>
+<tr><td>檢查站設幾個算夠</td><td>MAST、Anthropic 的報告、自家數字</td><td>沒有人給過數字。Antigravity 的預設是每二到四個工人配一個驗證者，那是產品設定。可以用的問法是：這一站擋下過什麼</td></tr>
+<tr><td>自動合併之後壞了多少</td><td>兩份公開專案的研究、一張海報</td><td>多數研究只看有沒有審，沒追後來的事故。唯一的線索是重跑 30 個、18 個達標</td></tr>
+<tr><td>自家那盞燈是門檻太嚴，還是該擋沒擋</td><td>自家紀錄</td><td>多半標在段落接縫，推論是門檻太嚴；沒有逐段回去聽</td></tr>
+<tr><td>自家「被改掉的比例」上升，是標準變嚴、集數變長，還是流程換了</td><td>自家紀錄</td><td>三個原因混在一起，分不開。要分開得拿同一批舊集數用新流程重跑</td></tr>
+<tr><td>製作人花了多少時間</td><td>自家紀錄</td><td>沒有人記。推論至少 14.9 小時（把成品聽過一遍）</td></tr>
+<tr><td>自動合併研究裡「過半」的精確值</td><td>只讀到海報</td><td>論文全文沒讀到，不猜數字</td></tr>
+<tr><td>Vercel、ChatGPT Work 的官方說法</td><td>兩家官方頁這次都打不開</td><td>用媒體報導，已標明</td></tr>
+<tr><td>台灣團隊一個人管幾個 agent、用到哪一階</td><td>iThome、JetBrains 2026 開發者調查、遠見、TWNIC</td><td>沒有調查。推論多在第二、三階，依據很弱</td></tr>
+<tr><td>和潤的 6 道關卡擋下了多少</td><td>媒體報導</td><td>沒有公開</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="reveal"><p class="eyebrow">附錄 · 完整數據</p><h2>這篇用到的每一個數字</h2>
+<p>查詢日都是 2026-12-22。標「自己算的」是用來源數字換算。標「公司自己說的」「廠商自報」的沒有外部驗證。標「媒體報導」的只看到報導，沒有對到原始文件。標「未核實」的這次沒有打開來源。標「自家」的是這個節目自己量自己。</p>
+<div class="table-scroll"><table class="register ledger"><thead><tr><th>項目</th><th>數值</th><th>期間</th><th>來源</th></tr></thead><tbody>
+<tr class="group"><td colspan="4">頭銜</td></tr>
+<tr><td>角色提示對事實題</td><td>162 種角色、4 個模型家族、2,410 題；加角色跟不加比，表現沒有提升</td><td class="nowrap">2023–2024 的模型</td><td class="src"><a href="https://arxiv.org/abs/2311.10054">Zheng 等，EMNLP 2024 Findings</a></td></tr>
+<tr><td>Cognition 對「你是資深工程師」的評語</td><td>"gimmicky techniques"；廠商意見，不是實驗</td><td class="nowrap">2026-04-22</td><td class="src"><a href="https://cognition.com/blog/multi-agents-working">Cognition</a></td></tr>
+<tr><td>Antigravity 工人的交代單</td><td>負責什麼、不能碰什麼、做完長什麼樣；每二到四個工人配一個驗證者；預覽，所有方案可用</td><td class="nowrap">2026-11-10 起</td><td class="src"><a href="https://antigravity.google/docs/swarm/">Antigravity 文件</a>、<a href="https://antigravity.google/blog/gemini-4-carbon-in-google-antigravity/">公告</a></td></tr>
+<tr class="group"><td colspan="4">MAST：失敗出在哪、改什麼有用</td></tr>
+<tr><td>規模</td><td>1,642 份執行紀錄、7 個開源框架、14 種失敗</td><td class="nowrap">2024–2025 的模型</td><td class="src"><a href="https://arxiv.org/abs/2503.13657">arXiv 2503.13657</a></td></tr>
+<tr><td>各框架失敗率</td><td>41% 到 86.7%；各框架測驗不同，不能直接互比</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr><td>三大類</td><td>交代與設計 44.2%、沒對齊 32.35%、驗收 23.5%（自己算的，合計 100.05%）</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr><td>最多的四項合計</td><td>53.1%（15.7＋13.2＋12.4＋11.8，自己算的）</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr><td>ChatDev 寫小程式（32 題）</td><td>25.0% → 改提示 34.4% → 改流程 40.6%；換回題數 8、11、13（自己算的）</td><td class="nowrap">同上</td><td class="src">同上，表 5</td></tr>
+<tr><td>ChatDev HumanEval</td><td>89.6% → 90.3% → 91.5%</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr><td>AG2 數學，GPT-4</td><td>84.75% → 改提示 89.75% → 改流程 85.50%；改流程對原本 p=0.4</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr><td>AG2 數學，GPT-4o</td><td>84.25% → 89.00% → 88.83%；兩種改法對原本 p=0.03</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr class="group"><td colspan="4">檢查站怎麼設</td></tr>
+<tr><td>Cognition 的立場</td><td>2025 年 6 月說別做多 agent；2026 年 4 月修正為「動手寫的維持一條線」</td><td class="nowrap">2025-06-12、2026-04-22</td><td class="src"><a href="https://cognition.com/blog/dont-build-multi-agents">2025</a>、<a href="https://cognition.com/blog/multi-agents-working">2026</a></td></tr>
+<tr><td>Cognition 的審查 agent</td><td>平均每個 PR 抓到 2 個錯，約 58% 屬嚴重；廠商自報</td><td class="nowrap">2026-04</td><td class="src">同上</td></tr>
+<tr><td>260 種組態的比較</td><td>相對單一 agent 從 +80.8%（能拆開的金融推理）到 −70.0%（一步接一步的規劃）；錯誤放大：各做各的 17.2 倍、集中把關 4.4 倍</td><td class="nowrap">2026-07-24 刊出</td><td class="src"><a href="https://doi.org/10.1038/s42256-026-01268-y">Kim 等，Nature Machine Intelligence</a>（預印本 <a href="https://arxiv.org/abs/2512.08296">2512.08296</a>）</td></tr>
+<tr><td>多 agent 做研究</td><td>比單一 agent 好 90.2%；token 約是聊天的 15 倍；公司自己說的</td><td class="nowrap">2025 年內部評測</td><td class="src"><a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic</a></td></tr>
+<tr><td>DORA 2025</td><td>近 5,000 名從業者；90% 在工作上用 AI；用得越多，交付量越高，不穩定也越高（相關）</td><td class="nowrap">2025 年</td><td class="src"><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">Google Cloud 發佈文</a>、<a href="https://dora.dev/insights/balancing-ai-tensions">DORA</a></td></tr>
+<tr><td>Faros：樣本</td><td>22,000 名開發者、4,000 個團隊；廠商的客戶資料</td><td class="nowrap">近 12 個月，2026-09-18 發表</td><td class="src"><a href="https://www.faros.ai/blog/ai-speed-trap-takeaways">Faros AI</a></td></tr>
+<tr><td>Faros：沒審就合併的 PR</td><td>+76.3%（前一份 +31.3%）</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr><td>Faros：測試階段時間、每 PR 事故</td><td>+300.6%；+14.5%（前一份 +242.7%，樣本與比法不同）</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr><td>agent 的公文往返</td><td>一天請求許可 61,435 次；多找 11 個 agent 處理文書；公司自己說的</td><td class="nowrap">2026-12-15</td><td class="src"><a href="https://www.anthropic.com/institute/scaling-agents">Anthropic</a></td></tr>
+<tr><td>OpenAI：人顧得來幾個</td><td>多數人順手管三到五個工作階段；廠商自報</td><td class="nowrap">2026-04-27</td><td class="src"><a href="https://openai.com/index/open-source-codex-orchestration-symphony">OpenAI</a></td></tr>
+<tr><td>OpenAI：Symphony 的成績</td><td>部分團隊頭三週合併的 PR 增加 500%；沒有品質數字；廠商自報</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr><td>Warp：自家走流水線的 PR</td><td>20% 到 30%；四題的分法：0–1 分一隊 agent、2–3 分部分工廠、4 分工廠；廠商自報</td><td class="nowrap">2026-12-08</td><td class="src"><a href="https://www.warp.dev/blog/software-factories-vs-agent-teams-explained">Warp</a></td></tr>
+<tr class="group"><td colspan="4">四個階段的產品日期</td></tr>
+<tr><td>Claude Code</td><td>研究預覽；正式開放</td><td class="nowrap">2025-02-24；2025-05-22</td><td class="src"><a href="https://www.anthropic.com/news/claude-3-7-sonnet">預覽</a>、<a href="https://www.anthropic.com/news/claude-4">正式</a></td></tr>
+<tr><td>Cursor 背景 agent</td><td>0.50 版預覽；1.0 版正式</td><td class="nowrap">2025-05-15；06-04</td><td class="src"><a href="https://cursor.com/changelog/0-50">0.50</a>、<a href="https://cursor.com/changelog/1-0">1.0</a></td></tr>
+<tr><td>OpenAI Codex 雲端</td><td>研究預覽，「能平行做很多任務的雲端軟體 agent」</td><td class="nowrap">2025-05-16</td><td class="src"><a href="https://openai.com/index/introducing-codex">OpenAI</a></td></tr>
+<tr><td>GitHub Copilot coding agent</td><td>公開預覽；正式開放給所有付費用戶，做完會請人審</td><td class="nowrap">2025-05-19；09-25</td><td class="src"><a href="https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/">預覽</a>、<a href="https://github.blog/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/">正式</a></td></tr>
+<tr><td>Claude Code agent teams</td><td>實驗性、預設關閉；會增加協調成本、明顯多花 token；公司自己說的</td><td class="nowrap">2026-02-05 起，查詢日仍是</td><td class="src"><a href="https://code.claude.com/docs/en/agent-teams">文件</a></td></tr>
+<tr><td>OpenAI Symphony</td><td>開源的協調規格</td><td class="nowrap">2026-04-27</td><td class="src"><a href="https://openai.com/index/open-source-codex-orchestration-symphony">OpenAI</a></td></tr>
+<tr><td>ChatGPT Work</td><td>推出，用 Codex 的技術；報導引 OpenAI 的說法：Codex 每週超過 500 萬人用，其中超過 100 萬用在寫程式以外。媒體報導，官方頁沒有打開</td><td class="nowrap">2026-07-09</td><td class="src"><a href="https://thenextweb.com/news/openai-chatgpt-work-agent-launch">The Next Web</a></td></tr>
+<tr><td>Claude Projects 改版</td><td>測試版；Claude 界定範圍、派工、協調、審成果、組起來；每個工作串在自己的分支；起初只給部分 Pro、Max 用戶；公司自己說的</td><td class="nowrap">2026-09-17</td><td class="src"><a href="https://claude.com/resources/articles/projects-redesigned">Claude</a></td></tr>
+<tr><td>Antigravity /swarm</td><td>預覽，所有方案可用</td><td class="nowrap">2026-11-10</td><td class="src"><a href="https://antigravity.google/docs/swarm/">文件</a></td></tr>
+<tr class="group"><td colspan="4">自家工廠（自己量自己，沒有對照組）</td></tr>
+<tr><td>節目產量</td><td>90 集，成品約 14.9 小時，48 天，程式提交 635 次</td><td class="nowrap">2026-11-04 到 12-22</td><td class="src">自家</td></tr>
+<tr><td>節目的合併請求</td><td>203 個，全部合併、0 個退回；開出到合併中位 1.6 分鐘</td><td class="nowrap">2026-11-20 起</td><td class="src">自家</td></tr>
+<tr><td>報告的合併請求</td><td>191 個，190 個合併</td><td class="nowrap">到 2026-12-22</td><td class="src">自家</td></tr>
+<tr><td>報告從初稿到首版上線</td><td>中位 0.8 天，最長 2.6 天（54 題）；不含開題前排隊、不含上線後再改</td><td class="nowrap">2026 年 11 月下旬到 12 月</td><td class="src">自家</td></tr>
+<tr><td>唸錯字檢查</td><td>50 集裡 44 集平均錯字率在 3.5% 門檻內；「兩套都聽錯要 0 處」6 集做到（12%，自己算的）</td><td class="nowrap">第 40–89 集</td><td class="src">自家</td></tr>
+<tr><td>聲音一致的警示</td><td>50 集每集都有段落被標；573 段標 314 段（55%，自己算的）；接縫音量 276 次、語速 43、音高 16</td><td class="nowrap">第 40–89 集</td><td class="src">自家</td></tr>
+<tr><td>報告的第一輪意見</td><td>62 份初稿全部是「改了才能用」，0 份直接通過</td><td class="nowrap">到 2026-12-22</td><td class="src">自家</td></tr>
+<tr><td>試聽到第幾版才過</td><td>第 1 版 10 集（24%）、第 2 版 25、第 3 版 4、第 4 版 1、第 5 版 1；共 41 集</td><td class="nowrap">第 49–89 集</td><td class="src">自家</td></tr>
+<tr><td>自動挑的錄音被改掉</td><td>7% → 39% → 54% → 45% → 79%；全部 1,027 段裡 433 段（42%，自己算的）；第 57 集起換了挑選流程</td><td class="nowrap">第 1–20、21–40、41–56、57–75、76–89 集</td><td class="src">自家</td></tr>
+<tr><td>註明製作人親自改的</td><td>最近一批 156 段裡 66 段（42%，自己算的）；早期標記不全</td><td class="nowrap">第 76–89 集</td><td class="src">自家</td></tr>
+<tr><td>每集生成的錄音次數</td><td>37 → 46 → 57 → 39 → 59；88 集共 4,090 次</td><td class="nowrap">同上五批</td><td class="src">自家</td></tr>
+<tr><td>報告改版</td><td>63 題，中位 2 版、最多 8 版；83% 至少改過一版</td><td class="nowrap">2026 年 11 月到 12 月</td><td class="src">自家</td></tr>
+<tr><td>做法文件</td><td>引用 36 個不同集數的教訓，改過 45 次</td><td class="nowrap">到 2026-12-22</td><td class="src">自家</td></tr>
+<tr><td>每集語音等費用</td><td>0.90 → 1.77（重錄變多）→ 0.82 → 0.65 → 0.57（整批送半價），最低 0.48 美元；估算值</td><td class="nowrap">第 52 集起</td><td class="src">自家，公開的成本紀錄</td></tr>
+<tr class="group"><td colspan="4">製造業</td></tr>
+<tr><td>Taylor「系統必須優先」</td><td>下一句：好系統的首要目標是培養一流的人</td><td class="nowrap">1911</td><td class="src"><a href="https://www.gutenberg.org/ebooks/6435">《科學管理原理》</a></td></tr>
+<tr><td>福特裝配線</td><td>一輛 T 型車 12.5 小時 → 每 93 分鐘一輛（約 8 倍，自己算的）</td><td class="nowrap">1913 到 1914 年初</td><td class="src"><a href="https://askus.thehenryford.org/K12/faq/433848">亨利福特博物館</a></td></tr>
+<tr><td>福特的代價</td><td>流動率 380%；多 100 個工人要雇 963 人；日薪九小時 2.34 美元 → 八小時 5 美元（時薪約 2.4 倍，自己算的）</td><td class="nowrap">1913 年底、1914 年 1 月</td><td class="src"><a href="https://www.thehenryford.org/collections/explore/artifact/35765">亨利福特博物館</a></td></tr>
+<tr><td>豐田自働化</td><td>異常就停；先用手做到透徹再上機器；「只有人能做改善」；公司自己說的</td><td class="nowrap">查詢日的官網</td><td class="src"><a href="https://global.toyota/en/company/vision-and-philosophy/production-system/">豐田</a></td></tr>
+<tr><td>每車工時</td><td>日本廠 16.8、北美的美國廠 24.9、歐洲廠 35.3 小時；日本最好的廠 13.2</td><td class="nowrap">1989</td><td class="src"><a href="https://faculty.wharton.upenn.edu/wp-content/uploads/2012/05/MacDuffiePil_LeanWork_Chap9.pdf">MacDuffie 與 Pil</a></td></tr>
+<tr><td>NUMMI 對 Uddevalla</td><td>每車約 21 小時對約 40 小時；Berggren 反駁兩廠難直接比</td><td class="nowrap">1990 年代初</td><td class="src"><a href="https://sloanreview.mit.edu/article/pointcounterpoint-nummi-vs-uddevalla/">MIT Sloan Management Review</a></td></tr>
+<tr class="group"><td colspan="4">自己交付</td></tr>
+<tr><td>agent 合併請求誰審過</td><td>33,596 個：61.4% 無審查紀錄、22.7% 只有 agent（自己算的）、15.9% 有人參與</td><td class="nowrap">2025 年為主的資料集</td><td class="src"><a href="https://arxiv.org/abs/2605.02273">arXiv 2605.02273</a></td></tr>
+<tr><td>同一批專案的比較</td><td>agent 送的 71.1% 被審過，人送的 65.5%</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr><td>操作者自己合併的效能修正</td><td>306 個，209 個在一小時內（68%，自己算的）；那 209 個裡 97% 沒有人留下文字</td><td class="nowrap">2026-09 預印本</td><td class="src"><a href="https://arxiv.org/abs/2609.37985">arXiv 2609.37985</a></td></tr>
+<tr><td>重跑已合併的修正</td><td>30 個：18 個達標、3 個不足、9 個沒有明顯改善或變慢</td><td class="nowrap">同上</td><td class="src">同上</td></tr>
+<tr><td>自動合併看工作種類</td><td>測試和持續整合：過半專案全部自動合併；新功能 29%；約 33,000 個 PR、2,800 個專案；只讀到海報</td><td class="nowrap">2026</td><td class="src"><a href="https://pcanelas.com/assets/poster/2026-poster-lgtm.pdf">LGTM! 海報，MSR 2026</a></td></tr>
+<tr><td>Vercel</td><td>58% 的 PR 由 agent 審過就合併；29 小時 → 10.9 小時；671 個低風險 PR 零退回；媒體報導</td><td class="nowrap">2026-04</td><td class="src"><a href="https://codezine.jp/news/detail/23896">CodeZine</a></td></tr>
+<tr><td>Stripe</td><td>每週合併超過一千個完全由 agent 寫的 PR，都有人審；公司自己說的</td><td class="nowrap">2026-02-09</td><td class="src"><a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe</a></td></tr>
+<tr><td>Anthropic 每天合併</td><td>約 2,500 次 → 超過 30,000 次；公司自己說的</td><td class="nowrap">2026-05 到 09</td><td class="src"><a href="https://www.anthropic.com/engineering/redesigning-source-control">Anthropic</a></td></tr>
+<tr class="group"><td colspan="4">台灣</td></tr>
+<tr><td>和潤企業</td><td>20 個專責 agent；內部任務管理系統過去約 500 人天以上，人力減少約九成；6 道自動檢查關卡、400 多項檢核；媒體報導公司自述</td><td class="nowrap">2026-10-20 報導</td><td class="src"><a href="https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?SN=6336604001">時報新聞</a></td></tr>
+<tr><td>代理式 AI 採用率</td><td>17% → 32%；32% 的大型企業要用 AI 增強軟體工程</td><td class="nowrap">2026 年，2026-05-15 發表</td><td class="src"><a href="https://www.ithome.com.tw/news/175863">iThome CIO 大調查</a></td></tr>
+<tr><td>和碩</td><td>每天約 1,800 名員工用 AI 工具；未核實，這次沒有打開</td><td class="nowrap">2026</td><td class="src"><a href="https://www.gvm.com.tw/article/133316">遠見</a></td></tr>
+<tr><td>成年人用過 AI 代理人</td><td>約 6.8%（自己算的，算法見系列第一部下篇）</td><td class="nowrap">2026</td><td class="src"><a href="https://imitator.ai-apps.work/r/ai-10x-work-not-faster">系列第一部下篇</a></td></tr>
+<tr class="group"><td colspan="4">流行說法</td></tr>
+<tr><td>Theo 的影片</td><td>「流程是先一、再二、再三；角色是你是設計工程師」；適合派一群的工作不到十分之一（個人經驗）；影片有贊助商</td><td class="nowrap">2026-12-19</td><td class="src"><a href="https://www.youtube.com/watch?v=XR8DKGE-fMM">YouTube</a></td></tr>
+<tr><td>「一個人管 23 個 agent」</td><td>另一篇報告查過</td><td class="nowrap">2026-12</td><td class="src"><a href="https://imitator.ai-apps.work/r/one-for-ten-agents-fill-gaps">〈一人抵十人〉</a></td></tr>
+</tbody></table></div>
+</section>
+<nav class="series-nav" aria-label="這個系列">
+<div><span class="k">第一部 · 上篇</span><a href="https://imitator.ai-apps.work/r/anthropic-195x-what-it-measures">〈「快 195 倍」是 AI 做的量、AI 估的工時〉</a>　「快 195 倍」量的是 AI 做了多少，由 AI 估成人的工時。</div>
+<div><span class="k">第一部 · 下篇</span><a href="https://imitator.ai-apps.work/r/ai-10x-work-not-faster">〈AI 快十倍，你的工作為什麼沒變快〉</a>　換了做法的人，換的是驗證、審查和上線。</div>
+<div><span class="k">第二部 · 第 1 篇</span>〈一件難事，拆給一群 AI 多半沒有比較好〉（還沒發佈）　一群 AI 換到的是件數，和某些時候少等一點。</div>
+<div><span class="k">第二部 · 第 2 篇 · 本篇</span><span class="here">〈管一群 AI，先想誰來檢查，頭銜可以不取〉</span>　檢查站和職責要寫清楚；標準寫不出來的，最後一關還是人。</div>
+</nav>
+</article>
+</main>
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById('theme-toggle');
+  let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  btn.textContent = 'theme · ' + (dark ? 'dark' : 'light');
+  btn.addEventListener('click', () => {
+    dark = !dark; root.dataset.theme = dark ? 'dark' : 'light';
+    btn.textContent = 'theme · ' + (dark ? 'dark' : 'light'); btn.setAttribute('aria-pressed', 'true');
+  });
+})();
+</script>
+</body>
+</html>
