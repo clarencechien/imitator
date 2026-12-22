@@ -51,7 +51,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 
 **舊素材與要取代的舊版**：`tisa-0050`（2025，Q97 的素材）、`inheritance`（2025，R10 重製後取代）、`5m1y`／`5m1y-info`／`yp-intro`（2025 小資理財，推測可當總論素材）。
 
-**跟其他系列的界線**：保險課三篇講保險公司端，Q17／Q16 講保戶端；退休系列 R09 只講退休後失能和長照，Q17 講整體保障缺口；R11 講怎麼投，Q97 講帳戶制度；R10 接 R08（以房養老）；Q126 引用 `taiwan-money-again`；Q54 和 FOMO、ETF 系列互相引用，不重講。
+**跟其他系列的界線**：保險課三篇講保險公司端，Q17／Q16 講保戶端；退休系列 R09 只講退休後失能和長照，Q17 講整體保障缺口；R11 講怎麼投，Q97 講帳戶制度；R10 接 R08（以房養老）；Q126 引用 `taiwan-money-again`；Q54 和 FOMO、ETF 系列互相引用，不重講。 Q260（排隊，2026-12-22 收：「40 歲靠投資退休」的故事漏掉什麼、換成台灣要準備多少）是系列外的相關題，接 R11 與 `three-pensions-plain`。
 
 ## ETF（3 篇，製作中）
 
@@ -136,6 +136,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 4 發射成本 | `spacex-cheapest-still-raising-price`（Q162 v1.1，2026-12-14；v1 在 `research/spacex-cheapest-still-raising-price/report-v1.html`） | Falcon 9 牌價四年漲兩成，每公斤還是全世界最便宜；對手的售價、有的連成本都在它的牌價之上；回收省下的錢留在公司養 Starlink 和星艦。財務長會議摘要查過：第 2 篇不用改，第 3 篇的衛星回傳可出 v2.1（等 Clarence） |
 | 5 Wi-Fi 直連衛星 | 未發佈（Q178 排隊，2026-12-14 收） | SpaceX 12/7 向 FCC 要求多開 205 MHz（5.8、7 GHz）讓一般 Wi-Fi、藍牙裝置直連衛星；接第 3 篇頁 06 頻譜那段，講免執照頻段和手機直連差在哪 |
 | 6 自家 AI 晶片 | 未發佈（Q198 排隊，2026-12-17 收） | 路透：SpaceX 找博通做自家 AI 晶片、最快 2028 完成設計、台積電代工，Elon 12/17 回「Not real」，報導真假列為第一件要查的；大公司自研晶片真的比買輝達省嗎、要幾年；接第 2 篇 AI 花錢，2028 日期進第 1 篇對帳 |
+| 相關 | 未發佈（Q258 排隊，2026-12-22 收） | OpenAI 說 GPT-Ada 重寫底層程式，1 億美元硬體最低只要 2,800 萬：不買新晶片也能變快，輝達的軟體優勢剩多少；接 Q198 自研晶片、`ai-rack-taiwan-share`（Q32） |
 | 相關排隊 | 未發佈（Q207 排隊，2026-12-18 收） | 美國先進製程（EUV 世代）晶圓廠到 2030 年誰最多：網傳台積電亞利桑那 5 座、三星 2 座、Intel 3 座，Tesla 也說要自己蓋；用產能（片／月）而不只座數比。接第 6 篇自研晶片找誰代工；台積電這一面另見 Q113（矽盾，送 GPT） |
 | 舊篇（2025） | `spacex`、`small-money-on-spacex` | 第 1 篇已連「小額資金怎麼買 SpaceX」；視為背景，不重製 |
 | 相關 | Tesla 電池 `tesla-battery-third-not-in-cars`（Q160 v2，2026-12-13）：Tesla 一年用約 150 GWh 電池，三成進儲能；自己做的 4680 是車用高鎳三元，儲能用的磷酸鐵鋰幾乎都是買的；「能源公司」只成立三成。合併案 Q45 併入第 1 篇 | |
@@ -282,7 +283,7 @@ IBM 2027 agent 預測（Q253）歸「AI 變快了，工作呢？」系列，不�
 - `ai-lab-internal-models`（2026-11-29，Q36 v2；12/3 v2.1 更正 63 天口徑、拿掉「領先兩到四個月」；原稿在 `research/ai-lab-internal-models/`）：AI 公司藏的模型只早你幾個月，差的是用量和名單（METR 對 Anthropic 的評估、METR 是誰；v2 補 OpenAI、Google 內部模型的時間差和分級存取）。METR 相關口徑見研究專案 `research/topics/METR.md`；接 `ai-19-percent-40-hours`（METR 兩把尺）。v1 沒上線，留在原稿資料夾。 相關排隊：Q182（AI 公司算力有多少給外部用：Anthropic、Google、OpenAI、SpaceX／xAI 內外部分配；12/17 併入 Anthropic 12/15〈Evidence from scaling agents at Anthropic〉：內部約 4.3 萬個 agent、員工的 8 倍）；Q184（迴圈式模型：Grok「1.7T 勝 2.5T、1.8T 迴圈版更好」這種沒推出的模型宣稱怎麼看；跟 `loop-engineering` 名字像但無關）
 - `claude-sabotage-slower-not-worse`（2026-12-07，Q72；原稿在 `research/claude-sabotage-slower-not-worse/`）：Claude 暗中破壞 AI 研究？實驗量到的是變慢（Fable 5 上市頭兩天的隱形限制已撤回、Fable 5.2 訓練時壓低兩項研究能力、預研究「做得更多、更慢」；揭露本節目用 Claude）。接 `ai-lab-internal-models`；podcast EP44、EP54。
 - `vietnam-goods-not-money`（2026-12-01，Q61，上篇；原稿在 `research/vietnam-goods-not-money/`）：都說去越南設廠，貨去了，錢沒有跟上（越南占美國進口比重八年近四倍，到位外資每年只多一成上下；外資工廠每出口 100 元同時進口 94 元；馬來西亞、泰國接到資料中心，越南接到組裝）。下篇 `flying-geese-servers-back`。
-- `flying-geese-servers-back`（2026-12-01，Q62，下篇；原稿在 `research/flying-geese-servers-back/`）：日本→台灣→東南亞的轉移鏈只在成衣和鞋成立，電子從一開始就沒排隊，伺服器的進口來源往回走（2025 年美國進口的處理單元 HS 8471.50，按金額九成來自墨西哥和台灣，越南 0.8%；東南亞接到的是零件）。只補了 `ai-rack-taiwan-share` 的進口來源；AI 整櫃最後在哪裡組裝仍待查。2026-12-01 修正措辭：進口金額占比不等於整櫃組裝占比，舊版存 `research/flying-geese-servers-back/report-v1.html`。
+- `flying-geese-servers-back`（2026-12-01，Q62，下篇；原稿在 `research/flying-geese-servers-back/`）：日本→台灣→東南亞的轉移鏈只在成衣和鞋成立，電子從一開始就沒排隊，伺服器的進口來源往回走（2025 年美國進口的處理單元 HS 8471.50，按金額九成來自墨西哥和台灣，越南 0.8%；東南亞接到的是零件）。只補了 `ai-rack-taiwan-share` 的進口來源；AI 整櫃最後在哪裡組裝仍待查。2026-12-01 修正措辭：進口金額占比不等於整櫃組裝占比，舊版存 `research/flying-geese-servers-back/report-v1.html`。 相關排隊：Q259（泰國電動車贏過傳統車了嗎，日系車廠靠油電和出口撐著；也接 `china-subsidy-builds-through-losses`）。
 - `sms-otp-who-pays`（2026-12-01，Q49；原稿在 `research/sms-otp-who-pays/`）：換掉簡訊驗證碼，補到的是最小的那個洞：網銀的錢被轉走誰賠（盜轉、木馬、被騙轉三條路各對到哪條法規、誰舉證；11 月 165 財損 52.7 億、假投資約四成；英國被騙轉退款 61% 對照；金管會 14 項自評與簡訊 OTP 退場時程）。 相關排隊：Q202（台壽 54 萬人個資外洩、新壽跳過 OTP，外洩後能賠多少，送 GPT 2026-12-17；跳過 OTP 那段引用這篇）。 相關排隊：Q215（1Password 被駭 post-mortem，選 Google／Apple 內建密碼管理是不是比較安全，只解釋取捨；接 Q68 帳號被鎖、Q202 個資外洩）。
 - `ai-crypto-one-missing-bit`（2026-12-02，Q71；12/3 v2 加 NSA／八家公司後量子聲明更新，標題改「AI 還沒公開算開你的網銀，但換鎖的時鐘撥快了」；12/8 v2.1 加「12 月 5 日之後」、Cloudflare 提前到 2027、連到續篇；原稿在 `research/ai-crypto-one-missing-bit/`）：AI 沒算開你的網銀，逼台灣換證的是少 1 個位元（Anthropic 格密碼論文與 CIRG 評估：對 ML-KEM／ML-DSA 不實用；RSA 公開紀錄 896 位元；TWCA 5.3 萬張憑證撤換；後量子遷移時程；三個網路說法查證）。延伸 `zkp-report`。 相關排隊：Q189（AI 駭客打進美國約 80 個機關：漏洞公布到被打的時間是不是被 AI 壓到比修補還快，送 GPT 12/15）。
 - `crypto-lock-change-has-a-date`（2026-12-08，Q120 v1.2，Q71 續篇；原稿在 `research/crypto-lock-change-has-a-date/`）：沒有人說哪一把鎖破了，但換鎖有了日期（Anthropic／OpenAI 12/5 聲明、NSA 公告排除法、Chrome 與 Windows 2027 封鎖 P-256 憑證機構、台灣 24 家銀行憑證鏈、比特幣 12/5 急跌、憑證效期縮短、IoT 換演算法的成本）。 相關排隊：Q189（攻擊方用 AI 之後的修補時鐘）。 相關排隊：Q200（網傳 GPT-6.3 Astra 猜骰子、聽鍵盤側錄密碼是真是假；講偷看偷聽的側通道，不是破解加密）。
