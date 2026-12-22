@@ -152,6 +152,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 賣給第二家店（上） | `app-cheap-second-shop-hard`（Q69 v1.5） | 懂產業的人下場做軟體，成功率多高：下場換到的是知道賣給誰、錢從哪裡收，成功率還是千分之幾；頁 08 才講 AI，連到「做出來之後」 |
 | 自己用 vs 拿去賣（下） | `ai-apps-more-made-few-paid`（Q131 v1.1） | AI 讓一般人做得出來之後：做的變多了，收得到錢的還是少數；接上集結論 |
 | 相關 | Q254 AI 真的是寫程式的印刷機嗎，抄寫員後來去哪了（排隊，Lex Fridman 507 的 Boris Cherny） | 拿印刷術的歷史驗「以後寫最多軟體的不是工程師」；接上面三篇和 `musk-code-ends-typing-shrinks`，只連不重寫 |
+| 相關 | Q265 AI 的品味真的比多數人好嗎（排隊，2026-12-22 收，X 上 signüll 改口） | 盲測常贏、標示 AI 就扣分：把「品味」拆開看哪一塊還值錢；接 `freelancers-lose-clients-first`（Q208）的接案價格，跟 Q197（AI 寫的書）、Q148（AI 歌）只互相引用 |
 | 自架 agent | `self-hosted-agent-side-job`（2026-12-17，Q50 v2；12-19 v3 台灣四家付費能用、少了付款和簡訊） | 五家現成的全天候助理 12 月都上線；自己架是多一份兼差，在家或在雲都一樣；台灣的理由是 LINE；多開 agent 是拿 token 換時間。連 `agent-arch-3`、`loop-engineering`、`agent-survival-2026h2`、`agent-guide-2026h2` |
 | 用 agent 管生活 | `life-system-most-dont-need`（2026-12-18，Q161 v1.3） | 多數人不必替人生再建一套系統：要當正本的錢、病歷、稅已經有機構在管；AI 代理人用不用得上，看你有沒有固定、重複、錯了能取消的雜事；台灣付錢那一步官方還沒開（Stripe Link 名單沒台灣），有人繞得過去。接 `self-hosted-agent-side-job` |
 | 一人部門（上篇） | `one-for-ten-agents-fill-gaps`（Q152 v1.2，2026-12-22） | 一個人管 23 個 agent 抵十人：agent 補的是空位，省掉的是門外和還沒進門的人；高曝險職業清單在這篇頁 09 |
