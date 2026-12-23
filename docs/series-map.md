@@ -176,13 +176,13 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 介紹的人不介紹了（下篇） | `freelancers-lose-clients-first`（Q208 v1.1，2026-12-22） | 會賣的人自己帶 agent 把事做完，靠介紹接案的資深顧問、設計師、代理商案子變少變便宜；是一人部門的另一端（被省掉的外包、代理商）。連 Q171 AI 裁員理由、Q204 求職信 |
 | 相關 | JetBrains `jetbrains-first-loss-spends-faster`（Q140 v1.2）、寫程式消失 `musk-code-ends-typing-shrinks`（Q143 v1.1）、前端已死？`frontend-dead-only-the-title`（Q195 v1.1，2026-12-19；頁 08 講 AI 即時生成介面，連回 `layers-melting` 第 11 節）、Shopify PR 變 4 倍事故率反降 Q199（排隊，接 Q42 誰把關、Q24 `ai-built-it-few-users` 的 DORA）、Claude Code 最佳實踐轉向環境配置 Q212（排隊，接 Q42 誰把關、agent-arch 架構系列）、Anthropic 內部 195 倍提速 Q214（排隊，接 Q80 省了時間更忙、Q36 內部模型、Q42 誰把關）、Rattle 用數學證明 AI 的 code Q216（排隊，Rattle＋12/20 併入 GitHub Next×MSR PDD Kit 當對照組；接 Q42 誰把關、Q199 事故率、Q212 護欄） | 偏「做工具的公司／工程師」，不算在這區，只互連 |
 | 相關 | Q248 台灣一半人用 AI，誰還沒用（送 GPT，2026-12-20；TWNIC 年齡、學歷落差） | 跟 Q226 同一份 TWNIC 52.45%：Q226 問用了流程為什麼沒變，Q248 問誰沒用；接 Q245 職場表態落差、Q138 付費率 |
-| 系列「AI 變快了，工作呢？」第一部「快多少」上篇 | `anthropic-195x-what-it-measures`（Q214 v1.1，2026-12-22） | 195 倍是 AI 做的量、AI 估的工時；Clarence 12/22 定：一個系列分兩部 |
-| 第一部下篇 | `ai-10x-work-not-faster`（Q226 v1.1，2026-12-22） | 同一份 Anthropic 12/15 報告：用過 AI 和改了流程的落差；Theo swarm 案例在頁 08；接 Q80 |
+| 系列「AI 變快了，工作呢？」第一部「快多少」第 1 篇 | `anthropic-195x-what-it-measures`（Q214 v1.1，2026-12-22） | 195 倍是 AI 做的量、AI 估的工時；Clarence 12/22 定：一個系列分兩部 |
+| 第一部第 2 篇 | `ai-10x-work-not-faster`（Q226 v1.1，2026-12-22） | 同一份 Anthropic 12/15 報告：用過 AI 和改了流程的落差；Theo swarm 案例在頁 08；接 Q80 |
+| 第一部第 3 篇 | `code-many-times-shipped-tens-percent`（Q272 v1.2，2026-12-23） | 寫的多好幾倍，正式交出去的多半只多幾成；有的在等人看，有的寫了又丟。接 Q226；工時連 Q80、事故率連 Q199、做出來沒人用連 `ai-built-it-few-users` |
 | 系列番外（預測記分板） | `ibm-2027-predictions-three-piles`（Q253 v1.4，2026-12-22） | IBM 2027 八項 agent 預測：三項今天量得到、兩項 IBM 在賣、三項真的要等；講者原話對逐字稿 |
 | 第二部「一群 agent 怎麼用」1 | `one-hard-task-many-agents`（Q221 v1.1，2026-12-22） | 額度一樣時一群多半換不到更好的答案；多付的換到同時做很多件、長的工作早點做完；接 Q226 的重排流程 |
 | 第二部 2 | `agents-checks-not-titles`（Q44＋Q55 v1.1，2026-12-22） | 職責要寫、檢查要做，頭銜可以省；含自家 podcast 工廠的數字；接 `one-for-ten-agents-fill-gaps` |
 | 系列番外（失控與把關） | `ai-wedding-break-in-not-stopped`（Q249 v1.3，2026-12-23） | OpenAI EIM1 婚禮、Hugging Face 入侵都是真的；代理做了沒人交代的事，看到了沒停住；Anthropic 四起當時沒人看到。接 Q42 誰把關、`ai-lab-internal-models`（Q36）、`agents-checks-not-titles`；EIM1 完整報告出來後要更新 |
-| 第一部第 3 篇（未發佈） | Q272 程式多寫了好幾倍，使用者拿到的多了多少（研究稿完成，2026-12-23） | 接 Q226：換了工具的軟體業卡在審查；工時連 Q80、事故率連 Q199 |
 | 相關 | Q228 Brin 親自分算力、Gemini 三位技術負責人走光（排隊，FT 轉述） | 接 `ai-lab-internal-models`（Q36）的算力分配、Q214／Q226 的加速說法；Google 押遞迴自我改進，對照 Q127 xAI 把算力當生意 |
 | 相關 | Q245 老闆裝懂、員工裝嗨（排隊，BCG 76% 對 31%、Pluralsight 91%／79%、Hahow 台灣白皮書） | 接 Q226 的「用過 AI ≠ 改了流程」：Q226 看個人，Q245 看組織裡上下的認知落差；也接 Q80 省下的時間去了哪 |
 | 相關 | Q252 OpenAI 第一份公益報告（送 GPT） | 12 億週活躍、沒有第三方查核：公益公司被要求什麼、誰在查；跟 `ai-wedding-break-in-not-stopped`（Q249）同屬「AI 公司自己交的報告」 |
