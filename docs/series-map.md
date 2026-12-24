@@ -165,7 +165,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 |---|---|---|
 | 1 日期對帳 | `spacex-impossible-vs-elon-dates`（Q100 v2.4，12/24 補星艦兩節都接回；12/18 加 Grok 寫程式模型「兩到三個月最強」沒兌現） | Elon 說做得到的多半成真，他說的日期九件準時零件 |
 | 2 營收與花錢 | `spacex-earns-on-starlink-spends-on-ai`（Q127 v1.1） | 賺錢靠 Starlink，花錢蓋 AI 機房，AI 營收三分之二來自同一個房客 |
-| 3 Starlink 偏鄉 | `starlink-price-up-not-just-rural`（Q156 v2.1，12/14 衛星回傳改為財務長親口說過；v2 在 `research/starlink-price-up-not-just-rural/report-v2.html`） | BEAD 改成最低價得標後，最難接的地點交給 Starlink；它不拿補助換少一點約束，分區定價後變貴的地點是變便宜的十倍；別的業者不來；頻譜三件事證據強弱不同；台灣最後 |
+| 3 Starlink 偏鄉 | `starlink-price-up-not-just-rural`（Q156 v2.2，12/24 更正台灣三讀日期為 7/21、衛星例外還沒生效；12/14 衛星回傳改為財務長親口說過；v2 在 `research/starlink-price-up-not-just-rural/report-v2.html`） | BEAD 改成最低價得標後，最難接的地點交給 Starlink；它不拿補助換少一點約束，分區定價後變貴的地點是變便宜的十倍；別的業者不來；頻譜三件事證據強弱不同；台灣最後 |
 | 4 發射成本 | `spacex-cheapest-still-raising-price`（Q162 v1.2，2026-12-24 補星艦兩節都接回；舊版 v1、v1.1 在 `research/spacex-cheapest-still-raising-price/`） | Falcon 9 牌價四年漲兩成，每公斤還是全世界最便宜；對手的售價、有的連成本都在它的牌價之上；回收省下的錢留在公司養 Starlink 和星艦。財務長會議摘要查過：第 2 篇不用改，第 3 篇的衛星回傳可出 v2.1（等 Clarence） |
 | 5 Wi-Fi 直連衛星 | 未發佈（Q178 排隊，2026-12-14 收） | SpaceX 12/7 向 FCC 要求多開 205 MHz（5.8、7 GHz）讓一般 Wi-Fi、藍牙裝置直連衛星；接第 3 篇頁 06 頻譜那段，講免執照頻段和手機直連差在哪 |
 | 6 自家 AI 晶片 | 未發佈（Q198 排隊，2026-12-17 收） | 路透：SpaceX 找博通做自家 AI 晶片、最快 2028 年中生產、設計可能到 2029、台積電代工，Elon 回「Not true」，報導真假列為第一件要查的；大公司自研晶片真的比買輝達省嗎、要幾年；接第 2 篇 AI 花錢，2028 日期進第 1 篇對帳 |
