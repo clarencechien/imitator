@@ -300,7 +300,7 @@ IBM 2027 agent 預測（Q253）歸「AI 變快了，工作呢？」系列，不�
 
 **LLM 使用者差異／鏡子**：`ai-mirror-1`（上篇，同一個工具為什麼結果差這麼多）→ `ai-mirror-2`（下篇，鑑別力寫成 repo 裡可執行的工件）→ `ai-mirror-3`（第三篇，測試在測什麼）；延伸一 `agent-survival-2026h2`（2026H2 Agent 生存指南）→ 延伸二 `everyone-an-architect`（人人都是建築師，原本自標第三篇，11-24 改標）；相關 `no-read-1`。2026-11-24 改 v3 後換新 slug 發佈，`ai-amp-or-mir`、`ai-amp-or-mirror-2`、`llm-testing-essence` 是 v1 舊版（owner 是別組，inbox 改不了），已被 `ai-mirror-1`／`-2`／`-3` 取代
 
-**退休**（推測）：`retire-floor-basics`（地板有多硬）→ `retire-floor-playbook`（實戰篇，用法用量）→ `rent-ratio-or-scale`（番外：租與買，差的是盤子）；相關 `three-pensions-plain`、`bysq-report-tw-case`（只在 R2）、`bysq-report-twvt`、`four-percent-rule`
+**退休**：見上面「退休」一節。
 
 **架構系列**（工程師向）：`agent-arch` → `agent-arch-2` → `agent-arch-3` → `agent-arch-4` → `agent-arch-5` → `agent-arch-6`；平行：`test-agent-arch`、`actor-to-durable-objects-v2`（最新版，同題舊版 `actor-to-durable-objects*`）
 
@@ -309,6 +309,25 @@ IBM 2027 agent 預測（Q253）歸「AI 變快了，工作呢？」系列，不�
 **91APP**：`91app-breach-findings` → `91app-inner-doors`（續報）
 
 **外送專法**：`delivery-pay-floor`；`second-read`（二校，更正說明欄）
+
+## 退休（三部曲已上線；續篇 3 集＋1 番外，規劃中，2026-12-24 定）
+
+題目、順序以 `research/questions.md`「退休系列」為準。三部曲算「錢夠不夠」，續篇講「要用的那天拿不拿得出來」。
+
+| 篇 | slug | 主軸 |
+|---|---|---|
+| 三部曲 1 | `three-pensions-plain` | 三筆退休金，只有一筆寫著你的名字 |
+| 三部曲 2 | `retire-floor-basics` | 一千萬夠不夠，先問地板有多硬 |
+| 三部曲 3 | `retire-floor-playbook` | 實戰篇：退休金的用法用量 |
+| 三部曲 番外 | `rent-ratio-or-scale` | 租與買，差的是盤子 |
+| 續 1 錢一次到手 | 未發佈（R11） | 60 歲領出勞退那一大筆，一次買還是分批買；要不要再平衡 |
+| 續 2 身體先倒 | 未發佈（R09） | 失能險、長照險、政府長照三把尺，同一場病為什麼有的賠有的不賠 |
+| 續 3 錢卡在房子裡 | 未發佈（R08） | 以房養老：每月拿多少，人走了以後債誰還 |
+| 番外 提早不上班 | 未發佈（Q260） | 「40 歲靠投資退休」的故事漏掉哪幾行，換成台灣勞健保怎麼算 |
+
+**相關**：`bysq-report-tw-case`（只在 R2）、`bysq-report-twvt`、`forties`、`four-percent-rule`、`japan-insurer-bailout-report-extra`（四國年金、長照和退休帳戶比較）。
+
+**跟台灣人財商的分工**（2026-12-24 兩邊對過，兩個系列不合併）：失能與長照歸 R09，父母留下的債、三個月期限和查遺產歸 R08，怎麼投和再平衡歸 R11；美國遺產稅歸 R10；Q97 只講誰開 TISA、錢是不是新存的，自提試算連 `three-pensions-plain`，各國帳戶比較連 `japan-insurer-bailout-report-extra`。只連結不列入：Q203、Q262、Q196、Q26。
 
 ## 自動研究（bot 發佈）
 
