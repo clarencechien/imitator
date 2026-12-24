@@ -186,6 +186,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 系列候選（排隊） | Q279 AI 代理的影子公司 | 代理互相下指令、自己訂規定，平常沒出事時人讀不讀得懂；接 `ai-wedding-break-in-not-stopped`（出事時誰沒擋）、`agents-checks-not-titles`（誰檢查）、`ai-lab-internal-models`（METR） |
 | 相關 | Q228 Brin 親自分算力、Gemini 三位技術負責人走光（排隊，FT 轉述） | 接 `ai-lab-internal-models`（Q36）的算力分配、Q214／Q226 的加速說法；Google 押遞迴自我改進，對照 Q127 xAI 把算力當生意 |
 | 相關 | Q245 老闆裝懂、員工裝嗨（排隊，BCG 76% 對 31%、Pluralsight 91%／79%、Hahow 台灣白皮書） | 接 Q226 的「用過 AI ≠ 改了流程」：Q226 看個人，Q245 看組織裡上下的認知落差；也接 Q80 省下的時間去了哪 |
+| 相關 | Q282 AI 老是抓錯檔，該換更貴的模型還是先寫下公司規則（排隊，2026-12-24 收） | 接 Q226 的「用過 AI ≠ 改了流程」和 Q212 的說明檔研究：Q212 講寫程式的用法，Q282 講不寫程式的團隊 |
 | 相關 | Q252 OpenAI 第一份公益報告（送 GPT） | 12 億週活躍、沒有第三方查核：公益公司被要求什麼、誰在查；跟 `ai-wedding-break-in-not-stopped`（Q249）同屬「AI 公司自己交的報告」 |
 | 相關 | agent 帳單與架構：Q217 快取斷點、清 context 帳單差 3.4 倍（送 GPT，2026-12-19）；多 agent 是否比單一 agent 強見 `one-hard-task-many-agents`（Q221） | 接 agent 團隊與架構系列，發佈時互連 |
 
