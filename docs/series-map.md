@@ -345,7 +345,7 @@ IBM 2027 agent 預測（Q253）歸「AI 變快了，工作呢？」系列，不�
 
 **91APP**：`91app-breach-findings` → `91app-inner-doors`（續報）
 
-**外送專法**：`delivery-pay-floor`；`second-read`（二校，更正說明欄）
+**外送專法**：`delivery-pay-floor`；`second-read`（二校，更正說明欄）；續篇 Q298（未寫：專法的錢是不是從全職搬到兼職，只談分配，前兩篇算的是平均）；相關 Q110（零工與計程車整體，未寫）
 
 ## 退休（三部曲已上線；續篇 3 集＋1 番外，規劃中，2026-12-24 定）
 
