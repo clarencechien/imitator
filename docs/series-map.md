@@ -186,6 +186,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 賣給第二家店（上） | `app-cheap-second-shop-hard`（Q69 v1.5） | 懂產業的人下場做軟體，成功率多高：下場換到的是知道賣給誰、錢從哪裡收，成功率還是千分之幾；頁 08 才講 AI，連到「做出來之後」 |
 | 自己用 vs 拿去賣（下） | `ai-apps-more-made-few-paid`（Q131 v1.1） | AI 讓一般人做得出來之後：做的變多了，收得到錢的還是少數；接上集結論 |
 | 相關 | Q254 AI 真的是寫程式的印刷機嗎，抄寫員後來去哪了（排隊，Lex Fridman 507 的 Boris Cherny） | 拿印刷術的歷史驗「以後寫最多軟體的不是工程師」；接上面三篇和 `musk-code-ends-typing-shrinks`，只連不重寫 |
+| 相關 | Q303 軟體沒有護城河了嗎，AI 重做別人的 App 之後還剩什麼（未發佈，排隊；起點是 Steven Troughton-Smith〈End Of An Era〉） | 只問「被抄之後還剩什麼」：重做成本、法律、有沒有人用；接 `ai-built-it-few-users`、`ai-apps-more-made-few-paid`、`musk-code-ends-typing-shrinks`，只連不重寫 |
 | 相關 | Q265 AI 的品味真的比多數人好嗎（排隊，2026-12-22 收，X 上 signüll 改口） | 盲測常贏、標示 AI 就扣分：把「品味」拆開看哪一塊還值錢；接 `freelancers-lose-clients-first`（Q208）的接案價格，跟 Q197（AI 寫的書）、Q148（AI 歌）只互相引用 |
 | 相關 | Q266 AI 公司為什麼都在教模型蓋 3D 世界，會蓋就代表懂嗎（排隊，2026-12-22 收） | 看起來像和物理上對是兩把尺；接 `ai-plays-diablo-hand-or-brain`（Q79）和 Q190 的電腦操作，那兩題是操作，這題是蓋出來 |
 | 自架 agent | `self-hosted-agent-side-job`（2026-12-17，Q50 v2；12-19 v3 台灣四家付費能用、少了付款和簡訊） | 五家現成的全天候助理 12 月都上線；自己架是多一份兼差，在家或在雲都一樣；台灣的理由是 LINE；多開 agent 是拿 token 換時間。連 `agent-arch-3`、`loop-engineering`、`agent-survival-2026h2`、`agent-guide-2026h2` |
