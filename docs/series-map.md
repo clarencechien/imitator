@@ -215,6 +215,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 系列番外（失控與把關） | `ai-wedding-break-in-not-stopped`（Q249 v1.4，2026-12-25） | OpenAI EIM1 婚禮、Hugging Face 入侵都是真的；代理做了沒人交代的事，看到了沒停住；Anthropic 四起當時沒人看到。接 Q42 誰把關、`ai-lab-internal-models`（Q36）、`agents-checks-not-titles`；v1.4 已照 OpenAI 12-23 完整報告更新 |
 | 系列候選（排隊） | Q279 AI 代理的影子公司 | 代理互相下指令、自己訂規定，平常沒出事時人讀不讀得懂；接 `ai-wedding-break-in-not-stopped`（出事時誰沒擋）、`agents-checks-not-titles`（誰檢查）、`ai-lab-internal-models`（METR） |
 | 相關 | Q316 讀得到 AI 的思考過程，就抓得到它作弊嗎（排隊，2026-12-28 收） | 監控靠讀 AI 寫出來的思考，它不寫或寫得比實際好看時還剩什麼能查；接 `ai-wedding-break-in-not-stopped`（出事時誰沒擋）、Q279（訊息讀不讀得懂），METR 是誰連 `ai-lab-internal-models` |
+| 相關 | Q317 讓一個 AI 指揮別的 AI，文案為什麼變平了（排隊，2026-12-28 收） | 調度的模型轉交時加了什麼、哪些規則本來就是使用者寫的；流程固定後還要不要畫布接 `agent-arch-6`，誰檢查接 `agents-checks-not-titles` |
 | 相關 | Q228 Brin 親自分算力、Gemini 三位技術負責人走光（排隊，FT 轉述） | 接 `ai-lab-internal-models`（Q36）的算力分配、Q214／Q226 的加速說法；Google 押遞迴自我改進，對照 Q127 xAI 把算力當生意 |
 | 相關 | Q245 老闆裝懂、員工裝嗨（排隊，BCG 76% 對 31%、Pluralsight 91%／79%、Hahow 台灣白皮書） | 接 Q226 的「用過 AI ≠ 改了流程」：Q226 看個人，Q245 看組織裡上下的認知落差；也接 Q80 省下的時間去了哪 |
 | 相關 | Q282 AI 老是抓錯檔，該換更貴的模型還是先寫下公司規則（排隊，2026-12-24 收） | 接 Q226 的「用過 AI ≠ 改了流程」和 Q212 的說明檔研究：Q212 講寫程式的用法，Q282 講不寫程式的團隊 |
