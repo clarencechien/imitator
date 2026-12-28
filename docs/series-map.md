@@ -428,6 +428,7 @@ IBM 2027 agent 預測（Q253）歸「AI 變快了，工作呢？」系列，不�
 - `vpn-sponsor-prepaid`（2026-12-20，Q244 v1.3，單篇；Q244 thread 負責、不走每日自動研究；原稿、v1–v1.2 在 `research/vpn-sponsor-prepaid/`）：VPN 業配那麼多，花的是你預付的錢（S&P 評等報告：Nord EBITDA 率 2024 年 7.4%、找客人成本幾個月回本；Google、Cloudflare、Apple 免費 VPN；VPN 加密哪一段、DoH／ECH、Tor、無痕；Kape 2022 年報：行銷占營收 37%、當年實付約 61%；NordVPN 新客分 40%／月繳 100%、續約分 30%，續約價約 4 倍；四家母公司＋評測網站；FOCI 2025 免費 VPN 秘密家族 9.72 億下載；誰需要 VPN；VPN 公司賣 eSIM）。相關：Q215（1Password，同屬靠業配獲客的資安訂閱品）、2025 `headscale`（企業 VPN 技術，不重疊）、2025 `hook-vs-joeman`／`terry-vs-gooaye`（從 YouTuber 端算收入，這篇從廣告主端算）。
 - （排隊，Q310，2026-12-28 收）Threads 業配文的錢怎麼流：平台分潤和業配是兩條錢路。單篇；跟 `vpn-sponsor-prepaid`（Q244，單一行業為何付得起業配）互連，Q104（假員工長文詐騙）只引用。
 - （排隊，Q313，2026-12-28 收）Evernote 從 350 人砍到 20 人，是 AI 的功勞嗎：單篇，接 `ai-headcount-ledger`（Q02），用被收購的單一產品對帳；速度怎麼量引用「AI 變快了，工作呢？」系列，不重講。
+- （排隊，Q311，2026-12-28 收）「反指標克雷默」照著反做賺不賺：單篇，不屬 FOMO 系列（FOMO 講什麼時候追進去，這篇講照誰的話買）；持股重疊的問題歸 ETF 系列。
 - 其餘自動研究依 `research/questions.md` 排隊，發佈後在這裡補一行。
 
 ## 2025 冷飯重製（新取代舊）
