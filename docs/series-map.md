@@ -358,6 +358,8 @@ IBM 2027 agent 預測（Q253）歸「AI 變快了，工作呢？」系列，不�
 
 **架構系列**（工程師向）：`agent-arch` → `agent-arch-2` → `agent-arch-3` → `agent-arch-4` → `agent-arch-5` → `agent-arch-6`；平行：`test-agent-arch`、`actor-to-durable-objects-v2`（最新版，同題舊版 `actor-to-durable-objects*`）
 
+**數位同事**（列表系列名，2026-12-29 定）：`actor-to-durable-objects-v2`（EP1，演員登台）→ `pattern-story`（EP2，同事換了職業）→ `sdlc-seal`（EP3，帽子可以借，印章借不走）
+
 **jevlike**：`jevlike-tw-script`（繁簡字形，只在 R2）、`jevlike-primer`、`jevlike-audio`（這條線收了）
 
 **91APP**：`91app-breach-findings` → `91app-inner-doors`（續報）
