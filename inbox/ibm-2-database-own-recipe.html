@@ -1,0 +1,867 @@
+<!doctype html>
+<!-- 主軸：IBM 發明的東西沒有被偷，想法、語法、標準都是它自己公開給的；自家大型主機上的生意它守住了，留空的是「裝在別家機器上」的那一塊，後來長大的是那一塊（後半句是當事人的解讀）。先傳出去的是論文，人是後來才走的；SAP、Oracle、Hadoop、HANA 不是同一群人。 -->
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="imitator-origin" content="autoresearch Q255">
+<meta name="imitator-style" content="v3">
+<meta name="imitator-register" content="說書 — 一張一張打孔卡翻過去，每張卡一個場面：IBM 發表出來的做法，後來是誰的生意；哪些是給的、哪些是留的、哪一塊沒去做">
+<meta name="imitator-reference" content="1960 年代機房裡的 80 欄打孔卡，鮭魚色卡紙那一批：切掉一角、卡頭一行印字、底下是墨綠印的欄位數字">
+<meta name="imitator-paper" content="hsl(20 40% 92%)">
+<meta name="imitator-accent" content="hsl(176 64% 21%)">
+<title>IBM 沒被偷，配方自己公開｜IBM 說書 EP2</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* imitator report chassis — v3
+ *
+ * Source: https://github.com/clarencechien/imitator/blob/main/style/report.css
+ * How to use it: https://github.com/clarencechien/imitator/blob/main/style/STYLE.md
+ *
+ * This is NOT a house style. A report here is an essay with a point of view —
+ * it should look like someone made it, not like it came off a line. So this
+ * file fixes only what every report must get right no matter its voice:
+ * readability, structure, responsiveness, dark mode, motion hygiene, print.
+ *
+ * Everything that carries voice — paper and ink colours, the accent, which
+ * typefaces do which job, how big the headline is, how sections are signposted
+ * — is yours to choose per report. The tokens in §1 are the seams: override
+ * them in a <style> block AFTER this one and the whole chassis follows.
+ *
+ * Paste this file verbatim. Do not link it at runtime.
+ */
+
+/* ── §1 Tokens ───────────────────────────────────────────────────────────
+ *
+ * Override any of these per report. The defaults are a plain warm neutral —
+ * deliberately unremarkable, so a report that overrides nothing is readable
+ * but obviously unfinished. Redefine BOTH modes: dark is chosen, never an
+ * automatic flip.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- voice: expect to override every one of these --- */
+  --paper: #fbfbfa;        /* page */
+  --card: #ffffff;         /* raised surface */
+  --ink: #1a1a19;          /* primary text */
+  --ink-2: #4a4a46;        /* secondary text */
+  --mist: #6b6b68;         /* labels, captions, axis ticks */
+  --rule: #e6e6e3;         /* hairlines */
+  --rule-hard: #d3d3ce;    /* the one heavy rule per section */
+  --accent: #b0552b;       /* links, the coloured word, section numbers */
+  --accent-soft: #efe7df;  /* accent at wash strength — chips, marks */
+
+  /* --- faces: four jobs. Give them real families; --disp and --serif may be
+         the same as --sans if the report's voice is plain. --- */
+  --sans:  ui-sans-serif, system-ui, -apple-system, "Noto Sans TC",
+           "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --disp:  var(--sans);    /* headlines */
+  --mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- type scale ---
+     Body is deliberately large: this is long-form prose in Chinese, read on a
+     phone as often as a laptop. 17px is the floor, not the target. */
+  --fs-body: clamp(1.0625rem, 1.01rem + .28vw, 1.1875rem);   /* 17 → 19 */
+  --fs-sm:   clamp(.875rem, .85rem + .12vw, .9375rem);       /* 14 → 15 */
+  --fs-xs:   .8125rem;                                        /* 13 — labels only */
+  --lh-body: 1.85;         /* CJK needs more leading than Latin */
+
+  --fs-display: clamp(2.6rem, 1.4rem + 5.4vw, 5.25rem);      /* the one big headline */
+  --fs-1: clamp(1.85rem, 1.45rem + 1.9vw, 2.75rem);
+  --fs-2: clamp(1.4rem, 1.24rem + .78vw, 1.85rem);
+  --fs-3: clamp(1.14rem, 1.08rem + .3vw, 1.32rem);
+
+  /* --- spacing --- */
+  --sp-1: .25rem; --sp-2: .5rem;  --sp-3: .75rem; --sp-4: 1.15rem;
+  --sp-5: 1.75rem; --sp-6: 2.75rem; --sp-7: 4.5rem;
+
+  --radius: 10px;
+  --measure: 34em;         /* prose column ≈ 34 CJK characters */
+  --page: 46rem;           /* text column */
+  --page-wide: 66rem;      /* wide devices: tables, figures, tile rows */
+
+  /* How far a wide device spills into the gutter on each side. Bounded by the
+     gutter that actually exists, so it can never push the page sideways. */
+  --bleed: min((var(--page-wide) - var(--page)) / 2, max(0px, (100vw - var(--page)) / 2));
+
+  /* --- motion ---
+     Strong curves only. The built-in CSS easings are too weak to read as
+     intentional, and ease-in on anything a reader is watching feels sluggish. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 160ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;       /* entrances only — never a UI response */
+}
+
+/* Dark is a second set of choices, not an inversion. Declared under both
+   scopes so an in-page toggle wins either way. A report that overrides the
+   light tokens MUST override these too. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --paper: #191917; --card: #222220;
+    --ink: #eeeeec; --ink-2: #b8b8b3; --mist: #9a9a95;
+    --rule: #333331; --rule-hard: #454542;
+    --accent: #e08a5c; --accent-soft: #3a2f28;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #191917; --card: #222220;
+  --ink: #eeeeec; --ink-2: #b8b8b3; --mist: #9a9a95;
+  --rule: #333331; --rule-hard: #454542;
+  --accent: #e08a5c; --accent-soft: #3a2f28;
+}
+
+/* Chart series colours are NOT part of the voice. They are the one palette a
+   report must not re-pick: the order is what keeps adjacent series apart under
+   colour blindness, and it was validated with a tool rather than an eye. Use
+   them in order, never cycle past --c6. */
+:root {
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a;
+  --c4: #eda100; --c5: #e87ba4; --c6: #008300;
+  --good: #0ca30c; --warn: #fab219; --critical: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --c1: #3987e5; --c2: #d95926; --c3: #199e70;
+    --c4: #c98500; --c5: #d55181; --c6: #008300;
+  }
+}
+:root[data-theme="dark"] {
+  --c1: #3987e5; --c2: #d95926; --c3: #199e70;
+  --c4: #c98500; --c5: #d55181; --c6: #008300;
+}
+
+/* ── §2 Base & readability ───────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--fs-body)/var(--lh-body) var(--sans);
+  overflow-wrap: break-word;
+  line-break: strict;
+  -webkit-text-size-adjust: 100%;
+  /* Progressive: tightens CJK punctuation where the browser supports it. */
+  text-spacing-trim: trim-start;
+}
+
+p { text-wrap: pretty; }
+h1, h2, h3, h4, .display { text-wrap: balance; }
+
+img, svg, video, canvas { max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: from-font; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px;
+}
+::selection { background: var(--accent-soft); }
+
+/* ── §3 Layout ───────────────────────────────────────────────────────────── */
+
+.report {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(2rem, 1.2rem + 3.5vw, 5rem) clamp(1.15rem, .7rem + 2.4vw, 2.5rem) 6rem;
+}
+.report > * { max-width: var(--measure); }
+/* Figures, tables and full-width devices opt out of the prose measure. A
+   <section> or <article> is a pass-through: it must not inherit the measure,
+   or every table inside it is trapped at 34em — so the prose cap is re-applied
+   to its children instead. */
+.report :is(figure, .table-scroll, .wide, hr, .tiles, .cols, .banner) { max-width: none; }
+.report > :is(section, article) { max-width: none; }
+.report > :is(section, article) > * { max-width: var(--measure); }
+.report > :is(section, article) > :is(figure, .table-scroll, .wide, hr, .tiles, .cols, .banner) { max-width: none; }
+/* Grid items get min-width: 0 so one unbreakable string cannot widen the track.
+   Any grid you write yourself needs the same — see STYLE.md. */
+.cols > *, .tiles > * { min-width: 0; }
+.cols  { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.tiles { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin-block: var(--sp-5); }
+.card  { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--sp-5); }
+
+/* The text column stays narrow; the wide devices breathe out into the gutter.
+   Tables get this by default — a table trapped at the prose measure is the
+   single most common way a report becomes unusable on a desktop. .wide opts
+   anything else in (a tile row, a chart, a figure).
+
+   It widens by whatever gutter actually exists and no more, so it can never
+   push the page sideways — which the obvious `width + 50% margin` breakout
+   does the moment its percentage resolves against the wrong box.
+   Declared last on purpose: any component using the `margin` shorthand would
+   otherwise zero out the inline margins this depends on. */
+.wide, .table-scroll { margin-inline: calc(-1 * var(--bleed)); }
+
+/* ── §4 Structure & editorial devices ────────────────────────────────────── */
+
+/* The headline. .display is the one oversized thing in the document; a
+   coloured <em> inside it is the report's signature — use it once. */
+.display {
+  font-family: var(--disp);
+  font-size: var(--fs-display);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  font-weight: 700;
+  margin: 0 0 var(--sp-4);
+}
+.display em { font-style: normal; color: var(--accent); }
+
+h1, h2, h3 { font-family: var(--disp); line-height: 1.25; letter-spacing: -.012em; margin: 0; font-weight: 680; }
+h1 { font-size: var(--fs-1); }
+h2 { font-size: var(--fs-2); margin: var(--sp-7) 0 var(--sp-4); }
+h3 { font-size: var(--fs-3); margin: var(--sp-5) 0 var(--sp-2); }
+h2 + h3 { margin-top: var(--sp-4); }
+p, ul, ol { margin: 0 0 var(--sp-4); }
+li + li { margin-top: var(--sp-2); }
+
+/* The signpost. Mono, letterspaced, small — it gives a document a spine:
+   序幕 · PROLOGUE / 01 · VOCABULARY / 第一幕 · 1973 */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex; align-items: center; gap: var(--sp-3);
+  margin: var(--sp-7) 0 var(--sp-2);
+}
+.eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.eyebrow + h2 { margin-top: 0; }
+
+.lede { font-size: 1.15em; line-height: 1.7; color: var(--ink-2); }
+.byline { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .06em; color: var(--mist); }
+
+/* A sentence worth stopping on. Not a highlighter pen on a whole paragraph. */
+.mark { background: var(--accent-soft); box-shadow: 0 0 0 .18em var(--accent-soft); border-radius: 2px; }
+
+/* An inverted label that interrupts the column: 接回 VOL.1 */
+.chip {
+  display: inline-block; background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em;
+  padding: .2em .55em; border-radius: 3px; vertical-align: .08em;
+}
+.chip.soft { background: var(--accent-soft); color: var(--ink-2); }
+
+/* A line pulled out of the argument, set large. Never a repeat of the lede. */
+.pull {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem);
+  line-height: 1.5; color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding: var(--sp-2) 0 var(--sp-2) var(--sp-5);
+  margin-block: var(--sp-6);
+}
+
+blockquote { margin-block: var(--sp-5); padding-left: var(--sp-5); border-left: 2px solid var(--rule-hard); color: var(--ink-2); }
+.note { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--card); padding: var(--sp-5); margin-block: var(--sp-6); }
+.note > :last-child { margin-bottom: 0; }
+.note .head { font-weight: 680; margin-bottom: var(--sp-2); }
+.note.good { border-left-color: var(--good); }
+.note.warn { border-left-color: var(--warn); }
+.note.critical { border-left-color: var(--critical); }
+
+code, kbd, samp { font-family: var(--mono); font-size: .88em; }
+/* A URL or a scope string inside <code> has no break opportunity, so it becomes
+   the min-content width of everything containing it. Inside a grid track — whose
+   default min-width is auto, i.e. min-content — that one string widens the track
+   past the viewport and the whole page scrolls sideways. Breaking it here fixes
+   the cause; see also the note on custom grids in STYLE.md. */
+:not(pre) > code {
+  background: var(--accent-soft); padding: .12em .4em; border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: var(--card); border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent); border-radius: var(--radius);
+  padding: var(--sp-5); overflow-x: auto;
+  font-size: var(--fs-sm); line-height: 1.7;
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin-block: var(--sp-7); }
+
+/* ── §5 Figures, charts, tables ──────────────────────────────────────────── */
+
+.stat { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); }
+.stat .label { font-size: var(--fs-xs); color: var(--mist); margin: 0 0 var(--sp-1); }
+.stat .value { font-family: var(--disp); font-size: 1.75rem; font-weight: 680; line-height: 1.15; letter-spacing: -.02em; }
+.stat .delta { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-1); display: flex; align-items: center; gap: .3em; }
+.delta.up::before   { content: "▲"; font-size: .8em; color: var(--good); }
+.delta.down::before { content: "▼"; font-size: .8em; color: var(--critical); }
+
+/* At most one per report. */
+.hero { font-family: var(--disp); font-size: clamp(3rem, 2rem + 4vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; margin: var(--sp-2) 0; }
+
+figure { margin-block: var(--sp-6); }
+figure > .title { font-family: var(--disp); font-size: var(--fs-3); font-weight: 680; margin: 0 0 var(--sp-1); }
+figure > .subtitle, figure > figcaption { font-size: var(--fs-sm); color: var(--mist); }
+figure > .subtitle { margin: 0 0 var(--sp-4); }
+figure > figcaption { margin-top: var(--sp-3); }
+
+/* A viewBox scales the TEXT too: let a chart shrink freely to a 375px screen
+   and its 12px labels render at 6px. So the rendered width is bounded and the
+   chart scrolls in its own box below the floor, like a wide table.
+   Author charts on a 640-unit viewBox with font-size 12. */
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; height: auto; width: 100%; min-width: 34rem; max-width: 44rem; overflow: visible; }
+.chart .grid  { stroke: var(--rule); stroke-width: 1; }
+.chart .axis  { fill: var(--mist); font-size: 12px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.chart .label { fill: var(--ink-2); font-size: 12px; font-family: var(--sans); }
+.chart .line  { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot   { stroke: var(--card); stroke-width: 2; }
+.chart .bar   { rx: 4; }
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: var(--fs-sm); color: var(--ink-2); margin-top: var(--sp-3); }
+.legend .key { display: inline-flex; align-items: center; gap: .45em; }
+.legend .swatch { width: .7em; height: .7em; border-radius: 2px; flex: none; }
+
+.datatable > summary {
+  cursor: pointer; font-size: var(--fs-sm); color: var(--mist);
+  padding: var(--sp-2) 0; min-height: 44px;
+  display: flex; align-items: center; gap: .4em; list-style: none;
+}
+.datatable > summary::-webkit-details-marker { display: none; }
+.datatable > summary::before { content: "▸"; transition: transform var(--dur-fast) var(--ease-out); }
+.datatable[open] > summary::before { transform: rotate(90deg); }
+
+/* Every table lives in this wrapper: it scrolls itself instead of widening
+   the page. On a desktop it should never need to — cells wrap and the wrapper
+   widens into the gutter. On a phone a table with real columns still has to
+   scroll, and that is the correct trade: a model number broken across three
+   lines is worse than a swipe. `overscroll-behavior-inline` keeps that swipe
+   inside the table instead of dragging the page or triggering back-navigation. */
+.table-scroll { overflow-x: auto; overscroll-behavior-inline: contain; margin-block: var(--sp-5); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+
+/* Phone: the first column is the row's label — pin it, so what you are reading
+   the specs OF stays on screen while you swipe through them, and the shadow at
+   its edge says there is more to the right. Add .plain to opt a table out (a
+   two-column table, or one whose first column is not a label). Semantics are
+   untouched: nothing here changes `display`, so the table is still a table to
+   a screen reader. */
+@media (max-width: 40rem) {
+  .table-scroll:not(.plain) :is(th, td):first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--card);
+    box-shadow: 1px 0 0 var(--rule), 7px 0 7px -7px rgb(0 0 0 / .22);
+  }
+  .table-scroll:not(.plain) th:first-child { z-index: 2; }
+}
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 620; color: var(--ink-2); background: var(--card); position: sticky; top: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Cells wrap by default: nowrap makes a table's min-content width the sum of
+   every cell's longest unbroken line, which is what forces the horizontal
+   scroll. Opt individual cells out — a model number, a date, a figure — with
+   .nowrap. (`.wrap` is the old opt-in, kept so it stays a no-op.) */
+.nowrap, td.nowrap, th.nowrap { white-space: nowrap; }
+td.wrap { white-space: normal; }
+/* A mono sub-label under a term, the way a glossary sets it. */
+td .sub { display: block; font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em; color: var(--mist); text-transform: uppercase; margin-top: .15em; }
+
+/* ── §6 Motion ───────────────────────────────────────────────────────────────
+ *
+ * A report is read, not operated, so motion here has exactly one job: mark
+ * arrival. Entrances only, on the reader's own scroll, and only for elements
+ * that carry a beat — a section opening, a figure, a pulled line. Never on
+ * body paragraphs, and never anything that has to finish before the reader
+ * can read.
+ *
+ * All of it is progressive: without scroll-driven animation support every
+ * element is simply already visible. Nothing is gated behind motion.
+ */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes reveal-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    /* Group entrance: 30–80ms between items reads as one gesture. Longer
+       feels slow, and it is decorative — nothing waits for it. */
+    .stagger > * { animation: reveal-in var(--dur-slow) var(--ease-out) both; }
+    .stagger > :nth-child(2) { animation-delay: 60ms; }
+    .stagger > :nth-child(3) { animation-delay: 120ms; }
+    .stagger > :nth-child(4) { animation-delay: 180ms; }
+    .stagger > :nth-child(n+5) { animation-delay: 240ms; }
+  }
+}
+
+/* The theme toggle: one fixed button that flips data-theme on <html>. It exists
+   because a reader whose every device is dark can otherwise never see the light
+   palette a report designed — and vice versa. State lives in a variable (storage
+   APIs throw in the sandbox), so it resets on reload; that is the correct trade.
+   Until the reader clicks, <html> stays un-stamped and the page follows the
+   system. Markup and the five-line script are in STYLE.md, floor item 5. */
+.theme-toggle {
+  position: fixed; top: 1rem; right: 1rem; z-index: 20;
+  min-height: 44px; padding: .4rem .85rem;
+  background: var(--card); color: var(--ink-2);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  font: var(--fs-xs)/1 var(--mono); letter-spacing: .06em; cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--ink); }
+@media (max-width: 40rem) { .theme-toggle { top: auto; bottom: 1rem; } }
+
+/* Reading progress, drawn by the scroll position itself — no JS, no listener. */
+.progress {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 10;
+  background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .progress { animation: progress linear both; animation-timeline: scroll(root block); }
+  @keyframes progress { to { transform: scaleX(1); } }
+}
+@media (prefers-reduced-motion: reduce) { .progress { display: none; } }
+
+/* Pressable things acknowledge the press. Hover motion is gated — a touch
+   device fires :hover on tap and the animation reads as a glitch. */
+@media (hover: hover) and (pointer: fine) {
+  a[href], .chip, summary { transition: color var(--dur-fast) var(--ease-out); }
+}
+button:active, summary:active { transform: scale(.98); }
+button, summary { transition: transform var(--dur-fast) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Gentler, not zero: colour and opacity stay, movement goes. */
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* ── §7 Print & forced colours ───────────────────────────────────────────── */
+
+@media print {
+  :root { --paper: #fff; --card: #fff; --ink: #000; --ink-2: #333; --mist: #555; --rule: #ccc; }
+  .report { max-width: none; padding: 0; }
+  .report > * { max-width: none; }
+  .progress, .theme-toggle, .datatable > summary { display: none; }
+  .datatable { display: block; }
+  /* A scroll-driven entrance never runs on paper — without this, everything
+     marked .reveal prints as blank space. Content is never gated behind
+     motion; this is the rule that keeps that true. */
+  .reveal, .stagger > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  figure, .card, .stat, .table-scroll, .note, pre { break-inside: avoid; }
+  h2, h3, .eyebrow { break-after: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; }
+}
+
+@media (forced-colors: active) {
+  .card, .stat, .table-scroll, .note, pre, .chip { border: 1px solid CanvasText; }
+  .mark { background: Mark; color: MarkText; box-shadow: none; }
+}
+
+
+/* ── this report's voice ── */
+/* REGISTER:  說書 — 一張一張打孔卡翻過去，每張卡一個場面：IBM 發表出來的做法，後來是誰的生意；哪些是給的、哪些是留的、哪一塊沒去做。
+   REFERENCE: 1960 年代機房裡的 80 欄打孔卡，鮭魚色卡紙那一批：切掉一角、卡頭一行印字、底下是墨綠印的欄位數字。
+   PAPER:     打孔卡的鮭魚色卡紙 — 機房用顏色分批次，這一批偏橘粉，hue 20，飽和度 40%。
+   VOICE:     卡片上印欄位數字的墨綠只給章節編號、判定標記和連結；標題用宋體，像說書人的開場；數字和欄位名用等寬體；數字磚切掉左上角。
+   NOT:       企業簡報。沒有藍色、沒有箭頭往右上的成長圖。
+   RECENT:    paper 20° 28° 128° · accent 263° 168° 236° — 「IBM 說書」系列的第 2 篇，卡紙 20° 和墨綠 176° 沿用第 1 篇，同一疊卡片要看得出是同一批；跟 20°、28°、168° 相近是系列的關係，不另外換材料。 */
+:root {
+  --paper: hsl(20 40% 92%); --card: hsl(20 44% 96%);
+  --ink: hsl(20 28% 10%); --ink-2: hsl(20 16% 25%); --mist: hsl(20 10% 34%);
+  --rule: hsl(20 30% 82%); --rule-hard: hsl(20 20% 64%);
+  --accent: hsl(176 64% 21%); --accent-soft: hsl(176 36% 84%);
+  --bar: hsl(20 40% 88%);
+  --disp: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", ui-sans-serif, system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 3px;
+  --fs-display: clamp(2.3rem, 1.3rem + 4.2vw, 4.4rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --paper: hsl(18 16% 8%); --card: hsl(18 14% 11%);
+    --ink: hsl(24 30% 88%); --ink-2: hsl(24 16% 73%); --mist: hsl(22 10% 61%);
+    --rule: hsl(18 12% 19%); --rule-hard: hsl(18 10% 32%);
+    --accent: hsl(174 46% 66%); --accent-soft: hsl(176 30% 18%);
+    --bar: hsl(18 16% 14%);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: hsl(18 16% 8%); --card: hsl(18 14% 11%);
+  --ink: hsl(24 30% 88%); --ink-2: hsl(24 16% 73%); --mist: hsl(22 10% 61%);
+  --rule: hsl(18 12% 19%); --rule-hard: hsl(18 10% 32%);
+  --accent: hsl(174 46% 66%); --accent-soft: hsl(176 30% 18%);
+  --bar: hsl(18 16% 14%);
+}
+
+/* 卡頭：打孔卡最上面那一行印字 */
+.card-head { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--rule-hard); padding-block: var(--sp-4) var(--sp-5); margin-bottom: var(--sp-5); }
+.card-head .eyebrow { margin-top: 0; }
+.card-head .cols80 { font-family: var(--mono); font-size: .68rem; letter-spacing: .32em; color: var(--mist); white-space: nowrap; overflow: hidden; margin: var(--sp-4) 0 0; }
+
+/* 數字磚：切掉左上角，像一張卡 */
+.stat { clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px); padding-top: var(--sp-4); }
+.stat .n { display: block; font-family: var(--mono); font-weight: 600; font-size: clamp(1.45rem, 3.2vw, 2.1rem); line-height: 1.15; color: var(--ink); }
+.stat .l { display: block; color: var(--ink-2); font-size: .95rem; line-height: 1.6; margin-top: .4rem; }
+.stat .s { display: block; font-family: var(--mono); font-size: .78rem; color: var(--mist); margin-top: .35rem; }
+.tick { display: inline-block; font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; color: var(--accent); border: 1px solid var(--accent); border-radius: 2px; padding: .05em .5em; white-space: nowrap; vertical-align: .1em; }
+.tick.open { border-style: dashed; }
+.stat .tick { margin-bottom: .5rem; }
+
+blockquote.en { font-family: var(--mono); font-size: .95rem; border-left: 2px solid var(--accent); padding-left: var(--sp-4); margin-inline: 0; color: var(--ink-2); }
+.small { font-size: var(--fs-sm); color: var(--mist); }
+.answer-list { padding-left: 1.2em; }
+.answer-list li::marker { color: var(--accent); }
+.answer-list li + li { margin-top: .5em; }
+.pull { font-family: var(--disp); font-weight: 600; }
+figure > .title { font-family: var(--sans); }
+figure .table-scroll { margin-inline: 0; }
+.chart .axis, .chart .label { font-family: var(--sans); font-size: 13px; }
+.chart .label { fill: var(--ink-2); }
+
+/* 三種結論 */
+.verdicts { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-block: var(--sp-5); }
+.verdicts > div { min-width: 0; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: var(--sp-4); }
+.verdicts h3 { margin: 0 0 var(--sp-2); font-size: 1.05rem; }
+.verdicts ul { margin: 0; padding-left: 1.1em; font-size: .95rem; line-height: 1.7; color: var(--ink-2); }
+.verdicts li + li { margin-top: .35em; }
+
+/* 表：隔行一道淺色，欄位名用等寬體 */
+table.ledger tbody tr:nth-child(even) td { background: var(--bar); }
+table.ledger th { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .04em; border-bottom: 1px solid var(--rule-hard); }
+table.ledger tr.group td { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .14em; color: var(--accent); background: var(--card); border-top: 2px solid var(--rule-hard); padding-top: 1rem; }
+table.ledger td.src { font-size: var(--fs-xs); color: var(--mist); }
+
+/* 手機上表格不擠成一個字一行：給表一個最小寬度，讓它在自己的框裡橫向捲 */
+@media (max-width: 640px) { .table-scroll > table { min-width: 38rem; } .table-scroll > table.ledger { min-width: 44rem; } }
+
+/* 系列導覽 */
+.series-nav { border: 1px solid var(--rule-hard); border-radius: var(--radius); background: var(--card); margin-block: var(--sp-5); font-size: var(--fs-sm); line-height: 1.7; color: var(--ink-2); }
+.series-nav > div { padding: var(--sp-3) var(--sp-4); }
+.series-nav > div + div { border-top: 1px solid var(--rule); }
+.series-nav .k { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .1em; color: var(--accent); margin-right: .6em; white-space: nowrap; }
+.series-nav .here { color: var(--ink); font-weight: 500; }
+</style>
+<body>
+<div class="progress"></div>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">theme · auto</button>
+<main>
+<article class="report">
+<p class="ar-tag" style="font-family:var(--mono, ui-monospace, monospace);font-size:var(--fs-xs, .75rem);letter-spacing:.12em;color:var(--mist, #777);margin:0 0 var(--sp-5, 1.5rem);max-width:none">AUTORESEARCH · 自動研究 · Q255 · v1.8<span style="white-space:nowrap"> · 查詢日 2026-12-23</span></p>
+<header class="card-head">
+<p class="eyebrow">IBM 說書 · 第 2 篇</p>
+<h1 class="display">IBM 沒被偷，<br>配方是它自己<br><em>公開的</em></h1>
+<p class="lede">1970 年代後半，IBM 加州聖荷西研究室的 Don Chamberlin 接到一通電話。打來的人叫 Larry Ellison，開了一家沒人聽過的小公司，正照著 IBM 登在期刊上的論文做一套資料庫。他想讓自己的產品跟 IBM 還在實驗室裡的那一套完全相容，連出錯時跳出來的錯誤代碼都要同一個號碼。Chamberlin 去問主管，主管說不行，那是 IBM 機密。多年後，同事 Franco Putzolu 補了一句：那是唯一機密的部分。其他的，想法、語法、連語法的規則，IBM 都已經自己發表出來了。這是當事人 1995 年在老同事聚會上的回憶。</p>
+<p class="cols80" aria-hidden="true">0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9</p>
+</header>
+<nav class="series-nav" aria-label="這個系列">
+<div><span class="k">IBM 說書</span>四篇問同一個問題：IBM 先會的，後來是誰的。第 1 篇講 IBM 賣的那一整套，後三篇講整套裡的幾樣東西後來在誰手上。</div>
+<div><span class="k">第 1 篇</span><a href="https://imitator.ai-apps.work/r/ibm-1-system-what-you-want">〈系統可以請人裝，「要什麼」外包不了〉</a>　替大公司把系統裝起來這門生意，和六個買系統的案子。</div>
+<div><span class="k">第 2 篇 · 本篇</span><span class="here">〈IBM 沒被偷，配方是它自己公開的〉</span>　資料庫：IBM 想出來的，為什麼一提到它先想到別人。</div>
+<div><span class="k">第 3 篇</span><a href="https://imitator.ai-apps.work/r/ibm-3-pc-spec-toll">〈規格是 IBM 定的，過路費是別人收的〉</a>　個人電腦</div>
+<div><span class="k">第 4 篇</span><a href="https://imitator.ai-apps.work/r/ibm-4-sold-businesses">〈賣掉那天多半沒賣錯，大錢歸撐到最後的人〉</a>　IBM 賣掉的 32 個事業</div>
+<div><span class="k">番外</span><a href="https://imitator.ai-apps.work/r/ibm-extra-pxmart-hsu">〈教父走了，那幾筆錢老闆繼續花〉</a>　徐重仁到全聯那幾年</div>
+</nav>
+
+<section class="reveal"><p class="eyebrow">頁 00 · 答案先講</p><h2>IBM 把做法公開給了所有人；自家機器上的生意它守住了，留空的是別家機器上的那一塊</h2>
+<p>先講三個名詞。資料庫是公司放帳的大櫃子，訂單、庫存、薪水都收在裡面，要查得到，也不能弄丟。SQL 是向這個櫃子問問題的寫法，句子長得像英文，例如「找出上個月買超過一萬元的客人」。大型主機是占滿一個房間的大電腦，銀行記帳、航空公司訂位用的那一種。</p>
+<p>這一套東西是 IBM 的研究員想出來的。可是提到資料庫，大家先想到的公司是 Oracle。一般人的直覺是：IBM 發明了不賣，被 Oracle 撿走，甚至是偷走。翻當事人的紀錄，看到的不太一樣。</p>
+<div class="tiles wide stagger">
+<div class="stat"><span class="tick">誰先賣</span><span class="n">1979／1981</span><span class="l">Oracle 出貨的年份，和 IBM 第一個用 SQL 的產品的年份。想法是 IBM 的人 1970 年發表出來的，到這個產品隔了 11 年（自己算的）。</span><span class="s">Oracle 年表 · 電腦歷史博物館逐字稿</span></div>
+<div class="stat"><span class="tick">IBM 輸光了嗎</span><span class="n">34.6%／32.0%</span><span class="l">2001 年全部資料庫的新授權收入，IBM 對 Oracle。只算新一代的關聯式資料庫，是 Oracle 39.8%、IBM 34.1%。</span><span class="s">Gartner Dataquest（ClickZ 報導）</span></div>
+<div class="stat"><span class="tick">論文還是人</span><span class="n">0 位</span><span class="l">Oracle 1979 年出貨時，這一篇查得到的 IBM 出走者沒有一個在 Oracle。最早進去的一位是 1984 年。</span><span class="s">1995 年 SQL 聚會逐字稿</span></div>
+</div>
+<div class="pull reveal">想法、語法、標準，IBM 都公開給了。沒給的只有程式碼和錯誤代碼；早年沒去做的，是裝在別家機器上的那一塊。</div>
+<figure class="wide reveal"><p class="title">IBM 給出去三樣，留在手上三樣；沒去做的那一塊，後來是別人的</p><div class="chart"><svg viewBox="0 0 640 362" role="img" aria-label="IBM 公開給出去的有想法、語法和標準規格；留在手上的有程式碼、錯誤代碼和自家大型主機上的客戶；沒去做的是裝在別家機器上的資料庫，Oracle 從這一塊長大。" font-size="13"><title>IBM 公開給出去的有想法、語法和標準規格；留在手上的有程式碼、錯誤代碼和自家大型主機上的客戶；沒去做的是裝在別家機器上的資料庫，Oracle 從這一塊長大。</title><rect x="10" y="10" width="620" height="114" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="axis" x="26" y="34" text-anchor="start" style="font-weight:700">IBM 公開給出去的</text><text class="axis" x="612" y="79" text-anchor="end" style="font-size:30px;font-weight:700;opacity:.45">給了</text><text class="label" x="26" y="62" text-anchor="start" style="font-weight:700;font-size:14px">想法</text><text class="label" x="164" y="62" text-anchor="start">1970 年論文：把資料排成一張張表</text><text class="label" x="26" y="87" text-anchor="start" style="font-weight:700;font-size:14px">語法</text><text class="label" x="164" y="87" text-anchor="start">1974、1976 年論文：連規則都登</text><text class="label" x="26" y="112" text-anchor="start" style="font-weight:700;font-size:14px">標準</text><text class="label" x="164" y="112" text-anchor="start">把規格交給美國標準委員會</text><rect x="10" y="134" width="620" height="114" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="axis" x="26" y="158" text-anchor="start" style="font-weight:700">IBM 留在手上的</text><text class="axis" x="612" y="203" text-anchor="end" style="font-size:30px;font-weight:700;opacity:.45">留著</text><text class="label" x="26" y="186" text-anchor="start" style="font-weight:700;font-size:14px">程式碼</text><text class="label" x="164" y="186" text-anchor="start">外面的人拿不到</text><text class="label" x="26" y="211" text-anchor="start" style="font-weight:700;font-size:14px">錯誤代碼</text><text class="label" x="164" y="211" text-anchor="start">Ellison 打電話來要，被拒絕</text><text class="label" x="26" y="236" text-anchor="start" style="font-weight:700;font-size:14px">大型主機上的客戶</text><text class="label" x="164" y="236" text-anchor="start">IBM 的人說是數十億美元的生意</text><rect x="10" y="258" width="620" height="94" rx="3" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/><text class="axis" x="26" y="282" text-anchor="start" style="font-weight:700">IBM 早年沒去做的</text><text class="axis" x="612" y="317" text-anchor="end" style="font-size:30px;font-weight:700;opacity:.45">空著</text><text class="label" x="26" y="310" text-anchor="start" style="font-weight:700;font-size:14px">裝在別家機器上的資料庫</text><text class="label" x="26" y="335" text-anchor="start">Oracle 從這裡長大（當事人事後的說法，頁 07）</text></svg></div><figcaption>這張圖是這一篇整理的分法，不是哪一份文件的用語。上面兩格出自 <a href="https://www.mcjones.org/System_R/SQL_Reunion_95/">1995 年 SQL 聚會逐字稿</a>和 <a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">2007 年電腦歷史博物館的 IBM 場逐字稿</a>；最下面一格是當事人事後的解讀，依據見頁 07。</figcaption><details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>哪一格</th><th>內容</th><th>依據</th></tr></thead><tbody><tr><td class="nowrap">公開給出去的</td><td>想法（1970 年論文）；語法（1974、1976 年論文，含語法規則）；標準（把規格交給美國標準委員會）</td><td>1995 年 SQL 聚會逐字稿 p.15–16、p.52–53</td></tr><tr><td class="nowrap">留在手上的</td><td>程式碼；錯誤代碼；自家大型主機上的客戶</td><td>同上 p.15、p.49；2007 年 IBM 場逐字稿 p.20</td></tr><tr><td class="nowrap">沒去做的</td><td>裝在別家機器上的資料庫</td><td>2007 年 Oracle 場逐字稿 p.13；1995 年逐字稿 p.49（當事人的說法）</td></tr></tbody></table></div></details></figure>
+<h3>兩個容易混在一起的問題，先給答案</h3>
+<p><strong>本事是不是 IBM 的人帶出去，才變成大家都會？</strong>順序是先論文、後人。Oracle 1979 年出貨的時候，這一篇查得到的 IBM 出走者沒有一個在 Oracle。最早的一位 1976 年底就走了，去的是 Xerox；1980 年前後走得最多，去的是 Tandem 和一家叫 Esvel 的小公司。人後來確實重要，但最早傳出去的是印在期刊上的字（頁 04）。</p>
+<p><strong>SAP、Oracle、Hadoop、HANA 是不是「同一群專家」做的？</strong>不是。SAP 是五個 IBM 工程師出走開的，做的是財務、庫存這類軟體，不是資料庫。Oracle 的創辦人是讀 IBM 的論文。Hadoop 是照 Google 的論文做的，跟 IBM 沒有關係。HANA 是 SAP 自家的技術加上買來的公司。重複出現的是劇本：大公司把做法發表出來，外面的人照著做（頁 05）。</p>
+<p>結論分三種講。</p>
+<div class="verdicts wide">
+<div><h3><span class="tick">站得住的</span></h3><ul>
+<li>想法、語法、標準規格是 IBM 自己公開的；System R 的人自己說，Oracle 的程式碼裡沒有他們的東西（頁 01、02）。</li>
+<li>Oracle 1979 年出貨，比 IBM 第一個用 SQL 的產品早約兩年（頁 01）。</li>
+<li>先論文、後人：查得到的出走者，最早 1984 年才進 Oracle（頁 04）。</li>
+<li>2001 年 IBM 的資料庫授權收入跟 Oracle 差不多（頁 06）。</li>
+</ul></div>
+<div><h3><span class="tick">有條件的</span></h3><ul>
+<li>「IBM 留空的是別家機器」：這是 Oracle 和 IBM 當事人事後的解讀，沒有帳可以對（頁 07）。</li>
+<li>「能裝在各家機器上所以贏」：Ingres 也能，還是輸了。這一條解釋不了全部（頁 07）。</li>
+<li>DB2 是「數十億美元」的生意：IBM 的人這樣說，沒說是一年還是累計（頁 06）。</li>
+</ul></div>
+<div><h3><span class="tick open">查不到的</span></h3><ul>
+<li>DB2 歷年賺多少：IBM 沒有公布過（頁 06）。</li>
+<li>IBM 早一點推，會不會贏：沒辦法驗證（頁 10）。</li>
+<li>台灣企業的資料庫各家占多少：找不到公開統計（頁 08）。</li>
+<li>「同一群專家」這句話最早是誰說的：找不到出處（頁 05）。</li>
+</ul></div>
+</div>
+<p class="mark">這一篇站得住的講法是：IBM 的東西不是被拿走的，是它自己發表出來的；它沒有輸光，只是後來長得最快的那一塊，它當年沒有去做，後來做了也沒追上。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 01 · IBM 給了什麼 · 當事人回憶對得上</p><h2>IBM 把想法、語法、連語法規則都登在期刊上；說是機密的只有錯誤代碼</h2>
+<p>回到那通電話。1995 年，當年做這套東西的 IBM 老同事辦了一場聚會，全程錄音、整理成<a href="https://www.mcjones.org/System_R/SQL_Reunion_95/">逐字稿</a>。會上有人請 Chamberlin 講 Ellison 打電話來的事。他說，Ellison 聽說了 IBM 的實驗系統，想確定自己的產品跟它完全相容：</p>
+<blockquote class="en">“… he wanted to make sure that his product was fully compatible with it, right down to the error code values.” … “No – those are IBM Confidential.”<br>Franco Putzolu: “That was the only part that was confidential.”</blockquote>
+<p>翻譯：「他想確定自己的產品跟它完全相容，連錯誤代碼的數值都一樣。」主管 Frank King 回：「不行，那是 IBM 機密。」Putzolu 接話：「那是唯一機密的部分。」（逐字稿 p.15）</p>
+<p>這場聚會是事隔十幾年的回憶，下面引的另外幾場是 2007 年錄的。當事人記的年份和細節偶爾對不上，這一篇遇到就並列。</p>
+<h3>三樣東西，都是公開給的</h3>
+<p><strong>想法。</strong>1970 年 6 月，IBM 的研究員 Ted Codd 在期刊上發表一篇論文，主張把資料排成一張張表格，像試算表那樣，一列一筆、一欄一個項目，表和表之間靠共同的欄位對起來。這種做法叫「關聯式」。在這之前，資料多半排成樹狀，一層管一層，要查什麼得先知道路怎麼走。</p>
+<p><strong>語法。</strong>1974 年 5 月，Chamberlin 和同事 Ray Boyce 發表了一種問資料的語言，叫 SEQUEL，就是後來的 SQL。Chamberlin 在聚會上說，幾年後打電話來的 Ellison 就是讀了這一篇。1976 年 6 月，IBM 的實驗系統 System R 發表總論文。同事 Mike Blasgen 說，原稿沒有放語法規則，是期刊的評審堅持、編輯要求，才加進去的。後來公司裡很多年的看法是不該放，等於讓人更好抄（p.15–16）。</p>
+<p><strong>標準。</strong>美國國家標準的委員會想替這類資料庫定一套共同語言，自己設計的那一套遲遲做不出來。同事 Jim Gray 回憶，IBM 的 Phil Shaw 走進會場，遞出 IBM 寫好的規格說「你們可以用這個」，委員會照收。那份規格照實記下 System R 的做法，Chamberlin 的說法是「連疣帶痣」，意思是好的壞的全都照寫（p.52–53）。</p>
+<p>為什麼不先申請專利？Blasgen 說，那個年代軟體專利基本上是被禁止的，公司不准，最高法院也不認（p.16）。</p>
+<figure class="wide reveal"><p class="title">想法 1970 年就發表出來了；IBM 用 SQL 的產品等到 1981 年，Oracle 1979 年先出貨</p><div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>IBM 這一邊</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>IBM 以外</span></div><div class="chart"><svg viewBox="0 0 640 482" role="img" aria-label="時間線。IBM 這一邊：1970 年 Codd 論文、1974 年語法論文、1976 年 System R 總論文、1981 年 SQL/DS、1983 年 DB2 有限供應、1985 年全面供應、1988 年 DB2 第 2 版。IBM 以外：1975 年柏克萊 Ingres 能跑查詢、1977 年 Ellison 開公司、1979 年 Oracle 出貨、1984 年 Sybase 成立、1986 年 Oracle 上市。從論文到 IBM 第一個用 SQL 的產品 11 年，Oracle 早約 2 年。" font-size="13"><title>時間線。IBM 這一邊：1970 年 Codd 論文、1974 年語法論文、1976 年 System R 總論文、1981 年 SQL/DS、1983 年 DB2 有限供應、1985 年全面供應、1988 年 DB2 第 2 版。IBM 以外：1975 年柏克萊 Ingres 能跑查詢、1977 年 Ellison 開公司、1979 年 Oracle 出貨、1984 年 Sybase 成立、1986 年 Oracle 上市。從論文到 IBM 第一個用 SQL 的產品 11 年，Oracle 早約 2 年。</title><text class="axis" x="191" y="20" text-anchor="end" style="font-weight:700">IBM 這一邊</text><text class="axis" x="219" y="20" text-anchor="start" style="font-weight:700">IBM 以外</text><line x1="205" y1="32" x2="205" y2="470" style="stroke:var(--rule-hard);stroke-width:2"/><line x1="205" y1="251" x2="205" y2="297" style="stroke:var(--accent);stroke-width:6"/><text class="label" x="191" y="49" text-anchor="end"><tspan style="font-weight:700">1970</tspan>　Codd 論文：資料排成表</text><circle cx="205" cy="44" r="5" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><text class="label" x="191" y="141" text-anchor="end"><tspan style="font-weight:700">1974</tspan>　語法論文（SQL 前身）</text><circle cx="205" cy="136" r="5" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><text class="label" x="191" y="187" text-anchor="end"><tspan style="font-weight:700">1976</tspan>　總論文，連語法規則</text><circle cx="205" cy="182" r="5" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><text class="label" x="191" y="302" text-anchor="end"><tspan style="font-weight:700">1981</tspan>　SQL/DS：首個 SQL 產品</text><circle cx="205" cy="297" r="5" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><text class="label" x="191" y="348" text-anchor="end"><tspan style="font-weight:700">1983</tspan>　DB2 有限供應</text><circle cx="205" cy="343" r="5" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><text class="label" x="191" y="394" text-anchor="end"><tspan style="font-weight:700">1985</tspan>　DB2 全面供應</text><circle cx="205" cy="389" r="5" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><text class="label" x="191" y="463" text-anchor="end"><tspan style="font-weight:700">1988</tspan>　DB2 第 2 版</text><circle cx="205" cy="458" r="5" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><text class="label" x="219" y="164" text-anchor="start"><tspan style="font-weight:700">1975</tspan>　柏克萊 Ingres 能跑查詢</text><circle cx="205" cy="159" r="5" style="fill:var(--c2);stroke:var(--card);stroke-width:2"/><text class="label" x="219" y="210" text-anchor="start"><tspan style="font-weight:700">1977</tspan>　Ellison 開公司</text><circle cx="205" cy="205" r="5" style="fill:var(--c2);stroke:var(--card);stroke-width:2"/><text class="label" x="219" y="256" text-anchor="start"><tspan style="font-weight:700">1979</tspan>　Oracle 出貨</text><circle cx="205" cy="251" r="5" style="fill:var(--c2);stroke:var(--card);stroke-width:2"/><text class="label" x="219" y="371" text-anchor="start"><tspan style="font-weight:700">1984</tspan>　Sybase 成立</text><circle cx="205" cy="366" r="5" style="fill:var(--c2);stroke:var(--card);stroke-width:2"/><text class="label" x="219" y="417" text-anchor="start"><tspan style="font-weight:700">1986</tspan>　Oracle 上市</text><circle cx="205" cy="412" r="5" style="fill:var(--c2);stroke:var(--card);stroke-width:2"/><line x1="424" y1="44" x2="424" y2="297" style="stroke:var(--ink-2);stroke-width:1.5"/><line x1="418" y1="44" x2="424" y2="44" style="stroke:var(--ink-2);stroke-width:1.5"/><line x1="418" y1="297" x2="424" y2="297" style="stroke:var(--ink-2);stroke-width:1.5"/><text class="label" x="436" y="155" text-anchor="start">從論文到 IBM 第一個</text><text class="label" x="436" y="173" text-anchor="start" style="font-weight:700">用 SQL 的產品：11 年</text><text class="label" x="436" y="276" text-anchor="start" style="font-weight:700">Oracle 早約 2 年</text><text class="axis" x="436" y="294" text-anchor="start">（軸上加粗的那一段）</text></svg></div><figcaption>年份各有出處，見「圖的數字」。「11 年」和「早約 2 年」是自己算的。SQL/DS 的年份，IBM 的 Haderle 說的是「大約 1981」。</figcaption><details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>年</th><th>哪一邊</th><th>事情</th><th>出處</th></tr></thead><tbody><tr><td class="nowrap">1970</td><td>IBM</td><td>Codd 發表關聯式模型論文（6 月）</td><td><a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702562-05-01-acc.pdf">電腦歷史博物館 2007 年早期歲月場</a></td></tr><tr><td class="nowrap">1974</td><td>IBM</td><td>Chamberlin、Boyce 發表 SEQUEL（SQL 前身）論文（5 月）</td><td><a href="https://www.mcjones.org/System_R/SQL_Reunion_95/">SQL 聚會</a> p.15</td></tr><tr><td class="nowrap">1975</td><td>IBM 以外</td><td>柏克萊 Ingres 已能跑查詢</td><td>SQL 聚會 p.10–11</td></tr><tr><td class="nowrap">1976</td><td>IBM</td><td>System R 論文（6 月），評審要求把語法規則放進去</td><td>SQL 聚會 p.15–16</td></tr><tr><td class="nowrap">1977</td><td>IBM 以外</td><td>Ellison、Miner、Oates 成立 Software Development Laboratories</td><td><a href="https://www.oracle.com/us/corporate/profit/p27anniv-timeline-151918.pdf">Oracle 30 週年年表</a></td></tr><tr><td class="nowrap">1978–79</td><td>IBM</td><td>System R 在幾個客戶處試用，不是有支援的商業產品</td><td><a href="https://people.eecs.berkeley.edu/~brewer/cs262/SystemR.pdf">System R 回顧論文（1981）</a></td></tr><tr><td class="nowrap">1979</td><td>IBM 以外</td><td>Oracle 第 2 版出貨，第一個客戶是 CIA；第 1 版沒有正式發行</td><td>Oracle 年表；<a href="https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf">2007 年 Oracle 場</a> p.4</td></tr><tr><td class="nowrap">約 1981</td><td>IBM</td><td>SQL/DS 出貨</td><td><a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">2007 年 IBM 場</a> p.11</td></tr><tr><td class="nowrap">1983</td><td>IBM</td><td>DB2 有限供應</td><td>同上</td></tr><tr><td class="nowrap">1984</td><td>IBM 以外</td><td>Sybase 成立</td><td><a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702565-05-01-acc.pdf">2007 年 Ingres／Sybase 場</a></td></tr><tr><td class="nowrap">1985</td><td>IBM</td><td>DB2 全面供應</td><td>2007 年 IBM 場 p.11</td></tr><tr><td class="nowrap">1986</td><td>IBM 以外</td><td>Oracle 上市（3 月）</td><td><a href="https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/oracle-corp">Encyclopedia.com 公司史</a></td></tr><tr><td class="nowrap">1988</td><td>IBM</td><td>DB2 第 2 版</td><td>2007 年 IBM 場 p.11</td></tr></tbody></table></div></details></figure>
+<h3>IBM 的人自己後不後悔</h3>
+<p>兩派。同一場聚會、同一頁逐字稿：</p>
+<blockquote class="en">Franco Putzolu: “Later on I thought that publishing everything was a big mistake.”<br>Mike Blasgen: “… if we had not published those papers it would have failed. Now the reason it would have failed is that IBM would have ignored it.”</blockquote>
+<p>翻譯：Putzolu：「我後來覺得，什麼都發表是個大錯。」Blasgen：「要是沒發表那些論文，這東西會失敗。會失敗的原因是 IBM 自己會把它丟在一邊。」（p.16）</p>
+<p>Blasgen 拿自己管過的另一個計畫當對照。那是一種新的晶片設計，代號 801，沒有發表任何東西。結果在公司裡更難推，要等到別家公司 Sun 把同一類晶片做紅了，IBM 才醒過來。Putzolu 另外記得，1979 年以前他們「想到什麼就發表什麼」，之後突然有了一道牆。</p>
+<p class="mark">比較站得住的講法：IBM 的資料庫做法不是外流的，是一篇一篇論文發表出去、一份規格交出去的；而且照它自己人的說法，不發表出去的話，公司內部可能根本不會做。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 02 · Oracle 抄了什麼 · 兩邊說法一致</p><h2>Oracle 照著論文做，用的是公開的想法和語言；IBM 的人自己說，程式碼裡沒有他們的東西</h2>
+<p>1980 年前後，Blasgen 在一場電腦展覽上第一次看到 Oracle。他自己那套 System R，是在一台大到房間都快放不下的 IBM 主機上開發的。攤位上那套軟體跑在什麼東西上？</p>
+<blockquote class="en">“Imagine my shock when I saw that their software was running on a carton of cigarettes. It was literally that size.”</blockquote>
+<p>翻譯：「你可以想像我有多驚訝：他們的軟體跑在一條香菸上。真的就那麼大。」（<a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">2007 年 IBM 場逐字稿</a> p.14–15）</p>
+<p>那是迪吉多（DEC，當時做小型電腦的大廠）最低階的一款機器。這個故事 Blasgen 講過兩次，細節不完全一樣。2007 年的版本是 1980 年左右、拉斯維加斯的全國電腦會議，System R 用的主機型號是 158。1995 年的版本是「大概 1979 或 1980 年」、一場像 SIGMOD 那樣的電腦會議，主機型號是 168，攤位上只有 Ellison 和另一個人。兩個版本裡機器都是一條香菸大小。1995 年那次他還說了當下的念頭：</p>
+<blockquote class="en">“Simple, fast, cheap; that’s neat. People will buy it.”</blockquote>
+<p>翻譯：「簡單、快、便宜，漂亮。會有人買。」（<a href="https://www.mcjones.org/System_R/SQL_Reunion_95/">1995 年 SQL 聚會逐字稿</a> p.51）</p>
+<h3>Oracle 自己怎麼說</h3>
+<p><a href="https://www.oracle.com/us/corporate/profit/p27anniv-timeline-151918.pdf">Oracle 2007 年的 30 週年年表</a>寫：Ellison 例行翻閱 IBM 的研發期刊，看到一篇描述可運作原型的論文，拿給同事 Bob Miner 和 Ed Oates 看，發現沒有任何公司承諾要把它做成商品。1977 年三人成立公司，當時叫 Software Development Laboratories。年表寫第 1 版沒有正式發行，1979 年出的是第 2 版。在 Oracle 待了很久的 Roger Bamford 的說法比較直接：因為他們覺得沒有人會買第 1 版（全場笑）。第一個客戶是美國中央情報局，「Oracle」本來就是創辦人替中情局做的一個案子的代號（<a href="https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf">2007 年 Oracle 場逐字稿</a> p.4）。</p>
+<p>有一個對不上的地方。<a href="https://www.ibm.com/history/relational-database">IBM 自己的歷史頁</a>寫 Ellison 的公司「1977 年」做出第一個商用關聯式資料庫。Oracle 自己和當事人都說 1979 年出貨，1977 是公司成立那一年。這一篇採 1979。</p>
+<h3>IBM 的人怎麼說</h3>
+<p>1995 年那場聚會上，有三個人談到 Oracle 的程式是不是從 IBM 來的。Putzolu 和 Blasgen 是 System R 的成員；Bamford 從 IBM 出來，1984 年進 Oracle。</p>
+<blockquote class="en">Franco Putzolu: “It’s really true when you look at Oracle code that there is no System R origin.”<br>Roger Bamford: “IBM invented the language, but Oracle shipped it first.”</blockquote>
+<p>翻譯：Putzolu：「看 Oracle 的程式碼就知道，裡面真的沒有 System R 的來源。」Bamford：「語言是 IBM 發明的，先出貨的是 Oracle。」（p.49）</p>
+<p>Blasgen 補了兩點：外面的人本來就拿不到 IBM 的程式碼；而且兩邊是同時在做，不是一前一後。Bamford 形容他進 Oracle 時看到的原始程式，像是「有人手上有一篇描述這個語言的論文，有一台電腦，其他什麼都沒有」。</p>
+<p>照著論文趕出來的東西，一開始並不牢靠。Bamford 說他上班第一天，走廊上就有人喊「某某客戶的資料庫又掛了」。當時用 Oracle 的辦法是每天把資料整份倒出來備著，等它壞了再倒回去。客戶不喜歡，但也沒有太介意，因為那時候拿它來查資料、做分析，不是拿來記每一筆交易（p.49）。</p>
+<p class="mark">比較站得住的講法：Oracle 抄的是 IBM 公開發表出來的想法和語言，沒有抄程式；這一點 IBM 自己的人和 Oracle 的說法是一致的。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 03 · IBM 為什麼慢 · 當事人回憶</p><h2>IBM 慢了兩年到六年，因為老產品還在賺，新產品上大機器又不能壞</h2>
+<p>IBM 不是不知道這東西好。2007 年，電腦歷史博物館把當年做 DB2 的人找回來<a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">錄了一場</a>。DB2 是 IBM 在大型主機上的關聯式資料庫，1983 年先給少數客戶，1985 年才全面供應。會上的人講了幾個慢的理由。</p>
+<h3>老產品還在賺</h3>
+<p>IBM 當時的主力資料庫叫 IMS，就是前面說的樹狀那一種，銀行和大企業每天的交易都跑在上面。DB2 的產品經理 Marilyn Bohl 說，她每兩個月去向主管報告 DB2 又裝進幾家客戶，但主管手上只有一組客服人力，IMS 剛好要出新版：</p>
+<blockquote class="en">“So DB2’s rollout was constrained to protect the customer service people for IMS.”</blockquote>
+<p>翻譯：「所以 DB2 的推出被壓著，為的是保住 IMS 的客服人力。」（p.17）</p>
+<p>DB2 的負責人 Don Haderle 講了另一層顧慮：只要一宣布有新東西，「生意就會凍結」，IMS 的客戶會等新的，不肯升級。所以行銷上一直把 DB2 講得很小。他學主管當年發表 DB2 第 1 版的口氣：先把 IMS 新版誇一輪，最後才說「喔對了，我們還有這個 DB2」（p.17–18）。</p>
+<h3>新產品比較貴，而且不能壞</h3>
+<p>Haderle 說，DB2 剛出來時，跑同樣的工作，成本大約是 IMS 的六倍；到 1988 年的第 2 版才降到兩倍。這是 IBM 內部自己比的，沒有對外發表過。那一年業界報紙《Computerworld》才寫關聯式「可以上場了」。</p>
+<figure class="wide reveal"><p class="title">DB2 剛推出時，跑同樣的工作要花老產品六倍的成本；五年後降到兩倍</p><div class="chart"><svg viewBox="0 0 640 198" role="img" aria-label="DB2 相對老產品 IMS 的成本倍數：1983 年剛推出時約 6 倍，1988 年第 2 版降到 2 倍。" font-size="13"><title>DB2 相對老產品 IMS 的成本倍數：1983 年剛推出時約 6 倍，1988 年第 2 版降到 2 倍。</title><line x1="156" y1="20" x2="156" y2="152" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="156" y="170" text-anchor="middle">0</text><line x1="190" y1="20" x2="190" y2="152" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="190" y="170" text-anchor="middle">1</text><line x1="224" y1="20" x2="224" y2="152" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="224" y="170" text-anchor="middle">2</text><line x1="258" y1="20" x2="258" y2="152" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="258" y="170" text-anchor="middle">3</text><line x1="292" y1="20" x2="292" y2="152" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="292" y="170" text-anchor="middle">4</text><line x1="326" y1="20" x2="326" y2="152" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="326" y="170" text-anchor="middle">5</text><line x1="360" y1="20" x2="360" y2="152" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="360" y="170" text-anchor="middle">6</text><text class="label" x="146" y="50" text-anchor="end">IMS（當基準）</text><path d="M156,34 h30 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-30 z" style="fill:var(--c1)"/><text class="label" x="198" y="50" text-anchor="start" style="font-weight:700">1</text><text class="label" x="146" y="92" text-anchor="end">DB2 1983 剛推出</text><path d="M156,76 h200 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-200 z" style="fill:var(--c1)"/><text class="label" x="368" y="92" text-anchor="start" style="font-weight:700">約 6 倍</text><text class="label" x="146" y="134" text-anchor="end">DB2 1988 第 2 版</text><path d="M156,118 h64 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-64 z" style="fill:var(--c1)"/><text class="label" x="232" y="134" text-anchor="start" style="font-weight:700">2 倍</text><text class="axis" x="156" y="190" text-anchor="start">跑同樣的工作，成本是 IMS 的幾倍</text></svg></div><figcaption>倍數是 DB2 負責人 Don Haderle 2007 年的回憶，依據是 IBM 內部沒有對外發表的比較，他沒有說「成本」怎麼算。來源：<a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">電腦歷史博物館 2007 年 IBM 場逐字稿</a> p.11。</figcaption><details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>產品</th><th>年</th><th>相對 IMS 的成本</th><th>原話</th></tr></thead><tbody><tr><td class="nowrap">IMS</td><td>—</td><td>1（基準）</td><td>—</td></tr><tr><td class="nowrap">DB2 第 1 版</td><td>1983</td><td>約 6 倍</td><td>“when it came out on day one, it was more like six times the cost”</td></tr><tr><td class="nowrap">DB2 第 2 版第 1 次發行</td><td>1988</td><td>2 倍</td><td>“By then DB2 was only twice the cost of IMS”</td></tr></tbody></table></div></details></figure>
+<p>大型主機上的客戶是拿它來記帳的。Haderle 的說法是，產品要是第一天就跪下去，就再也站不起來了，所以沒做到夠穩不敢放出去。這跟前一頁 Oracle「每天倒出來備著」是兩種客戶、兩種標準。</p>
+<p>IBM 第一個用 SQL 的產品其實不是 DB2，是 1981 年前後給中型機器用的 SQL/DS。負責人 Bob Jolls 在 1995 年的聚會上說，那個產品能直接拿實驗室的 System R 當底子，靠的是一場意外的掩護：公司的注意力全在一個要取代 IMS 的大計畫上，沒有人有空來管他們（<a href="https://www.mcjones.org/System_R/SQL_Reunion_95/">逐字稿</a> p.31）。</p>
+<p>做的人自己也覺得慢。DB2 的 John Nauman 1981 年離開，理由是想去一個「不用四年才出一個產品」的地方（p.40）。Bruce Lindsay 在 2007 年那場說得更重：「我們花那麼久才把產品推出去，簡直是犯罪。」然後補了一句：</p>
+<blockquote class="en">“… it takes an especially wise and callous person to realize that if your children are going to be eaten, it’s best to eat them yourself.”</blockquote>
+<p>翻譯：「要特別有智慧、也特別狠得下心的人才看得出來：如果你的孩子終究會被吃掉，最好是你自己吃。」（p.20）這裡的「孩子」指自家還在賺錢的老產品。</p>
+<p class="mark">比較站得住的講法：IBM 慢，不是因為沒看懂，是因為它有一個正在賺錢的老產品要顧、有一群不能出錯的客戶要顧；這些理由都出自 IBM 當事人事後的回顧。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 04 · 本事怎麼傳出去 · 先論文，後人</p><h2>先傳出去的是論文；查得到的 IBM 人多半 1980 年前後才走，先去的是別家，不是 Oracle</h2>
+<p>「原本只有 IBM 會的，後來大家都會，是不是因為 IBM 的人把本事帶出去了？」這個問題要看時間先後。</p>
+<p>Oracle 1979 年出貨。1995 年那場聚會把誰哪一年離開、去了哪裡講得很細，整理起來是下面這張圖。</p>
+<figure class="wide reveal"><p class="title">查得到的人多半 1980 年前後才走，去 Tandem 的比去 Oracle 的多</p><div class="chart"><svg viewBox="0 0 640 436" role="img" aria-label="IBM 出走的人去了哪裡。去 Tandem：Gray 約 1980 年、Putzolu 1981 年初、Nauman 1981 年中、Jolls 和 Slutz。去 Esvel：Eswaran 創辦，Slutz、Bamford、Mortenson、Ding 加入，Putzolu 待了三個月。去 Oracle：Bamford 1984 年、Baker 約 1984 或 1985 年、Putzolu 1995 年已在。Oracle 1979 年已經出貨，這些人都是之後才走的。" font-size="13"><title>IBM 出走的人去了哪裡。去 Tandem：Gray 約 1980 年、Putzolu 1981 年初、Nauman 1981 年中、Jolls 和 Slutz。去 Esvel：Eswaran 創辦，Slutz、Bamford、Mortenson、Ding 加入，Putzolu 待了三個月。去 Oracle：Bamford 1984 年、Baker 約 1984 或 1985 年、Putzolu 1995 年已在。Oracle 1979 年已經出貨，這些人都是之後才走的。</title><defs><marker id="arD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs><rect x="10" y="40" width="96" height="358" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="58" y="68" text-anchor="middle" style="font-weight:700;font-size:15px">IBM</text><text class="axis" x="58" y="92" text-anchor="middle">聖荷西</text><text class="axis" x="58" y="110" text-anchor="middle">研究室</text><text class="axis" x="58" y="134" text-anchor="middle">System R</text><text class="axis" x="58" y="158" text-anchor="middle">SQL/DS</text><text class="axis" x="58" y="176" text-anchor="middle">DB2</text><rect x="200" y="40" width="210" height="116" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="214" y="64" text-anchor="start" style="font-weight:700;font-size:15px">Tandem</text><text class="label" x="214" y="86" text-anchor="start">Gray（約 1980）</text><text class="label" x="214" y="104" text-anchor="start">Putzolu（1981 年初）</text><text class="label" x="214" y="122" text-anchor="start">Nauman（1981 年中）</text><text class="label" x="214" y="140" text-anchor="start">Jolls、Slutz（年份沒記）</text><rect x="200" y="184" width="210" height="92" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="214" y="208" text-anchor="start" style="font-weight:700;font-size:15px">Esvel</text><text class="label" x="214" y="230" text-anchor="start">Eswaran 離開 IBM 創辦</text><text class="label" x="214" y="248" text-anchor="start">Slutz、Bamford、Mortenson</text><text class="label" x="214" y="266" text-anchor="start">Ding；Putzolu 待三個月</text><rect x="200" y="304" width="210" height="94" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="214" y="328" text-anchor="start" style="font-weight:700;font-size:15px">Oracle</text><text class="label" x="214" y="350" text-anchor="start">Bamford（1984）</text><text class="label" x="214" y="368" text-anchor="start">Baker（約 1984、85）</text><text class="label" x="214" y="386" text-anchor="start">Putzolu（1995 年已在）</text><line x1="106" y1="98" x2="196" y2="98" style="stroke:var(--ink-2);stroke-width:1.5" marker-end="url(#arD)"/><line x1="106" y1="230" x2="196" y2="230" style="stroke:var(--ink-2);stroke-width:1.5" marker-end="url(#arD)"/><line x1="106" y1="351" x2="196" y2="351" style="stroke:var(--ink-2);stroke-width:1.5" marker-end="url(#arD)"/><line x1="232" y1="182" x2="232" y2="160" style="stroke:var(--ink-2);stroke-width:1.5" marker-end="url(#arD)"/><text class="axis" x="242" y="176" text-anchor="start">Slutz</text><line x1="232" y1="278" x2="232" y2="300" style="stroke:var(--ink-2);stroke-width:1.5" marker-end="url(#arD)"/><text class="axis" x="242" y="294" text-anchor="start">Bamford（中間回過 IBM）</text><text class="axis" x="430" y="64" text-anchor="start">做「不當機電腦」的公司，</text><text class="axis" x="430" y="82" text-anchor="start">客戶是銀行和交易所。</text><text class="axis" x="430" y="100" text-anchor="start">走的人最早約 1980 年。</text><text class="axis" x="430" y="208" text-anchor="start">System R 成員自己開的</text><text class="axis" x="430" y="226" text-anchor="start">小公司。產品後來由</text><text class="axis" x="430" y="244" text-anchor="start">HP 接手。</text><text class="axis" x="430" y="330" text-anchor="start">這一篇查得到的人裡，</text><text class="axis" x="430" y="348" text-anchor="start">最早 1984 年才到。</text><text class="axis" x="430" y="366" text-anchor="start">那時已出貨五年。</text><text class="label" x="10" y="424" text-anchor="start" style="font-weight:700">Oracle 1979 年已經出貨，圖上的人去 Oracle 都在那之後。</text></svg></div><figcaption>只畫去了 Tandem、Esvel、Oracle 的人；同一份逐字稿還有去 Xerox、Britton-Lee、Sybase 和自己開公司的，見「圖的數字」。都不是全部。年份照本人或同事在 1995 年聚會上的說法；Putzolu 1995 年在 Oracle 是從對話推出來的（有人問另一位 Oracle 主管是不是他老闆）。來源：<a href="https://www.mcjones.org/System_R/SQL_Reunion_95/">1995 年 SQL 聚會逐字稿</a> p.37–49、<a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">2007 年 IBM 場逐字稿</a> p.18。</figcaption><details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>人</th><th>在 IBM 做什麼</th><th>後來去哪</th><th>出處</th></tr></thead><tbody><tr><td class="nowrap">Jim Gray</td><td>System R</td><td>1980 年前後 → Tandem → DEC → 1995 年 Microsoft</td><td>SQL 聚會 p.37；<a href="https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist)">維基百科</a></td></tr><tr><td class="nowrap">Franco Putzolu</td><td>System R、DB2</td><td>1981 年初 → Tandem；1983 年底或 1984 年初在 Esvel 三個月；離開 Esvel 時面試過 Oracle；1995 年看起來已在 Oracle，哪一年去的沒有記</td><td>SQL 聚會 p.37、p.40、p.45–46</td></tr><tr><td class="nowrap">John Nauman</td><td>DB2</td><td>1981 年中 → Tandem</td><td>SQL 聚會 p.40</td></tr><tr><td class="nowrap">Kapali Eswaran</td><td>System R</td><td>創辦 Esvel；產品後來由 HP 接手，成為 ALLBASE</td><td>SQL 聚會 p.45</td></tr><tr><td class="nowrap">Roger Bamford</td><td>IBM</td><td>Esvel → 回 IBM → 1984 年 Oracle</td><td>SQL 聚會 p.48–49</td></tr><tr><td class="nowrap">Don Slutz</td><td>System R</td><td>Esvel → Tandem；也去 Oracle 面試過</td><td>SQL 聚會 p.45–46</td></tr><tr><td class="nowrap">Jerry Baker</td><td>DB2</td><td>約 1984 或 1985 年 → Oracle（同事 Haderle 的印象）</td><td>2007 年 IBM 場 p.18；SQL 聚會 p.40</td></tr><tr><td class="nowrap">Bob Jolls</td><td>SQL/DS</td><td>Tandem（年份沒有記）</td><td>SQL 聚會 p.37</td></tr><tr><td class="nowrap">Paul McJones</td><td>System R</td><td>1976 年底 → Xerox</td><td>SQL 聚會 p.37</td></tr><tr><td class="nowrap">Ron Revelle</td><td>IBM</td><td>1980 年 → Britton-Lee</td><td>SQL 聚會 p.44–45</td></tr><tr><td class="nowrap">John Mortenson</td><td>DB2</td><td>Esvel（年份沒有記）</td><td>SQL 聚會 p.39、p.44</td></tr><tr><td class="nowrap">Ignatius Ding</td><td>System D（和 Eswaran 合寫論文）</td><td>1981 年 → Esvel</td><td>SQL 聚會 p.44–45</td></tr><tr><td class="nowrap">Jane Doughty</td><td>資料庫團隊</td><td>Sybase（年份沒有記）</td><td>SQL 聚會 p.29</td></tr><tr><td class="nowrap">Moshé Zloof</td><td>Query by Example</td><td>自己開公司（年份沒有記）</td><td>SQL 聚會 p.37</td></tr></tbody></table></div></details></figure>
+<p>查得到的人裡，最早進 Oracle 的是 Bamford，1984 年，那時 Oracle 已經出貨五年。早幾年走的人，去的是 Tandem，一家做「不當機電腦」的公司，給銀行和交易所用的。</p>
+<p>Ellison 當然想挖人。Don Slutz 回憶自己去 Oracle 面試，已經決定去 Tandem，Ellison 說：</p>
+<blockquote class="en">“Don’t go there. Come here; get rich.”</blockquote>
+<p>翻譯：「別去那裡。來這裡，會發財。」（p.46）Slutz 還是去了 Tandem。Putzolu 離開 Esvel 時也面試過，Ellison 對他說的是「來這裡，你以後不會再有錢的問題，我保證」。他後來哪一年進 Oracle，逐字稿沒有記。</p>
+<h3>人後來有沒有用？有</h3>
+<p>Bamford 說，Oracle 後來有些做法是從 Esvel 帶來的，而 Esvel 的一部分又來自 System R。Esvel 是 System R 成員 Kapali Eswaran 離開 IBM 後開的小公司。1990 年代中期在 Oracle 管資料庫部門的 Jerry Held 在 2007 年說，他進去的時候，裡面已經是業界最大的資料庫開發團隊，成員有「從 IBM、Tandem、Sybase 來的人」（<a href="https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf">Oracle 場逐字稿</a> p.34）。所以人是有的，只是來得晚，是把一個已經在賣的產品做穩、做大的那一段。</p>
+<h3>還有第二個源頭，在大學</h3>
+<p>同一時間，加州大學柏克萊分校也照 Codd 的論文做了一套，叫 Ingres。前面那位 Jerry Held 早年就是 Ingres 的成員，他說兩邊近到 Codd 本人會這一週在柏克萊、下一週在 IBM。Ingres 的做法是把整套程式錄在磁帶上寄給想用的人，簽一份授權、收 75 或 150 美元；據成員 Larry Rowe 的說法，1978、1979 年已經有 300 個使用者（<a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702565-05-01-acc.pdf">2007 年 Ingres／Sybase 場逐字稿</a>）。Ingres 的首席程式設計 Bob Epstein 後來在 1984 年和人合開了 Sybase，Sybase 再把產品授權給微軟，變成 SQL Server。</p>
+<p>IBM 和柏克萊兩邊都懷疑過對方抄自己。1995 年的聚會上講到這一段，Putzolu 說了一句「反過來也是」，全場笑。</p>
+<p>所以本事傳出去有三條路，先後是：論文（IBM 和柏克萊都登），磁帶（柏克萊直接把程式寄出去），人（查得到的，多半在 1980 年前後以後）。</p>
+<p class="mark">比較站得住的講法：把別人教會的是印出來的論文；IBM 的人是後來才走的，而且這一篇查得到的那幾位，沒有一個在 Oracle 1979 年出貨時已經在那裡。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 05 · 「同一群專家」 · 不對，對的是劇本</p><h2>SAP、Oracle、Hadoop、HANA 不是同一群人做的；一再出現的是「大公司發表出來，外面的人照著做」</h2>
+<p>有一種說法是：資料庫、Hadoop、HANA 這些東西，追到最後都是 IBM 出來的同一群專家。這句話最早是誰說的，找不到出處。拿四個名字一個一個對，只有 SAP 那一個勉強算對，而且對的不是資料庫。</p>
+<figure class="wide reveal"><p class="title">三支家譜對不起來：共同的是「照公開論文做」，不是同一批人</p><div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>照公開論文做</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>人帶著本事過去</span><span class="key"><span class="swatch" style="background:var(--c3)"></span>買來或授權</span><span class="key"><span class="swatch" style="background:var(--ink-2)"></span>同一家公司內</span></div><div class="chart"><svg viewBox="0 0 640 648" role="img" aria-label="三支家譜。資料庫：IBM 的公開論文，IBM 自己做出 SQL/DS 和 DB2，Oracle 和柏克萊 Ingres 是照論文做，Sybase 是 Ingres 的人出來開的，微軟 SQL Server 是向 Sybase 取得授權。企業軟體：IBM 曼海姆分公司五個工程師 1972 年出走開了 SAP，SAP HANA 是自家技術加收購。大數據：Hadoop 是照 Google 的兩篇論文做的，跟 IBM 沒有關係。" font-size="13"><title>三支家譜。資料庫：IBM 的公開論文，IBM 自己做出 SQL/DS 和 DB2，Oracle 和柏克萊 Ingres 是照論文做，Sybase 是 Ingres 的人出來開的，微軟 SQL Server 是向 Sybase 取得授權。企業軟體：IBM 曼海姆分公司五個工程師 1972 年出走開了 SAP，SAP HANA 是自家技術加收購。大數據：Hadoop 是照 Google 的兩篇論文做的，跟 IBM 沒有關係。</title><defs><marker id="arE1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c1)"/></marker></defs><defs><marker id="arE2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c2)"/></marker></defs><defs><marker id="arE3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c3)"/></marker></defs><defs><marker id="arE0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs><text class="axis" x="10" y="20" text-anchor="start" style="font-weight:700">資料庫這一支</text><rect x="10" y="96" width="160" height="48" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="90" y="117" text-anchor="middle" style="font-weight:700;font-size:14px">IBM 的公開論文</text><text class="axis" x="90" y="135" text-anchor="middle">1970、1974、1976</text><rect x="240" y="30" width="160" height="48" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="320" y="51" text-anchor="middle" style="font-weight:700;font-size:14px">IBM：SQL/DS、DB2</text><text class="axis" x="320" y="69" text-anchor="middle">1981、1983，自己人做</text><rect x="240" y="96" width="160" height="48" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="320" y="117" text-anchor="middle" style="font-weight:700;font-size:14px">Oracle</text><text class="axis" x="320" y="135" text-anchor="middle">1979 年出貨</text><rect x="240" y="162" width="160" height="48" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="320" y="183" text-anchor="middle" style="font-weight:700;font-size:14px">柏克萊 Ingres</text><text class="axis" x="320" y="201" text-anchor="middle">1975 年能跑查詢</text><rect x="240" y="240" width="160" height="48" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="320" y="261" text-anchor="middle" style="font-weight:700;font-size:14px">Sybase</text><text class="axis" x="320" y="279" text-anchor="middle">1984 年成立</text><rect x="240" y="318" width="160" height="48" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="320" y="339" text-anchor="middle" style="font-weight:700;font-size:14px">微軟 SQL Server</text><text class="axis" x="320" y="357" text-anchor="middle">向 Sybase 取得授權</text><line x1="170" y1="106" x2="237" y2="60" style="stroke:var(--ink-2);stroke-width:2.5" marker-end="url(#arE0)"/><text class="label" x="196" y="72" text-anchor="middle">自家</text><line x1="170" y1="120" x2="237" y2="120" style="stroke:var(--c1);stroke-width:2.5" marker-end="url(#arE1)"/><text class="label" x="204" y="113" text-anchor="middle">論文</text><line x1="170" y1="134" x2="237" y2="180" style="stroke:var(--c1);stroke-width:2.5" marker-end="url(#arE1)"/><text class="label" x="196" y="176" text-anchor="middle">論文</text><line x1="320" y1="210" x2="320" y2="237" style="stroke:var(--c2);stroke-width:2.5" marker-end="url(#arE2)"/><text class="label" x="330" y="229" text-anchor="start">人</text><line x1="320" y1="288" x2="320" y2="315" style="stroke:var(--c3);stroke-width:2.5" marker-end="url(#arE3)"/><text class="label" x="330" y="307" text-anchor="start">授權</text><text class="axis" x="430" y="50" text-anchor="start">IBM 自己做，比 Oracle 晚。</text><text class="axis" x="430" y="116" text-anchor="start">照論文做，沒有 IBM 的人。</text><text class="axis" x="430" y="182" text-anchor="start">大學裡照論文做的。</text><text class="axis" x="430" y="258" text-anchor="start">Ingres 的首席程式設計</text><text class="axis" x="430" y="276" text-anchor="start">出來開的公司。</text><text class="axis" x="430" y="338" text-anchor="start">買 Sybase 的授權起家。</text><line x1="10" y1="384" x2="630" y2="384" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="10" y="404" text-anchor="start" style="font-weight:700">企業軟體這一支</text><rect x="10" y="414" width="160" height="48" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="90" y="435" text-anchor="middle" style="font-weight:700;font-size:14px">IBM 曼海姆分公司</text><text class="axis" x="90" y="453" text-anchor="middle">五個工程師，1972</text><rect x="240" y="414" width="160" height="48" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="320" y="435" text-anchor="middle" style="font-weight:700;font-size:14px">SAP</text><text class="axis" x="320" y="453" text-anchor="middle">財務、庫存、薪資軟體</text><rect x="240" y="492" width="160" height="48" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="320" y="513" text-anchor="middle" style="font-weight:700;font-size:14px">SAP HANA</text><text class="axis" x="320" y="531" text-anchor="middle">2010 年推出</text><line x1="170" y1="438" x2="237" y2="438" style="stroke:var(--c2);stroke-width:2.5" marker-end="url(#arE2)"/><text class="label" x="204" y="431" text-anchor="middle">人</text><line x1="320" y1="462" x2="320" y2="489" style="stroke:var(--c3);stroke-width:2.5" marker-end="url(#arE3)"/><text class="label" x="330" y="481" text-anchor="start">自家＋買</text><text class="axis" x="430" y="430" text-anchor="start">是 IBM 的人，</text><text class="axis" x="430" y="448" text-anchor="start">但做的不是資料庫。</text><text class="axis" x="430" y="508" text-anchor="start">自家技術，加 2005 年</text><text class="axis" x="430" y="526" text-anchor="start">買的 P*TIME。</text><line x1="10" y1="558" x2="630" y2="558" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="10" y="578" text-anchor="start" style="font-weight:700">大數據這一支</text><rect x="10" y="588" width="160" height="48" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="90" y="609" text-anchor="middle" style="font-weight:700;font-size:14px">Google 的兩篇論文</text><text class="axis" x="90" y="627" text-anchor="middle">2003、2004</text><rect x="240" y="588" width="160" height="48" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="320" y="609" text-anchor="middle" style="font-weight:700;font-size:14px">Hadoop</text><text class="axis" x="320" y="627" text-anchor="middle">2006 年釋出</text><line x1="170" y1="612" x2="237" y2="612" style="stroke:var(--c1);stroke-width:2.5" marker-end="url(#arE1)"/><text class="label" x="204" y="605" text-anchor="middle">論文</text><text class="axis" x="430" y="604" text-anchor="start">跟 IBM 沒有關係，</text><text class="axis" x="430" y="622" text-anchor="start">劇本一樣。</text></svg></div><figcaption>箭頭旁的字是傳過去的方式。資料庫這一支出自 1995 和 2007 年的當事人逐字稿；SAP 出自 <a href="https://www.fundinguniverse.com/company-histories/sap-ag-history/">FundingUniverse 公司史</a>；HANA 和 Hadoop 出自維基百科（<a href="https://en.wikipedia.org/wiki/SAP_HANA">SAP HANA</a>、<a href="https://en.wikipedia.org/wiki/Apache_Hadoop">Apache Hadoop</a>）和 <a href="https://gsds.snu.ac.kr/people-post/sang-kyun-cha/">首爾大學教授頁</a>。</figcaption><details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>誰</th><th>從哪裡來</th><th>怎麼傳的</th><th>出處</th></tr></thead><tbody><tr><td class="nowrap">IBM SQL/DS、DB2</td><td>IBM 自己的 System R</td><td>公司內部</td><td><a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">2007 年 IBM 場</a></td></tr><tr><td class="nowrap">Oracle</td><td>IBM 的公開論文</td><td>讀論文；創辦人沒有查到在 IBM 做過資料庫</td><td><a href="https://www.oracle.com/us/corporate/profit/p27anniv-timeline-151918.pdf">Oracle 年表</a>、<a href="https://www.mcjones.org/System_R/SQL_Reunion_95/">SQL 聚會</a> p.49</td></tr><tr><td class="nowrap">柏克萊 Ingres</td><td>Codd 的論文</td><td>讀論文；Codd 本人兩邊跑</td><td><a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702565-05-01-acc.pdf">2007 年 Ingres／Sybase 場</a></td></tr><tr><td class="nowrap">Sybase</td><td>Ingres</td><td>人：Ingres 的首席程式設計 Bob Epstein 經 Britton Lee 後創辦</td><td>同上</td></tr><tr><td class="nowrap">微軟 SQL Server</td><td>Sybase</td><td>授權</td><td>同上</td></tr><tr><td class="nowrap">SAP</td><td>IBM 曼海姆分公司</td><td>人：五個工程師 1972 年離職。做的是企業應用軟體，不是資料庫</td><td><a href="https://www.fundinguniverse.com/company-histories/sap-ag-history/">FundingUniverse</a></td></tr><tr><td class="nowrap">SAP HANA</td><td>SAP 自家的 TREX、MaxDB，加 2005 年買的 P*TIME</td><td>自家技術加收購</td><td><a href="https://en.wikipedia.org/wiki/SAP_HANA">維基百科</a>、<a href="https://gsds.snu.ac.kr/people-post/sang-kyun-cha/">首爾大學</a></td></tr><tr><td class="nowrap">Hadoop</td><td>Google 2003、2004 年兩篇論文</td><td>讀論文；Doug Cutting、Mike Cafarella</td><td><a href="https://en.wikipedia.org/wiki/Apache_Hadoop">維基百科</a>、<a href="https://research.google.com/archive/mapreduce-osdi04.pdf">MapReduce 論文</a></td></tr></tbody></table></div></details></figure>
+<p><strong>SAP：是 IBM 的人，做的不是資料庫。</strong>1972 年，IBM 德國曼海姆分公司的五個工程師正在替客戶寫一套全公司共用的軟體，案子被公司轉給別的單位。他們沒有放手，離職自己開了 SAP（<a href="https://www.fundinguniverse.com/company-histories/sap-ag-history/">FundingUniverse 公司史</a>）。五個人離開 IBM、1972 年創業，<a href="https://www.sap.com/about/company/history/1972-1980.html">SAP 官網</a>和兩家媒體的寫法一致（<a href="https://www.netzwoche.ch/news/2022-03-31/sap-feiert-den-50-geburtstag">Netzwoche 2022</a>、<a href="https://www.infoworld.com/article/2236611/sap-cofounder-tschira-dies-at-74.html">InfoWorld</a>）；案子被轉走那一段，只有公司史這樣寫。他們做的是財務、庫存、薪資這類軟體，也就是後來說的企業資源規劃（ERP）。這類軟體要裝在資料庫上面，資料庫得另外找。</p>
+<p><strong>Oracle：是 IBM 的論文，不是 IBM 的人。</strong>頁 02 講過了。公司史寫 Ellison 待過 Amdahl（做跟 IBM 主機相容的電腦）和 Ampex，Miner 是他在 Ampex 的主管（<a href="https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/oracle-corp">Encyclopedia.com</a>）。創辦人裡有沒有人在 IBM 做過資料庫，沒有查到；Miner 的生平資料也沒有提到 IBM。</p>
+<p><strong>Hadoop：跟 IBM 沒有關係。</strong>Hadoop 是一套把大量資料分散在很多台便宜電腦上處理的軟體。兩位作者 Doug Cutting 和 Mike Cafarella 2002 年在做一套開源搜尋引擎，想不出怎麼擴大到幾千台機器。Google 2003 年和 2004 年發表兩篇論文以後，Cafarella 說「馬上就很清楚，我們需要類似的東西」（<a href="https://fortune.com/2014/06/30/hadoop-how-open-source-project-dominate-big-data/">Fortune 2014 年訪問</a>）。Hadoop 2006 年釋出（<a href="https://en.wikipedia.org/wiki/Apache_Hadoop">維基百科</a>、<a href="https://research.google.com/archive/mapreduce-osdi04.pdf">Google 的論文</a>）。人不一樣，公司不一樣，年代差了三十年。</p>
+<p><strong>HANA：SAP 自家的，加買來的。</strong>HANA 是 SAP 2010 年推出的資料庫，特色是把資料整個放在記憶體裡。<a href="https://en.wikipedia.org/wiki/SAP_HANA">維基百科</a>列的來源有三個：SAP 自己的搜尋引擎 TREX、自己的資料庫 MaxDB，以及 2005 年買下的 P*TIME。P*TIME 出自首爾大學教授車相均 2000 年創辦的公司，這家公司後來變成 SAP 的韓國研究所（<a href="https://www.sginnovate.com/blog/accelerating-change-qa-data-scientist-sang-kyun-cha">SGInnovate 訪問</a>）。<a href="https://gsds.snu.ac.kr/people-post/sang-kyun-cha/">他的教授頁</a>寫他 2005 到 2014 年是 HANA 的創始首席架構師之一。唯一連得回 IBM 的，是在背後推這件事的 Hasso Plattner，他是 1972 年那五個人之一。</p>
+<h3>SAP 和 Oracle 倒是真的綁在一起過</h3>
+<p>SAP 的軟體要裝在別人的資料庫上，所以它和 Oracle 長年是「你賣上層、我賣底層」的關係。SAP 1990 年代的主力產品 R/3，公司史寫最初搭的資料庫元件是 IBM 的 DB2，後來最常搭的是 Oracle，SAP 因此成了 Oracle 最大的加值經銷商。2015 年 Oracle 的一位副總裁說，超過三分之二的 SAP 客戶把 SAP 跑在 Oracle 資料庫上（<a href="https://www.dbta.com/Editorial/News-Flashes/Oracle-and-SAP-Move-Quickly-to-Certify-Database-12c-with-SAP-Products-for-Joint-Customers-103115.aspx">DBTA 報導</a>）；這是 Oracle 自己的說法，沒有找到獨立的統計。SAP 新一代的 S/4HANA 則只能跑在自家的 HANA 上（維基百科），等於把底層收回來自己賣。</p>
+<h3>一樣的是劇本</h3>
+<p>資料庫和 Hadoop 放在一起看，人完全不同，過程卻很像：一家大公司的研究員把做法寫成論文發表出來，外面的人照著做，做成產品或開放給所有人用。同一種劇本後來又有人提起，例子是 2017 年 Google 的人發表 Transformer 論文（<a href="https://arxiv.org/abs/1706.03762">論文</a>），把它做成 ChatGPT 的卻是 OpenAI。這裡只當對照，不展開。</p>
+<p class="mark">比較站得住的講法：這幾樣東西的共同祖先是幾篇公開的論文，不是同一批人；只有 SAP 是人從 IBM 走出來的，而它做的是另一種軟體。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 06 · 錢 · IBM 沒有輸光</p><h2>IBM 沒有輸光：2001 年它的資料庫授權收入還跟 Oracle 差不多</h2>
+<p>「IBM 發明了卻沒賺到」這句話，要先看 IBM 自己的人怎麼算。Haderle 在 2007 年那場說：</p>
+<blockquote class="en">“DB2 on MVS was a huge success, a multi-billion success.”</blockquote>
+<p>翻譯：「大型主機上的 DB2 是巨大的成功，數十億美元的成功。」（<a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">IBM 場逐字稿</a> p.20；MVS 是 IBM 大型主機的作業系統）</p>
+<p>這句話沒有說是一年數十億，還是累計數十億。IBM 的財報從來沒有把 DB2 的營收單獨列出來，所以沒辦法拿帳去對。能對的是外面研究機構的估計。</p>
+<h3>四個年份，四種算法</h3>
+<figure class="wide reveal"><p class="title">2001 年 IBM 和 Oracle 差不多；四個年份口徑不同，只能一格一格看</p><div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>IBM</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>Oracle</span><span class="key"><span class="swatch" style="background:var(--c3)"></span>Microsoft</span><span class="key"><span class="swatch" style="background:var(--c4)"></span>AWS</span><span class="key"><span class="swatch" style="background:var(--c5)"></span>Google</span></div><div class="chart"><svg viewBox="0 0 640 606" role="img" aria-label="四個口徑的資料庫市占，各自一格。2001 年全部資料庫新授權收入：IBM 34.6%、Oracle 32.0%、Microsoft 16.3%。2001 年只算關聯式：Oracle 39.8%、IBM 34.1%、Microsoft 14.4%。2007 年只算關聯式營收：Oracle 48.9%、IBM 21.9%、Microsoft 16.6%。2021 年全部資料庫含雲端營收：Microsoft 24.0%、AWS 23.9%、Oracle 20.6%、Google 6.5%、IBM 5.6%。" font-size="13"><title>四個口徑的資料庫市占，各自一格。2001 年全部資料庫新授權收入：IBM 34.6%、Oracle 32.0%、Microsoft 16.3%。2001 年只算關聯式：Oracle 39.8%、IBM 34.1%、Microsoft 14.4%。2007 年只算關聯式營收：Oracle 48.9%、IBM 21.9%、Microsoft 16.6%。2021 年全部資料庫含雲端營收：Microsoft 24.0%、AWS 23.9%、Oracle 20.6%、Google 6.5%、IBM 5.6%。</title><rect x="10" y="10" width="400" height="126" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="22" y="31" text-anchor="start" style="font-weight:700;font-size:14px">2001 · 全部資料庫</text><text class="axis" x="22" y="49" text-anchor="start">新授權收入；市場 88 億美元</text><text class="label" x="22" y="73" text-anchor="start">IBM</text><path d="M100,60 h155.16 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-155.16 z" style="fill:var(--c1)"/><text class="axis" x="265.16" y="73" text-anchor="start">34.6%</text><text class="label" x="22" y="95" text-anchor="start">Oracle</text><path d="M100,82 h143.2 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-143.2 z" style="fill:var(--c2)"/><text class="axis" x="253.2" y="95" text-anchor="start">32.0%</text><text class="label" x="22" y="117" text-anchor="start">Microsoft</text><path d="M100,104 h70.98 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-70.98 z" style="fill:var(--c3)"/><text class="axis" x="180.98" y="117" text-anchor="start">16.3%</text><text class="axis" x="430" y="49" text-anchor="start">含 IMS 這類老產品。</text><text class="axis" x="430" y="67" text-anchor="start">IBM 的 30 億裡有 2.644 億</text><text class="axis" x="430" y="85" text-anchor="start">來自剛買的 Informix。</text><rect x="10" y="148" width="400" height="126" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="22" y="169" text-anchor="start" style="font-weight:700;font-size:14px">2001 · 只算關聯式</text><text class="axis" x="22" y="187" text-anchor="start">新授權收入</text><text class="label" x="22" y="211" text-anchor="start">Oracle</text><path d="M100,198 h179.08 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-179.08 z" style="fill:var(--c2)"/><text class="axis" x="289.08" y="211" text-anchor="start">39.8%</text><text class="label" x="22" y="233" text-anchor="start">IBM</text><path d="M100,220 h152.86 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-152.86 z" style="fill:var(--c1)"/><text class="axis" x="262.86" y="233" text-anchor="start">34.1%</text><text class="label" x="22" y="255" text-anchor="start">Microsoft</text><path d="M100,242 h62.24 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-62.24 z" style="fill:var(--c3)"/><text class="axis" x="172.24" y="255" text-anchor="start">14.4%</text><text class="axis" x="430" y="187" text-anchor="start">同一份統計，</text><text class="axis" x="430" y="205" text-anchor="start">拿掉老產品以後。</text><rect x="10" y="286" width="400" height="126" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="22" y="307" text-anchor="start" style="font-weight:700;font-size:14px">2007 · 只算關聯式</text><text class="axis" x="22" y="325" text-anchor="start">營收</text><text class="label" x="22" y="349" text-anchor="start">Oracle</text><path d="M100,336 h220.94 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-220.94 z" style="fill:var(--c2)"/><text class="axis" x="330.94" y="349" text-anchor="start">48.9%</text><text class="label" x="22" y="371" text-anchor="start">IBM</text><path d="M100,358 h96.74 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-96.74 z" style="fill:var(--c1)"/><text class="axis" x="206.74" y="371" text-anchor="start">21.9%</text><text class="label" x="22" y="393" text-anchor="start">Microsoft</text><path d="M100,380 h72.36 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-72.36 z" style="fill:var(--c3)"/><text class="axis" x="182.36" y="393" text-anchor="start">16.6%</text><text class="axis" x="430" y="325" text-anchor="start">算的是營收，</text><text class="axis" x="430" y="343" text-anchor="start">不是新授權收入。</text><rect x="10" y="424" width="400" height="170" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="22" y="445" text-anchor="start" style="font-weight:700;font-size:14px">2021 · 全部資料庫，含雲端</text><text class="axis" x="22" y="463" text-anchor="start">營收；市場近 800 億美元</text><text class="label" x="22" y="487" text-anchor="start">Microsoft</text><path d="M100,474 h106.4 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-106.4 z" style="fill:var(--c3)"/><text class="axis" x="216.4" y="487" text-anchor="start">24.0%</text><text class="label" x="22" y="509" text-anchor="start">AWS</text><path d="M100,496 h105.94 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-105.94 z" style="fill:var(--c4)"/><text class="axis" x="215.94" y="509" text-anchor="start">23.9%</text><text class="label" x="22" y="531" text-anchor="start">Oracle</text><path d="M100,518 h90.76 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-90.76 z" style="fill:var(--c2)"/><text class="axis" x="200.76" y="531" text-anchor="start">20.6%</text><text class="label" x="22" y="553" text-anchor="start">Google</text><path d="M100,540 h25.9 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-25.9 z" style="fill:var(--c5)"/><text class="axis" x="135.9" y="553" text-anchor="start">6.5%</text><text class="label" x="22" y="575" text-anchor="start">IBM</text><path d="M100,562 h21.76 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-21.76 z" style="fill:var(--c1)"/><text class="axis" x="131.76" y="575" text-anchor="start">5.6%</text><text class="axis" x="430" y="463" text-anchor="start">雲端服務也算進來，</text><text class="axis" x="430" y="481" text-anchor="start">占這一年營收的 49%。</text></svg></div><figcaption>四格都是 Gartner 的數字，由別人引用：2001 年兩格出自 <a href="https://clickz.com/ibm-tops-oracle-in-database-market/76777/">ClickZ 2002 年報導</a>，2007 年出自<a href="https://ec.europa.eu/competition/mergers/cases/decisions/m5529_20100121_20682_en.pdf">歐盟執委會 Oracle／Sun 合併案決定書</a>，2021 年出自 <a href="https://clouddb.substack.com/p/gartner-microsoft-1-in-database-revenue">Cloud Database Report</a>。同一家在不同格的長短不能互相比。</figcaption><details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>年</th><th>口徑</th><th>IBM</th><th>Oracle</th><th>Microsoft</th><th>AWS</th><th>Google</th><th>出處</th></tr></thead><tbody><tr><td class="nowrap">2001</td><td>全部資料庫，新授權收入，市場 88 億美元</td><td>34.6%</td><td>32.0%</td><td>16.3%</td><td>—</td><td>—</td><td><a href="https://clickz.com/ibm-tops-oracle-in-database-market/76777/">ClickZ 引 Gartner Dataquest</a></td></tr><tr><td class="nowrap">2001</td><td>只算關聯式，新授權收入</td><td>34.1%</td><td>39.8%</td><td>14.4%</td><td>—</td><td>—</td><td>同上</td></tr><tr><td class="nowrap">2007</td><td>只算關聯式，營收（Gartner）</td><td>21.9%</td><td>48.9%</td><td>16.6%</td><td>—</td><td>—</td><td><a href="https://ec.europa.eu/competition/mergers/cases/decisions/m5529_20100121_20682_en.pdf">歐盟執委會決定書</a></td></tr><tr><td class="nowrap">2007</td><td>同上（IDC 的估計）</td><td>21.7%</td><td>43.5%</td><td>19.5%</td><td>—</td><td>—</td><td>同上</td></tr><tr><td class="nowrap">2021</td><td>全部資料庫含雲端，營收，市場近 800 億美元</td><td>5.6%</td><td>20.6%</td><td>24.0%</td><td>23.9%</td><td>6.5%</td><td><a href="https://clouddb.substack.com/p/gartner-microsoft-1-in-database-revenue">Cloud Database Report 引 Gartner</a></td></tr></tbody></table></div></details></figure>
+<p>先看 2001 年。Gartner Dataquest 估計全世界資料庫軟體一年的新授權收入是 88 億美元，IBM 拿到約 30 億，占 34.6%；Oracle 約 28 億，占 32.0%。IBM 那 30 億裡，有 2.644 億來自同年 4 月才買下的 Informix；報導說扣掉這一筆，Oracle 只比 IBM 多約 3,000 萬美元（<a href="https://clickz.com/ibm-tops-oracle-in-database-market/76777/">ClickZ 2002 年報導</a>）。照比例自己算，88 億的 34.6% 是 30.4 億，32.0% 是 28.2 億，跟報導對得上。</p>
+<p>這是「全部資料庫」的口徑。同一份統計只算關聯式的話，是 Oracle 39.8%、IBM 34.1%。兩個口徑一比，IBM 在「全部」那一格比較高，可以推想是因為 IMS 這類老產品也算了進去；這是推論，報導沒有這樣寫。Oracle 當時不服氣，前一天搶先發了一份自己的調查，說按實際使用量算、不按營收算的話，它遙遙領先。</p>
+<p>2007 年那一格只算關聯式、算的是營收，Oracle 48.9%、IBM 21.9%（<a href="https://ec.europa.eu/competition/mergers/cases/decisions/m5529_20100121_20682_en.pdf">歐盟執委會審 Oracle 買 Sun 的決定書</a>引 Gartner；同一段引 IDC 的估計是 43.5% 和 21.7%）。2021 年那一格把雲端也算進來，市場近 800 億美元，第一名變成 Microsoft，第二名是 AWS，Oracle 第三，IBM 第五（<a href="https://clouddb.substack.com/p/gartner-microsoft-1-in-database-revenue">Cloud Database Report</a> 引 Gartner）。</p>
+<p>四格的範圍、算的東西都不一樣，所以不能把 IBM 的 34.6% 和 5.6% 接起來說「掉了多少」。能說的只有：2001 年 IBM 還在最前面，2021 年不在了；而 2021 年 Oracle 也不是第一了。<a href="https://www.red-gate.com/simple-talk/databases/what-are-the-top-database-platforms-in-2026-a-look-at-the-latest-data/">Redgate 2026 年的整理</a>轉述 Gartner 最新的營收排名，前四名依序是 AWS、Microsoft、Oracle、Google。現在的 Oracle 忙的是另一門生意，替做 AI 的公司蓋資料中心，那是另一篇的題目。</p>
+<h3>Oracle 這一邊的帳是公開的</h3>
+<figure class="wide reveal"><p class="title">Oracle 的營收 15 年從 250 萬美元長到 56.8 億美元，中間 1991 年虧過一次</p><div class="chart"><svg viewBox="0 0 640 284" role="img" aria-label="Oracle 年營收，對數刻度。1982 年約 250 萬美元，1986 年上市那年 5,540 萬，1989 年 5.84 億，1991 年超過 10 億並首次年度虧損，1997 年 56.8 億美元。" font-size="13"><title>Oracle 年營收，對數刻度。1982 年約 250 萬美元，1986 年上市那年 5,540 萬，1989 年 5.84 億，1991 年超過 10 億並首次年度虧損，1997 年 56.8 億美元。</title><line x1="74" y1="250" x2="404" y2="250" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="66" y="254" text-anchor="end">100 萬</text><line x1="74" y1="197.5" x2="404" y2="197.5" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="66" y="201.5" text-anchor="end">1,000 萬</text><line x1="74" y1="145" x2="404" y2="145" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="66" y="149" text-anchor="end">1 億</text><line x1="74" y1="92.5" x2="404" y2="92.5" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="66" y="96.5" text-anchor="end">10 億</text><line x1="74" y1="40" x2="404" y2="40" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="66" y="44" text-anchor="end">100 億</text><text class="axis" x="74" y="272" text-anchor="middle">1982</text><text class="axis" x="138.2" y="272" text-anchor="middle">1985</text><text class="axis" x="202.4" y="272" text-anchor="middle">1988</text><text class="axis" x="266.6" y="272" text-anchor="middle">1991</text><text class="axis" x="330.8" y="272" text-anchor="middle">1994</text><text class="axis" x="395" y="272" text-anchor="middle">1997</text><polyline points="74.0,229.1 95.4,213.3 138.2,178.5 159.6,158.5 181.0,145.0 223.8,104.8 245.2,94.5 266.6,92.5 288.0,88.7 309.4,83.2 330.8,76.7 352.2,67.7 373.6,59.7 395.0,52.9" style="fill:none;stroke:var(--c1);stroke-width:2;stroke-linejoin:round"/><circle cx="74.0" cy="229.1" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="95.4" cy="213.3" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="138.2" cy="178.5" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="159.6" cy="158.5" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="181.0" cy="145.0" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="223.8" cy="104.8" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="245.2" cy="94.5" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="266.6" cy="92.5" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="288.0" cy="88.7" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="309.4" cy="83.2" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="330.8" cy="76.7" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="352.2" cy="67.7" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="373.6" cy="59.7" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><circle cx="395.0" cy="52.9" r="4" style="fill:var(--c1);stroke:var(--card);stroke-width:2"/><text class="label" x="84" y="245.108" text-anchor="start">約 250 萬</text><text class="label" x="169.6" y="174.466" text-anchor="start">1986 上市</text><text class="label" x="268.6" y="116.5" text-anchor="start">1991 首次虧損</text><text class="label" x="399" y="40.8795" text-anchor="end" style="font-weight:700">56.8 億</text><text class="axis" x="10" y="18" text-anchor="start">美元。對數刻度：每往上一格是 10 倍</text><text class="axis" x="424" y="60" text-anchor="start">1982：24 名員工、75 個客戶</text><text class="axis" x="424" y="82" text-anchor="start">1986：3 月上市，營收 5,540 萬</text><text class="axis" x="424" y="104" text-anchor="start">1990：重編財報，營收往下修</text><text class="axis" x="424" y="126" text-anchor="start">1991：營收破 10 億，</text><text class="axis" x="424" y="148" text-anchor="start">　　　同年首次年度虧損</text><text class="axis" x="424" y="170" text-anchor="start">1997：56.8 億美元</text></svg></div><figcaption>會計年度（5 月底止）。縱軸是對數刻度，每往上一格是 10 倍；用一般刻度的話，前十年會貼在底線上看不見。1984、1988 年沒有數字，線直接連過去。1987、1991 年公司史只寫「超過」1 億、10 億，圖上畫在 1 億、10 億。來源：1982–1992 年 <a href="https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/oracle-corp">Encyclopedia.com 公司史</a>；1993–1997 年 <a href="https://www.sec.gov/Archives/edgar/data/777676/0001012870-97-001543.txt">Oracle 1997 會計年度 10-K</a>。</figcaption><details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>會計年度</th><th>營收（百萬美元）</th><th>備註</th><th>出處</th></tr></thead><tbody><tr><td class="nowrap">1982</td><td>約 2.5</td><td>24 名員工、75 個客戶</td><td>Encyclopedia.com</td></tr><tr><td class="nowrap">1983</td><td>超過 5</td><td>推出可攜版本</td><td>同上</td></tr><tr><td class="nowrap">1985</td><td>超過 23</td><td></td><td>同上</td></tr><tr><td class="nowrap">1986</td><td>55.4</td><td>3 月上市</td><td>同上</td></tr><tr><td class="nowrap">1987</td><td>超過 100</td><td></td><td>同上</td></tr><tr><td class="nowrap">1989</td><td>584</td><td>淨利 82</td><td>同上</td></tr><tr><td class="nowrap">1990</td><td>916</td><td>重編後；原本公布 970.8</td><td>同上</td></tr><tr><td class="nowrap">1991</td><td>超過 1,000</td><td>首次年度虧損 12.4</td><td>同上</td></tr><tr><td class="nowrap">1992</td><td>1,180</td><td>淨利 61.5</td><td>同上</td></tr><tr><td class="nowrap">1993</td><td>1,502.8</td><td></td><td>10-K</td></tr><tr><td class="nowrap">1994</td><td>2,001.1</td><td></td><td>10-K</td></tr><tr><td class="nowrap">1995</td><td>2,966.9</td><td></td><td>10-K</td></tr><tr><td class="nowrap">1996</td><td>4,223.3</td><td></td><td>10-K</td></tr><tr><td class="nowrap">1997</td><td>5,684.3</td><td>公司史寫 5.7 billion</td><td>10-K</td></tr></tbody></table></div></details></figure>
+<p>1982 年，Oracle 有 24 名員工、75 個客戶，年營收約 250 萬美元。1986 年上市那一年是 5,540 萬美元，1997 年是 56.8 億美元。15 年大約 2,270 倍，平均每年成長約 67%（自己算的）。</p>
+<p>中間不是一路順。Oracle 原本合約一簽就算營收。1991 年 3 月它宣布因為會計錯誤要重編財報，改成交了貨才算，1990 年的營收從 9.708 億改成 9.16 億美元；1991 年營收第一次超過 10 億，同一年也第一次年度虧損，虧 1,240 萬美元，銀行還砍了它的信用額度（<a href="https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/oracle-corp">Encyclopedia.com 公司史</a>）。</p>
+<p class="mark">比較站得住的講法：IBM 在自家大型主機上把資料庫做成了大生意，2001 年授權收入還和 Oracle 差不多；它輸掉的是「誰長得快」，不是「有沒有賺到」。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 07 · 留空的那一塊 · 當事人的解讀</p><h2>IBM 留空的是「裝在別家機器上」的資料庫；這是當事人的說法，而且解釋不了全部</h2>
+<p>那麼 Oracle 是從哪裡長出來的？先講清楚：1980 年代沒有帳可以對，靠的是兩邊當事人事後的說法；能對的數字要到 2002 年才有，放在這一頁後面。他們講的方向一致，但講的人裡有贏家在解釋自己為什麼贏。</p>
+<p>Oracle 第 18 號員工 Ken Jacobs，1981 年進公司。他在 2007 年說：</p>
+<blockquote class="en">“Culturally IBM was for Fortune 500 companies, mission critical applications. And in addition to the lack of an SQL product, that was the other opportunity that IBM left open to us, this other emerging market, departmental users, less mission critical, people with smaller budgets …”</blockquote>
+<p>翻譯：「IBM 的文化是服務財星 500 大企業、不能出錯的關鍵系統。除了它當時沒有 SQL 產品，這是 IBM 留給我們的另一個機會：另一個剛冒出來的市場，部門裡的使用者，沒那麼關鍵的用途，預算比較小的人。」（<a href="https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf">Oracle 場逐字稿</a> p.13）</p>
+<p>第二個說法來自 Bamford，他兩邊都待過。他說 1984 年他進 Oracle 時，公司正要押「可攜」：同一套軟體，搬到哪一家的機器上都能跑。</p>
+<blockquote class="en">Roger Bamford: “… hardware was expensive in 1984, and by making the software portable, you could essentially commoditize hardware.”<br>Tom Price: “It transferred money from the hardware vendors to Oracle.”</blockquote>
+<p>翻譯：Bamford：「1984 年硬體很貴。把軟體做成可攜的，硬體基本上就變成哪一家都一樣的大路貨。」Price：「錢就從硬體廠那邊轉到 Oracle 了。」（<a href="https://www.mcjones.org/System_R/SQL_Reunion_95/">SQL 聚會逐字稿</a> p.49）</p>
+<figure class="wide reveal"><p class="title">同樣賣資料庫，IBM 是為了賣自家的機器，Oracle 是讓客戶換機器也不用換資料庫</p><div class="chart"><svg viewBox="0 0 640 320" role="img" aria-label="兩種賣法。IBM：客戶的預算流向 IBM，買大型主機，資料庫只裝在這上面。Oracle：客戶的預算分兩邊，一邊買任何一家的機器，約 80 種硬體可以挑便宜的，另一邊買 Oracle 資料庫；硬體省下的錢一部分流到 Oracle，這是 Bamford 和 Price 1995 年的說法。" font-size="13"><title>兩種賣法。IBM：客戶的預算流向 IBM，買大型主機，資料庫只裝在這上面。Oracle：客戶的預算分兩邊，一邊買任何一家的機器，約 80 種硬體可以挑便宜的，另一邊買 Oracle 資料庫；硬體省下的錢一部分流到 Oracle，這是 Bamford 和 Price 1995 年的說法。</title><defs><marker id="arH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs><text class="axis" x="10" y="20" text-anchor="start" style="font-weight:700">IBM：資料庫是為了賣自家的機器</text><rect x="10" y="32" width="130" height="70" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="75" y="72" text-anchor="middle" style="font-weight:700;font-size:14px">客戶的預算</text><line x1="140" y1="67" x2="196" y2="67" style="stroke:var(--ink-2);stroke-width:1.5" marker-end="url(#arH)"/><rect x="200" y="32" width="210" height="70" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="305" y="58" text-anchor="middle" style="font-weight:700;font-size:14px">IBM 大型主機</text><text class="label" x="305" y="82" text-anchor="middle">資料庫只裝在這上面</text><text class="axis" x="430" y="52" text-anchor="start">DB2：自家的大型主機。</text><text class="axis" x="430" y="70" text-anchor="start">SQL/DS：開發經費綁在</text><text class="axis" x="430" y="88" text-anchor="start">4300 系列賣幾台。</text><line x1="10" y1="122" x2="630" y2="122" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="10" y="146" text-anchor="start" style="font-weight:700">Oracle：資料庫另外賣，機器隨你挑</text><rect x="10" y="158" width="130" height="150" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="75" y="238" text-anchor="middle" style="font-weight:700;font-size:14px">客戶的預算</text><line x1="140" y1="193" x2="196" y2="193" style="stroke:var(--ink-2);stroke-width:1.5" marker-end="url(#arH)"/><line x1="140" y1="273" x2="196" y2="273" style="stroke:var(--ink-2);stroke-width:1.5" marker-end="url(#arH)"/><rect x="200" y="158" width="210" height="70" rx="3" style="fill:var(--card);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="305" y="184" text-anchor="middle" style="font-weight:700;font-size:14px">任何一家的機器</text><text class="label" x="305" y="208" text-anchor="middle">約 80 種硬體，挑便宜的</text><rect x="200" y="238" width="210" height="70" rx="3" style="fill:var(--accent-soft);stroke:var(--rule-hard);stroke-width:1"/><text class="label" x="305" y="264" text-anchor="middle" style="font-weight:700;font-size:14px">Oracle 資料庫</text><text class="label" x="305" y="288" text-anchor="middle">同一套，換機器照樣跑</text><text class="axis" x="430" y="196" text-anchor="start">硬體省下的錢，</text><text class="axis" x="430" y="214" text-anchor="start">一部分流到 Oracle。</text><text class="axis" x="430" y="232" text-anchor="start">（Bamford 和 Price</text><text class="axis" x="430" y="250" text-anchor="start">1995 年的說法）</text></svg></div><figcaption>下半「省下的錢流到 Oracle」是 Roger Bamford 和 Tom Price 1995 年的說法，不是帳上對出來的數字。「約 80 種硬體」是 Oracle 頭十年的數字，出自 <a href="https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/oracle-corp">Encyclopedia.com 公司史</a>。其餘來源：<a href="https://www.mcjones.org/System_R/SQL_Reunion_95/">1995 年 SQL 聚會逐字稿</a> p.49、<a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">2007 年 IBM 場逐字稿</a> p.12。</figcaption><details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>哪一邊</th><th>資料庫裝在哪</th><th>依據</th></tr></thead><tbody><tr><td class="nowrap">IBM DB2</td><td>自家大型主機（MVS 作業系統）</td><td>2007 年 IBM 場 p.11</td></tr><tr><td class="nowrap">IBM SQL/DS</td><td>自家 4300 系列等（VM、DOS 作業系統）；定價照 4300 預計賣出的台數定，機器賣得少，開發經費跟著縮</td><td>2007 年 IBM 場 p.12</td></tr><tr><td class="nowrap">Oracle</td><td>頭十年約 80 種硬體；1997 年報寫超過 85 種作業系統</td><td>Encyclopedia.com；<a href="https://www.sec.gov/Archives/edgar/data/777676/0001012870-97-001543.txt">1997 會計年度 10-K</a></td></tr><tr><td class="nowrap">Ingres（對照）</td><td>最多時約 43 種平台</td><td><a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702565-05-01-acc.pdf">2007 年 Ingres／Sybase 場</a> p.13</td></tr></tbody></table></div></details></figure>
+<p>IBM 這一邊剛好相反。這個系列的第 1 篇講過，1969 年以前 IBM 的軟體和服務是包在機器裡一起賣的；Jacobs 在 Oracle 的年表裡也說，「以前資料庫是跟硬體廠買的」。IBM 的資料庫是為了自家機器而存在：DB2 給大型主機，SQL/DS 給中型的 4300 系列。Haderle 說，SQL/DS 的定價是照 4300 預計會賣出的台數算的，價錢壓得很低；後來機器賣得沒有預期多，產品要自己養自己，開發經費就跟著縮（<a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">IBM 場逐字稿</a> p.12）。主持人問：所以 IBM 最後只在大型主機那一塊有競爭力？Lindsay 答：「或是沒有別人在的市場。」</p>
+<p>同一場裡，主持人問 IBM 的研究單位是不是眼裡只有大機器，Blasgen 答：「我認為整個 IBM 都以大機器為中心。」他看到一條香菸大小的機器會嚇一跳，是同一件事。</p>
+<p>Oracle 的數字是：頭十年把資料庫搬上了大約 80 種硬體（公司史）；1997 年的年報寫它能跑在超過 85 種作業系統上（<a href="https://www.sec.gov/Archives/edgar/data/777676/0001012870-97-001543.txt">10-K</a>）。</p>
+<p>小一點的機器，IBM 自己其實有做。1978 年發表的中型機 System/38 就內建一套關聯式資料庫，比 SQL/DS 還早，後來的 AS/400 也是（<a href="https://www.itjungle.com/2023/10/02/40-years-of-db2-but-even-more-for-that-no-name-database-embedded-in-system-38/">IT Jungle</a>）。2007 年那場的主持人當場追問，這種機器是不是賣了四十萬台以上，逐字稿上沒有人給確切數字（<a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">IBM 場逐字稿</a> p.26）。但那套資料庫跟著機器走，不裝在別家的機器上，所以留空的還是別家機器那一塊。</p>
+<h3>有一組數字對得上：換一種機器算，第一名就換人</h3>
+<p>2002 年的統計剛好可以拿來對。研究機構 Gartner 算全世界關聯式資料庫一年的新授權收入，IBM 拿 36.2%，Oracle 拿 33.9%，IBM 第一。同一份統計，只算 Unix 和 Windows 的機器，排名就倒過來：Oracle 43%，IBM 只有 24% 多。當時的報導直接寫了原因：在這一格裡，IBM 在大型主機上的優勢派不上用場（<a href="https://rcpmag.com/articles/2003/05/21/gartner-database-market-contracted-in-2002-sql-server-grew.aspx">RCPmag</a>、<a href="https://www.internetnews.com/enterprise/study-relational-database-market-dips-7">InternetNews</a>）。</p>
+<figure class="wide reveal"><p class="title">同一年、同一份統計：全部算進來 IBM 第一，只算 Unix 和 Windows 是 Oracle 第一</p><div class="legend"><span class="key"><span class="swatch" style="background:var(--c1)"></span>IBM</span><span class="key"><span class="swatch" style="background:var(--c2)"></span>Oracle</span></div><div class="chart"><svg viewBox="0 0 640 120" role="img" aria-label="2002 年關聯式資料庫新授權收入占比。全部機器：IBM 36.2%，Oracle 33.9%。只算 Unix 和 Windows：Oracle 43%，IBM 24% 多。" font-size="13"><title>2002 年關聯式資料庫新授權收入占比。全部機器：IBM 36.2%，Oracle 33.9%。只算 Unix 和 Windows：Oracle 43%，IBM 24% 多。</title><text class="label" x="10" y="24" text-anchor="start" style="font-weight:700">全部機器，含 IBM 主機</text><text class="label" x="60" y="57" text-anchor="end">IBM</text><rect x="68.0" y="42" width="144.8" height="20" rx="3" style="fill:var(--c1)"/><text class="label" x="219.8" y="57" text-anchor="start">36.2%</text><text class="label" x="60" y="93" text-anchor="end">Oracle</text><rect x="68.0" y="78" width="135.6" height="20" rx="3" style="fill:var(--c2)"/><text class="label" x="210.6" y="93" text-anchor="start">33.9%</text><text class="label" x="330" y="24" text-anchor="start" style="font-weight:700">只算 Unix 和 Windows</text><text class="label" x="380" y="57" text-anchor="end">IBM</text><rect x="388.0" y="42" width="96.0" height="20" rx="3" style="fill:var(--c1)"/><text class="label" x="491" y="57" text-anchor="start">24% 多</text><text class="label" x="380" y="93" text-anchor="end">Oracle</text><rect x="388.0" y="78" width="172.0" height="20" rx="3" style="fill:var(--c2)"/><text class="label" x="567" y="93" text-anchor="start">43%</text><line x1="318" y1="10" x2="318" y2="116" style="stroke:var(--rule);stroke-width:1"/></svg></div><figcaption>Gartner 2002 年，新授權收入。Unix 這一格也包含 IBM 自己的 Unix 機器，不全是別家的；IBM 的數字含 2001 年買來的 Informix。另一家機構 IDC 算法不同，同一年是 Oracle 39.4%、IBM 33.6%（<a href="https://esj.com/articles/2003/05/29/database-market-shrinking.aspx">ESJ</a>）。來源：<a href="https://rcpmag.com/articles/2003/05/21/gartner-database-market-contracted-in-2002-sql-server-grew.aspx">RCPmag</a>、<a href="https://www.internetnews.com/enterprise/study-relational-database-market-dips-7">InternetNews</a>。</figcaption><details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>範圍</th><th>IBM</th><th>Oracle</th><th>出處</th></tr></thead><tbody><tr><td class="nowrap">全部機器</td><td>36.2%</td><td>33.9%</td><td>RCPmag 2003-05-21</td></tr><tr><td class="nowrap">只算 Unix 和 Windows</td><td>24% 多一點</td><td>43%</td><td>InternetNews 2003-05-21</td></tr></tbody></table></div></details></figure>
+<p>Oracle 也試過反方向。它 1986 年就把資料庫搬上 IBM 的大型主機，後來退了出來；給主機作業系統 z/OS 用的版本，10g R2 是最後一版（<a href="https://longpelaexpertise.com.au/ezine/Oracle_zOS.php">LongEx 2009</a>）。</p>
+<p>所以「IBM 輸給 Oracle」要看是哪一種機器。在自家主機上，它守住了；在外面，它輸了。IBM 也不是一直沒做，後來 DB2 也賣到 Unix 和 Windows 上，只是沒有追上。</p>
+<h3>反例：Ingres 也能搬，還是輸了</h3>
+<p>如果「能裝在各家機器上」就是答案，Ingres 也該贏。Ingres 商業化以後同樣到處移植，成員 Paul Butterworth 說最多時支援約 43 種平台（<a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702565-05-01-acc.pdf">Ingres／Sybase 場逐字稿</a> p.13）。Held 說早年外界的看法是 Ingres 技術比較好、Oracle 行銷和業務比較強。Oracle 自己人給的答案也不是可攜。前三個版本的共同作者 Bruce Scott 在 Oracle 的年表裡說：「有很多別的資料庫被我們打敗，真的是因為 Larry。」Jacobs 則說，早年跟 Ingres 比，哪一種語言比較好其實不重要，重要的是 Oracle 用的是 IBM 那一種，跟 IBM 相容。</p>
+<p>所以比較穩的說法是幾件事加在一起：IBM 早年自己不做這一塊，Oracle 押了 IBM 的語言又押了可攜，再加上一個很會賣的人。哪一件占多少，沒有人量過。</p>
+<p class="mark">比較站得住的講法：照當事人的說法，IBM 的資料庫是為了賣自家機器，別家機器上的客戶它早年沒有去做，後來做了也沒追上，Oracle 從那裡長大；但同樣能搬的 Ingres 輸了，所以這只是原因之一。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 08 · 現在和台灣 · 對得上一部分</p><h2>現在 Oracle 名氣還是第一，營收已經不是；台灣看得到的是 SAP 1997 年進來，有銀行還留在 IBM 主機上</h2>
+<p>四十多年後，兩家的位置可以用另一把尺看。DB-Engines 每個月替資料庫算一個熱門度分數，看的是搜尋、討論、職缺這些訊號。</p>
+<figure class="wide reveal"><p class="title">論熱門度，Oracle 現在還是第一；IBM 的 Db2 排第九，分數不到它的十分之一</p><div class="chart"><svg viewBox="0 0 640 244" role="img" aria-label="DB-Engines 2026 年 12 月熱門度分數：Oracle 1068.77 第 1，MySQL 812.88，SQL Server 689.65，PostgreSQL 689.23，MongoDB 366.21，IBM Db2 101.18 排第 9。" font-size="13"><title>DB-Engines 2026 年 12 月熱門度分數：Oracle 1068.77 第 1，MySQL 812.88，SQL Server 689.65，PostgreSQL 689.23，MongoDB 366.21，IBM Db2 101.18 排第 9。</title><line x1="150" y1="14" x2="150" y2="216" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="150" y="234" text-anchor="middle">0</text><line x1="210" y1="14" x2="210" y2="216" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="210" y="234" text-anchor="middle">250</text><line x1="270" y1="14" x2="270" y2="216" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="270" y="234" text-anchor="middle">500</text><line x1="330" y1="14" x2="330" y2="216" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="330" y="234" text-anchor="middle">750</text><line x1="390" y1="14" x2="390" y2="216" style="stroke:var(--rule);stroke-width:1"/><text class="axis" x="390" y="234" text-anchor="middle">1,000</text><text class="label" x="140" y="37" text-anchor="end">Oracle（第 1）</text><path d="M150,22 h252.505 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-252.505 z" style="fill:var(--c1)"/><text class="label" x="414.505" y="37" text-anchor="start" style="font-weight:700">1068.77</text><text class="label" x="140" y="70" text-anchor="end">MySQL（第 2）</text><path d="M150,55 h191.091 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-191.091 z" style="fill:var(--c1)"/><text class="label" x="140" y="103" text-anchor="end">SQL Server（第 3）</text><path d="M150,88 h161.516 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-161.516 z" style="fill:var(--c1)"/><text class="label" x="140" y="136" text-anchor="end">PostgreSQL（第 4）</text><path d="M150,121 h161.415 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-161.415 z" style="fill:var(--c1)"/><text class="label" x="140" y="169" text-anchor="end">MongoDB（第 5）</text><path d="M150,154 h83.8904 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-83.8904 z" style="fill:var(--c1)"/><text class="label" x="140" y="202" text-anchor="end">IBM Db2（第 9）</text><path d="M150,187 h20.2832 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-20.2832 z" style="fill:var(--c1)"/><text class="label" x="182.283" y="202" text-anchor="start" style="font-weight:700">101.18</text></svg></div><figcaption>DB-Engines 量的是搜尋量、討論量、職缺數這一類訊號，不是營收，也不是裝機數。只標頭尾兩個數字。「十分之一」是自己算的（1068.77 ÷ 101.18 ≈ 10.6）。來源：<a href="https://db-engines.com/en/ranking">DB-Engines 排名</a>，2026 年 12 月。</figcaption><details class="datatable"><summary>圖的數字</summary><div class="table-scroll"><table><thead><tr><th>名次</th><th>資料庫</th><th>分數</th></tr></thead><tbody><tr><td class="nowrap">1</td><td>Oracle</td><td>1068.77</td></tr><tr><td class="nowrap">2</td><td>MySQL</td><td>812.88</td></tr><tr><td class="nowrap">3</td><td>Microsoft SQL Server</td><td>689.65</td></tr><tr><td class="nowrap">4</td><td>PostgreSQL</td><td>689.23</td></tr><tr><td class="nowrap">5</td><td>MongoDB</td><td>366.21</td></tr><tr><td class="nowrap">9</td><td>IBM Db2</td><td>101.18</td></tr></tbody></table></div></details></figure>
+<p>2026 年 12 月，Oracle 還是第一，IBM 的 Db2 排第九。第三名的 SQL Server 和第四名的 PostgreSQL 只差 0.42 分；PostgreSQL 是從柏克萊 Ingres 那一支傳下來的開源資料庫，不屬於任何一家公司；<a href="https://en.wikipedia.org/wiki/PostgreSQL">維基百科</a>寫它用了 Ingres 的許多想法，沒有用它的程式，跟當年 Oracle 對 IBM 是同一種關係。熱門不等於賺錢：頁 06 講過，論營收，現在排前面的是 AWS 和 Microsoft。</p>
+<h3>台灣這一格</h3>
+<p>SAP 的台灣公司 1997 年 6 月成立。<a href="https://www.ithome.com.tw/news/5215">iThome 1998 年 2 月的報導</a>寫，當時台灣約有三十多家廠商是 SAP 的用戶，多半是資訊業，舉的例子有台積電、力捷電腦、德碁半導體、致伸。照頁 05 講的，裝 SAP 的 R/3 要另外選一套資料庫；台灣企業當年各選了哪一家，沒有找到統計。</p>
+<p>IBM 守住的那一塊，在台灣也看得到。<a href="https://www.cio.com.tw/111717/">CIO Taiwan 2026 年 5 月的一篇文章</a>寫，聯邦銀行重新檢視「運作 30 年的既有系統」，做法是把一部分查詢從大型主機移到新的平台，讓主機專心記帳，合作對象還是 IBM。這篇文章歸在贊助內容，立場偏合作廠商，這裡只取「銀行的帳還在主機上」這個事實。</p>
+<h3>守住的那一塊，現在還有多大</h3>
+<p>IBM 2026 年的簡報說，全球前 100 大銀行有 92 家用主機版的 Db2，沒有說怎麼算（<a href="https://assets.noviams.com/novi-file-uploads/idug/AU/AU26/IDUG_AU26_A07_GOKSU.pdf">使用者大會簡報</a>）。台灣沒有公開統計，只看得到線索：兆豐銀行 2022 年招考大型主機程式人員，加分條件裡有 DB2 和 IBM 大型主機的經驗（<a href="https://cdn.public.com.tw//WebFile/testfile/c357b810-20f9-4c8f-8e67-0d4572870da8.pdf">甄選簡章</a>）。</p>
+<p>台積電也還在找會管 DB2 的人。2026 年 4 月，它在美國華盛頓州的子公司開職缺，要求會管 Oracle 和 DB2，兩個並列（<a href="https://careers.tsmc.com/en_US/careers/JobDetail/Sr-IT-Infrastructure-Engineer/19753">台積電徵才頁</a>）。台灣的廠區用哪一種，沒有公開資料，不能從這一則推過去。</p>
+<p>晶圓廠裡還有另一套 IBM 的軟體，叫 SiView。它不是資料庫，是指揮每一批晶圓下一步去哪裡的系統。源頭是 1980 年代 IBM 在日本野洲工廠自己用的一套，1990 年代才改成對外賣的產品，後來叫 SiView。日本的 Rapidus 2025 年 4 月開始運轉的新廠用它（<a href="https://monoist.itmedia.co.jp/mn/articles/2512/19/news051.html">MONOist</a>），格羅方德 2025 年的資安證書上也列著它（<a href="https://gf.com/wp-content/uploads/2026/04/GlobalFoundries-ISO-IEC-27001-2022_2025-03-29.pdf">證書</a>）。台積電 2021 年的公開演講還提到它（<a href="https://aei.dempa.net/archives/2627">AEI</a>），之後沒有找到新的公開資料。</p>
+<p>SiView 底下是不是 DB2，要分前後看。一位寫晶圓廠系統的知乎作者整理，對外賣的第一代叫 Poseidon，日本 IBM 1995 年推出，用的就是 DB2，後來才改版成 SiView（<a href="https://zhuanlan.zhihu.com/p/600863880">知乎〈半导体CIM系统入门〉</a>）。這是個人文章，沒有附原始文件。後來的 SiView 固定配哪一種，沒有查到。印度 Tata 晶圓廠找 SiView 工程師，條件裡列的是 Oracle，沒有寫 DB2（<a href="https://freehire.me/jobs/senior-siview-engineer-careers-tataelectronics-com-ubm5aat2">徵才內容轉載</a>）。台積電也不是一開始就用它，第一座 8 吋廠 1996 年裝的是另一套 PROMIS（<a href="https://www.rieti.go.jp/jp/publications/dp/06j043.pdf">日本經濟產業研究所論文</a>）。</p>
+<p>大家說 IBM 主機穩到換不掉，只對一半。難換、換起來貴，是真的；換不掉，不是。澳洲聯邦銀行 2025 年 10 月就把跑在大型主機和 IBM DB2 上的核心系統搬走了（<a href="https://www.itnews.com.au/news/how-cba-unlocked-90-percent-of-its-customer-and-transaction-data-623796">iTnews</a>）。穩也不等於不會倒：2003 年丹麥的 Danske Bank 因為 IBM 磁碟維修時斷電，接連碰上 DB2 的錯，其中一個從 1997 年就在，IBM 自己也不知道（<a href="https://danskebank.com/news-and-insights/news-archive/press-releases/2003/pr03042003">銀行新聞稿</a>）。</p>
+<p>台灣企業用的資料庫各家占多少，沒有找到公開統計。</p>
+<p class="mark">比較站得住的講法：Oracle 的名氣留到現在，營收第一已經換人；IBM 當年守住的大型主機，在台灣的銀行裡還在跑，不過也有國外的大銀行搬走了。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 09 · 流行說法逐句對帳 · 五句都要改寫</p><h2>五句常聽到的話，對過資料以後都要改寫</h2>
+<div class="table-scroll"><table class="ledger"><thead><tr><th>常聽到的說法</th><th>查到什麼</th><th>改成這樣比較準</th></tr></thead><tbody>
+<tr><td>「Oracle 偷了 IBM 的 SQL」</td><td>想法和語法是 IBM 自己登在期刊上的；System R 的成員說 Oracle 的程式碼裡沒有他們的東西；Ellison 開口要的錯誤代碼，IBM 沒給</td><td>Oracle 用了 IBM 公開的想法和語言，自己寫程式，而且先出貨</td></tr>
+<tr><td>「IBM 發明了卻沒賺到」</td><td>IBM 的人說大型主機上的 DB2 是數十億美元的生意；2001 年新授權收入 IBM 34.6%、Oracle 32.0%</td><td>IBM 在自家機器上賺到了；長得最快的那一塊它早年沒有去做，後來也沒追上</td></tr>
+<tr><td>「IBM 輸給 Oracle」</td><td>2002 年全部機器算進來，IBM 36.2%、Oracle 33.9%；只算 Unix 和 Windows，Oracle 43%、IBM 24% 多（頁 07）</td><td>別家機器上輸了，自家主機上守住了</td></tr>
+<tr><td>「是 IBM 的人把本事帶出去的」</td><td>Oracle 1979 年出貨；查得到的出走者，最早 1984 年才進 Oracle</td><td>先傳出去的是論文，人是後來才走的</td></tr>
+<tr><td>「資料庫、Hadoop、HANA 都是 IBM 出來的同一群專家」</td><td>SAP 是 IBM 的人開的，做的是應用軟體；Oracle 是讀論文；Hadoop 照的是 Google 的論文；HANA 是 SAP 自家加收購</td><td>共同的是「照公開論文做」這個劇本，不是同一批人</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 10 · 兩邊的證據 · 各有份量</p><h2>說「IBM 自己讓出去的」和說「是 Oracle 會賣」的，手上都有東西</h2>
+<h3>支持「IBM 公開了做法，又留了一塊沒做」的</h3>
+<ul class="answer-list">
+<li>公開這件事，IBM 的人自己講的：論文、語法規則、交給標準委員會的規格（1995 年 SQL 聚會 p.15–16、p.52–53）。</li>
+<li>留空這件事，兩邊都有人講：Oracle 的 Jacobs 說是 IBM「留給我們的機會」；IBM 的 Blasgen 說整個公司以大機器為中心；Haderle 說中型機器上的產品經費綁在機器銷量上。</li>
+<li>數字的方向對得上：Oracle 頭十年搬上約 80 種硬體，營收 15 年約 2,270 倍（自己算的）。</li>
+</ul>
+<h3>反方</h3>
+<ul class="answer-list">
+<li>Ingres 也能搬到各家機器上，最多約 43 種平台，還是輸了。可攜不是充分條件。</li>
+<li>Oracle 自己的人把功勞給 Ellison 這個人，以及「跟 IBM 的語言相容」這個選擇，不是給可攜。</li>
+<li>IBM 沒有輸光。2001 年它還在最前面，2002 年只算關聯式它也排第一（Gartner）；說它「讓出去」，是拿後來的結果回頭看。</li>
+<li>這些逐字稿是 1995 年和 2007 年的回憶，留下來講話的多半是做成了的人。細節會記錯，那條香菸的故事就有兩個版本。</li>
+<li>IBM 如果早兩年推、或者也賣給別家機器，會不會贏，沒辦法驗證。它自己的人說，早推的東西在大型主機客戶那裡不夠穩。</li>
+<li>Oracle 也不是一路贏：1991 年宣布重編前一年的財報，同一年虧損；Gartner 的營收排名，Oracle 到 2019 年還是第一，2021 年已經是第三（頁 06），2022 年以後也一直是第三（<a href="https://www.theregister.com/software/2026/04/21/the-dbms-chart-that-shows-oracles-crown-is-slowly-slipping/5226401">The Register 2026-04</a>）。</li>
+</ul>
+<p class="mark">兩邊放在一起，比較穩的講法是：做法是 IBM 自己公開的，這一點兩邊沒有爭議；「留空」占 Oracle 長大的原因多少，只有當事人事後的說法，而且同樣能搬的 Ingres 輸了。</p>
+</section>
+
+<section class="reveal"><p class="eyebrow">頁 11 · 查不到的地方，和目前的說法</p><h2>七件事查不到，各自目前只能這樣講</h2>
+<ul class="answer-list">
+<li><strong>DB2 歷年營收。</strong>IBM 的年報沒有單獨列過。目前的說法：只有 Haderle 一句「數十億美元」，不知道是一年還是累計；外部估計只有 Gartner 2001 年的「約 30 億美元新授權收入」，那是 IBM 全部資料庫，含剛買的 Informix。</li>
+<li><strong>IBM 因為顧 IMS，少賺了多少。</strong>沒有人算過。目前的說法：當事人只說推出被壓著，沒有給數字。</li>
+<li><strong>Oracle 創辦人 Miner 有沒有待過 IBM。</strong>查到的生平都沒有提到 IBM，但 1963 到 1977 年的經歷不完整；公司史只寫他是 Ellison 在 Ampex 的主管。目前的說法：沒有證據顯示創辦人在 IBM 做過資料庫。</li>
+<li><strong>Putzolu 哪一年進 Oracle。</strong>1995 年的對話看得出他當時在 Oracle，年份沒有記。Jolls 離開的年份也沒有記。</li>
+<li><strong>SAP 客戶有多少跑在 Oracle 上。</strong>比例只有 Oracle 主管 2015 年說的「超過三分之二」；公司史只寫最常搭的是 Oracle，沒有給比例。目前的說法：當成 Oracle 自己的說法，不當統計。SAP 離開 IBM 的細節，用的是第三方整理的公司史。</li>
+<li><strong>台灣企業的資料庫市占，和 Oracle 台灣分公司哪一年成立。</strong>前者沒有公開統計；後者 Oracle 2016 年對外說是 1991 年（<a href="https://www.cool3c.com/article/109432">癮科技</a>），公司登記沒有核到。</li>
+<li><strong>Gartner 最新一年的各家份額。</strong>只看到別人轉述的 2025 年營收排名（<a href="https://clouddb.substack.com/p/aws-microsoft-oracle-and-google-cloud">Cloud Database Report</a>：AWS、Microsoft、Oracle、Google、IBM，2022 年起沒有變過，見 <a href="https://www.theregister.com/software/2026/04/21/the-dbms-chart-that-shows-oracles-crown-is-slowly-slipping/5226401">The Register 2026-04</a>），沒有百分比。</li>
+</ul>
+</section>
+
+<section class="reveal"><p class="eyebrow">附錄 · 完整數據</p><h2>完整數據：每一列的來源</h2>
+<p class="small">查詢日是 2026-12-22 和 12-23。逐字稿的頁碼是 PDF 上印的頁碼。標「自己算的」是這一篇算的，不是來源寫的。</p>
+<div class="table-scroll"><table class="ledger"><thead><tr><th>項目</th><th>內容</th><th>期間</th><th>來源</th></tr></thead><tbody>
+<tr class="group"><td colspan="4">公開了什麼</td></tr>
+<tr><td>Codd 論文</td><td>關聯式模型，ACM 期刊</td><td class="nowrap">1970-06</td><td class="src"><a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702562-05-01-acc.pdf">電腦歷史博物館 2007 年早期歲月場</a></td></tr>
+<tr><td>System R 計畫</td><td>IBM 聖荷西研究室，1973 年起</td><td class="nowrap">1973–</td><td class="src"><a href="https://www.ibm.com/history/relational-database">IBM 歷史頁</a></td></tr>
+<tr><td>SEQUEL 論文</td><td>Chamberlin、Boyce；Ellison 讀的是這一篇</td><td class="nowrap">1974-05</td><td class="src"><a href="https://www.mcjones.org/System_R/SQL_Reunion_95/">1995 年 SQL 聚會</a> p.15</td></tr>
+<tr><td>System R 論文</td><td>ACM TODS；評審要求放進語法規則</td><td class="nowrap">1976-06</td><td class="src">SQL 聚會 p.15–16</td></tr>
+<tr><td>System R 試用</td><td>在幾個客戶處試用，「不是有支援的商業產品」</td><td class="nowrap">1978–79</td><td class="src"><a href="https://people.eecs.berkeley.edu/~brewer/cs262/SystemR.pdf">System R 回顧論文</a></td></tr>
+<tr><td>錯誤代碼</td><td>Ellison 來電索取，Frank King 以機密為由拒絕</td><td class="nowrap">1970 年代後半</td><td class="src">SQL 聚會 p.15</td></tr>
+<tr><td>專利</td><td>當時軟體專利基本上被公司和最高法院禁止（Blasgen）</td><td class="nowrap">1970 年代</td><td class="src">SQL 聚會 p.16</td></tr>
+<tr><td>標準</td><td>Phil Shaw 把 IBM 的規格交給美國標準委員會</td><td class="nowrap">1980 年代</td><td class="src">SQL 聚會 p.52–53</td></tr>
+<tr class="group"><td colspan="4">產品時間</td></tr>
+<tr><td>Oracle 成立</td><td>Ellison、Miner、Oates 成立 Software Development Laboratories</td><td class="nowrap">1977</td><td class="src"><a href="https://www.oracle.com/us/corporate/profit/p27anniv-timeline-151918.pdf">Oracle 30 週年年表</a></td></tr>
+<tr><td>Oracle 出貨</td><td>第 2 版，第一個客戶 CIA；第 1 版沒有正式發行。IBM 歷史頁寫 1977，不採用</td><td class="nowrap">1979</td><td class="src">Oracle 年表；<a href="https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf">2007 年 Oracle 場</a> p.4</td></tr>
+<tr><td>SQL/DS</td><td>IBM 第一個用 SQL 的產品（中型機 System/38 1978 年已內建關聯式資料庫）。1970 論文到這裡 11 年；Oracle 早約 2 年（自己算的）</td><td class="nowrap">約 1981</td><td class="src"><a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702563-05-01-acc.pdf">2007 年 IBM 場</a> p.11</td></tr>
+<tr><td>DB2</td><td>1983 年有限供應，1985 年全面供應，1988 年第 2 版</td><td class="nowrap">1983–1988</td><td class="src">同上</td></tr>
+<tr><td>DB2 對 IMS 的成本</td><td>剛推出約 6 倍，1988 年 2 倍</td><td class="nowrap">1983、1988</td><td class="src">同上</td></tr>
+<tr><td>Sybase</td><td>Mark Hoffman、Bob Epstein 創辦；後來授權微軟成為 SQL Server；1987 年營收 600 萬美元</td><td class="nowrap">1984–</td><td class="src"><a href="https://archive.computerhistory.org/resources/access/text/2013/05/102702565-05-01-acc.pdf">2007 年 Ingres／Sybase 場</a></td></tr>
+<tr><td>Oracle 上市</td><td>3 月公開發行</td><td class="nowrap">1986</td><td class="src"><a href="https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/oracle-corp">Encyclopedia.com</a></td></tr>
+<tr class="group"><td colspan="4">IBM 為什麼慢</td></tr>
+<tr><td>客服人力</td><td>DB2 的推出被壓著，保住 IMS 1.3 版的客服人力（Bohl）</td><td class="nowrap">1980 年代初</td><td class="src">IBM 場 p.17</td></tr>
+<tr><td>凍結</td><td>一宣布新產品，IMS 客戶會停止升級（Haderle）</td><td class="nowrap">同上</td><td class="src">IBM 場 p.18</td></tr>
+<tr><td>穩定度</td><td>在大型主機上第一天倒了就起不來（Haderle）；Lindsay 在 Oracle 場轉述 Haderle：「沒有 bug 之前不能出貨」</td><td class="nowrap">同上</td><td class="src">IBM 場 p.17；Oracle 場 p.13</td></tr>
+<tr><td>掩護</td><td>公司忙著取代 IMS 的大計畫 Eagle，SQL/DS 才得以用 System R 當底子（Jolls）</td><td class="nowrap">約 1979–81</td><td class="src">SQL 聚會 p.31</td></tr>
+<tr><td>大機器</td><td>「IBM 以大機器為中心」；Oracle 跑在一條香菸大小的 DEC PDP-11 上。System R 的主機型號，2007 年說 158，1995 年說 168</td><td class="nowrap">1979–80</td><td class="src">IBM 場 p.14–15；SQL 聚會 p.50–51</td></tr>
+<tr class="group"><td colspan="4">Oracle 早期</td></tr>
+<tr><td>品質</td><td>使用者每天匯出資料備著，等資料庫壞了再匯回（Bamford）</td><td class="nowrap">1984</td><td class="src">SQL 聚會 p.49</td></tr>
+<tr><td>員工</td><td>Jacobs 是第 18 號員工（1981）；Humphries 是第 130 號（1984），當時年營收約 1,200 萬美元</td><td class="nowrap">1981、1984</td><td class="src">Oracle 場</td></tr>
+<tr><td>可攜</td><td>1983 年推出可攜版本；頭十年約 80 種硬體；1997 年超過 85 種作業系統</td><td class="nowrap">1983–1997</td><td class="src">Encyclopedia.com；<a href="https://www.sec.gov/Archives/edgar/data/777676/0001012870-97-001543.txt">1997 會計年度 10-K</a></td></tr>
+<tr><td>Ingres 對照</td><td>磁帶授權 75 或 150 美元，1978–79 年約 300 個使用者；商業化後最多約 43 種平台</td><td class="nowrap">1978–1986</td><td class="src">Ingres／Sybase 場</td></tr>
+<tr class="group"><td colspan="4">Oracle 營收（會計年度 5 月底止，百萬美元）</td></tr>
+<tr><td>1982–1987</td><td>約 2.5；超過 5（1983）；超過 23（1985）；55.4（1986）；超過 100（1987）</td><td class="nowrap">1982–1987</td><td class="src">Encyclopedia.com</td></tr>
+<tr><td>1989–1992</td><td>584；916（1990，重編後，原報 970.8）；超過 1,000、淨損 12.4（1991）；1,180（1992）</td><td class="nowrap">1989–1992</td><td class="src">同上</td></tr>
+<tr><td>1993–1997</td><td>1,502.8；2,001.1；2,966.9；4,223.3；5,684.3。淨利 98.3；283.7；441.5；603.3；821.5</td><td class="nowrap">1993–1997</td><td class="src">1997 會計年度 10-K</td></tr>
+<tr><td>成長倍數</td><td>1982→1997 約 2,270 倍，平均每年約 67%；1986→1997 約 103 倍（自己算的）</td><td class="nowrap">1982–1997</td><td class="src">依上列計算</td></tr>
+<tr class="group"><td colspan="4">市占（Gartner，口徑各不相同）</td></tr>
+<tr><td>2001 全部資料庫</td><td>新授權收入 88 億美元，年增 1.4%。IBM 34.6%（前一年 33.7%）、Oracle 32.0%（前一年 34.1%）、Microsoft 16.3%。IBM 約 30 億，其中 Informix 2.644 億；Oracle 約 28 億</td><td class="nowrap">2001</td><td class="src"><a href="https://clickz.com/ibm-tops-oracle-in-database-market/76777/">ClickZ</a></td></tr>
+<tr><td>2001 關聯式</td><td>Oracle 39.8%（前一年 42.5%）、IBM 34.1%（前一年 32.6%）、Microsoft 14.4%</td><td class="nowrap">2001</td><td class="src">同上</td></tr>
+<tr><td>2002 關聯式</td><td>全部機器：IBM 36.2%、Oracle 33.9%；只算 Unix 和 Windows：Oracle 43%、IBM 24% 多。IDC 同年：Oracle 39.4%、IBM 33.6%</td><td class="nowrap">2002</td><td class="src"><a href="https://rcpmag.com/articles/2003/05/21/gartner-database-market-contracted-in-2002-sql-server-grew.aspx">RCPmag</a>、<a href="https://www.internetnews.com/enterprise/study-relational-database-market-dips-7">InternetNews</a>、<a href="https://esj.com/articles/2003/05/29/database-market-shrinking.aspx">ESJ</a></td></tr>
+<tr><td>2007 關聯式</td><td>Gartner：Oracle 48.9%、IBM 21.9%、Microsoft 16.6%。IDC：43.5%、21.7%、19.5%</td><td class="nowrap">2007</td><td class="src"><a href="https://ec.europa.eu/competition/mergers/cases/decisions/m5529_20100121_20682_en.pdf">歐盟執委會 M.5529 決定書</a></td></tr>
+<tr><td>2021 全部含雲端</td><td>Microsoft 24.0%、AWS 23.9%、Oracle 20.6%、Google 6.5%、IBM 5.6%；市場近 800 億美元，雲端占 49%；前五名合計 80.6%</td><td class="nowrap">2021</td><td class="src"><a href="https://clouddb.substack.com/p/gartner-microsoft-1-in-database-revenue">Cloud Database Report</a></td></tr>
+<tr><td>最新排名</td><td>AWS、Microsoft、Oracle、Google（只有名次）</td><td class="nowrap">2025–26</td><td class="src"><a href="https://www.red-gate.com/simple-talk/databases/what-are-the-top-database-platforms-in-2026-a-look-at-the-latest-data/">Redgate</a></td></tr>
+<tr class="group"><td colspan="4">熱門度（不是營收）</td></tr>
+<tr><td>DB-Engines</td><td>Oracle 1068.77、MySQL 812.88、Microsoft SQL Server 689.65、PostgreSQL 689.23、MongoDB 366.21、IBM Db2 101.18（第 9）。Oracle 是 Db2 的約 10.6 倍（自己算的）</td><td class="nowrap">2026-12</td><td class="src"><a href="https://db-engines.com/en/ranking">DB-Engines</a></td></tr>
+<tr class="group"><td colspan="4">SAP、Hadoop、HANA</td></tr>
+<tr><td>SAP 成立</td><td>1972 年，五個 IBM 曼海姆的工程師；案子被轉走後離職。R/3 最初的資料庫元件是 IBM DB2</td><td class="nowrap">1972–1992</td><td class="src"><a href="https://www.fundinguniverse.com/company-histories/sap-ag-history/">FundingUniverse</a></td></tr>
+<tr><td>SAP 與 Oracle</td><td>「超過三分之二的 SAP 客戶把 SAP 跑在 Oracle 資料庫上」（Oracle 副總裁 Sohan DeMel）</td><td class="nowrap">2015-04</td><td class="src"><a href="https://www.dbta.com/Editorial/News-Flashes/Oracle-and-SAP-Move-Quickly-to-Certify-Database-12c-with-SAP-Products-for-Joint-Customers-103115.aspx">DBTA</a></td></tr>
+<tr><td>HANA</td><td>TREX、MaxDB、P*TIME（2005 年收購）；2010 年底出貨；S/4HANA（2015）只跑在 HANA 上</td><td class="nowrap">2005–2015</td><td class="src"><a href="https://en.wikipedia.org/wiki/SAP_HANA">維基百科</a>、<a href="https://gsds.snu.ac.kr/people-post/sang-kyun-cha/">首爾大學</a></td></tr>
+<tr><td>Hadoop</td><td>Cutting、Cafarella；Google 檔案系統論文（2003-10）、MapReduce 論文（2004）；2006-04 釋出</td><td class="nowrap">2003–2006</td><td class="src"><a href="https://fortune.com/2014/06/30/hadoop-how-open-source-project-dominate-big-data/">Fortune 2014 年訪問</a>、<a href="https://en.wikipedia.org/wiki/Apache_Hadoop">維基百科</a>、<a href="https://research.google.com/archive/mapreduce-osdi04.pdf">MapReduce 論文</a></td></tr>
+<tr class="group"><td colspan="4">台灣</td></tr>
+<tr><td>SAP 台灣</td><td>1997 年 6 月成立；1998 年 2 月約三十多家用戶</td><td class="nowrap">1997–1998</td><td class="src"><a href="https://www.ithome.com.tw/news/5215">iThome 1998-02-11</a></td></tr>
+<tr><td>聯邦銀行</td><td>運作 30 年的既有系統；部分查詢自大型主機移到新平台；合作廠商 IBM（贊助內容）</td><td class="nowrap">2026-05</td><td class="src"><a href="https://www.cio.com.tw/111717/">CIO Taiwan</a></td></tr>
+</tbody></table></div>
+</section>
+
+<nav class="series-nav" aria-label="這個系列">
+<div><span class="k">上一篇</span><a href="https://imitator.ai-apps.work/r/ibm-1-system-what-you-want">〈系統可以請人裝，「要什麼」外包不了〉</a>　IBM 賣的是有人幫你兜起來；三個決定外包不了。</div>
+<div><span class="k">IBM 說書 · 第 2 篇 · 本篇</span><span class="here">〈IBM 沒被偷，配方是它自己公開的〉</span>　做法是公開給的；留空的是別家機器上的那一塊。</div>
+<div><span class="k">下一篇</span><a href="https://imitator.ai-apps.work/r/ibm-3-pc-spec-toll">〈規格是 IBM 定的，過路費是別人收的〉</a></div>
+</nav>
+<p class="small">這一篇不是投資建議。文中 IBM、Oracle、SAP 的營收和市占只用來說明生意怎麼變，不代表對股價的任何看法。</p>
+</article>
+</main>
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById('theme-toggle');
+  let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  btn.textContent = 'theme · ' + (dark ? 'dark' : 'light');
+  btn.addEventListener('click', () => {
+    dark = !dark; root.dataset.theme = dark ? 'dark' : 'light';
+    btn.textContent = 'theme · ' + (dark ? 'dark' : 'light'); btn.setAttribute('aria-pressed', 'true');
+  });
+})();
+</script>
+</body>
+</html>
