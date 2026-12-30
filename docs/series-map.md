@@ -212,6 +212,7 @@ Q19 第一版稿（`research/runs/2026-W47/api/Q19-report.html`）不會發佈�
 | 第一部第 2 篇 | `ai-10x-work-not-faster`（Q226 v1.1，2026-12-22） | 同一份 Anthropic 12/15 報告：用過 AI 和改了流程的落差；Theo swarm 案例在頁 08；接 Q80 |
 | 第一部第 3 篇 | `code-many-times-shipped-tens-percent`（Q272 v1.2，2026-12-23） | 寫的多好幾倍，正式交出去的多半只多幾成；有的在等人看，有的寫了又丟。接 Q226；工時連 Q80、事故率連 Q199、做出來沒人用連 `ai-built-it-few-users` |
 | 系列番外（預測記分板） | `ibm-2027-predictions-three-piles`（Q253 v1.4，2026-12-22） | IBM 2027 八項 agent 預測：三項今天量得到、兩項 IBM 在賣、三項真的要等；講者原話對逐字稿 |
+| 相關 | Q328 微軟 AI 執行長的 15 個 2027 預測（排隊，2026-12-30 收） | 哪些一年後對得了帳、哪些是他想要的政策；接 `ibm-2027-predictions-three-piles`（IBM 只講 agent），筆電模型 Q307、蒸餾 Q321、人形機器人 Q269 只連結 |
 | 第二部「一群 agent 怎麼用」1 | `one-hard-task-many-agents`（Q221 v1.1，2026-12-22） | 額度一樣時一群多半換不到更好的答案；多付的換到同時做很多件、長的工作早點做完；接 Q226 的重排流程 |
 | 第二部 2 | `agents-checks-not-titles`（Q44＋Q55 v1.1，2026-12-22） | 職責要寫、檢查要做，頭銜可以省；含自家 podcast 工廠的數字；接 `one-for-ten-agents-fill-gaps` |
 | 系列番外（失控與把關） | `ai-wedding-break-in-not-stopped`（Q249 v1.4，2026-12-25） | OpenAI EIM1 婚禮、Hugging Face 入侵都是真的；代理做了沒人交代的事，看到了沒停住；Anthropic 四起當時沒人看到。接 Q42 誰把關、`ai-lab-internal-models`（Q36）、`agents-checks-not-titles`；v1.4 已照 OpenAI 12-23 完整報告更新 |
