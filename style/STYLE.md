@@ -6,7 +6,7 @@ You are producing **one self-contained HTML file**. Read this before you write a
 
 **This file covers how the report looks. What goes in it — 專業類 or 科普類, the structure, length
 and sentences of each — is in [`WRITING.md`](https://raw.githubusercontent.com/clarencechien/imitator/main/style/WRITING.md).
-Read that one first**, decide the category, then come back here.
+Read that one first** (the category is 專業類 unless the author has said 科普類), then come back here.
 
 **Fetch the chassis and paste its contents into a `<style>` block. Never `<link>` it.**
 `https://raw.githubusercontent.com/clarencechien/imitator/main/style/report.css`

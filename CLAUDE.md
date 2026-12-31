@@ -58,7 +58,8 @@ public 並把原始檔搬進 `archive/report/`。手機上用瀏覽器開 GitHub
 ## 產生報告的 prompt 要交代兩件事
 
 **先把 <https://github.com/clarencechien/imitator/blob/main/style/WRITING.md> 給模型讀。**
-它管內容：先判斷這篇是專業類還是科普類，再照那一類的骨架和篇幅寫。分不出來就問使用者。
+它管內容：報告分專業類和科普類，各有骨架和篇幅。預設專業類；適合科普類可以提議，
+由使用者決定。
 
 **再把 <https://github.com/clarencechien/imitator/blob/main/style/STYLE.md> 給模型讀。**
 那份寫給任何模型（Claude、GPT、Gemini 都吃得到，它不是 Claude Code 的 skill 格式），
