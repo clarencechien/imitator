@@ -20,6 +20,7 @@
 | | 誰讀 | |
 |---|---|---|
 | `report.css` | 貼進報告 | 底盤。**原封不動**內聯進 `<style>`，再用第二個區塊覆寫 token |
+| `WRITING.md` | 產生報告的模型 | 內容怎麼寫：先分專業類或科普類，再看那一類的骨架、篇幅和句子。分類和寫法只寫在這裡 |
 | `STYLE.md` | 產生報告的模型 | 怎麼找到這一篇的聲音、硬規則、negative list。英文、與工具無關 |
 | `mockup.html` | 人 | 範例。由 `build.mjs` 產生，不要手改 |
 | `build.mjs` | — | 內聯 CSS、算圖表座標 |
@@ -28,6 +29,7 @@
 丟給模型的網址：
 
 ```
+https://raw.githubusercontent.com/clarencechien/imitator/main/style/WRITING.md
 https://raw.githubusercontent.com/clarencechien/imitator/main/style/STYLE.md
 https://raw.githubusercontent.com/clarencechien/imitator/main/style/report.css
 ```

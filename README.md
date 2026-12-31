@@ -53,9 +53,10 @@ Portal 預設只列最近三個月，`?all=1` 看全部 —— 每一筆大約 2
 動態的衛生和圖表色序，其餘（紙色、墨色、重點色、字面、標題級距、分節與編輯手法）
 全部交給那一篇自己決定。
 
-把這兩個網址交給要寫報告的模型：
+把這三個網址交給要寫報告的模型（第一個管內容怎麼寫，先分專業類或科普類；後兩個管長相）：
 
 ```
+https://raw.githubusercontent.com/clarencechien/imitator/main/style/WRITING.md
 https://raw.githubusercontent.com/clarencechien/imitator/main/style/STYLE.md
 https://raw.githubusercontent.com/clarencechien/imitator/main/style/report.css
 ```
