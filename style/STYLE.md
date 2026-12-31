@@ -4,6 +4,10 @@
 
 You are producing **one self-contained HTML file**. Read this before you write a line of it.
 
+**This file covers how the report looks. What goes in it — 專業類 or 科普類, the structure, length
+and sentences of each — is in [`WRITING.md`](https://raw.githubusercontent.com/clarencechien/imitator/main/style/WRITING.md).
+Read that one first** (the category is 專業類 unless the author has said 科普類), then come back here.
+
 **Fetch the chassis and paste its contents into a `<style>` block. Never `<link>` it.**
 `https://raw.githubusercontent.com/clarencechien/imitator/main/style/report.css`
 
@@ -418,8 +422,10 @@ These are the tells of a generated page. None of them is a style choice.
 - Everything centred. A hero that is a centred headline over a centred paragraph over two
   centred buttons.
 - `border-radius` on everything, uniformly, including things that are not surfaces.
-- A "Key Takeaways" box repeating the lede. Sections named Introduction / Conclusion /
-  Next Steps with nothing in them. A closing paragraph that begins "In summary".
+- A "Key Takeaways" box repeating the lede. (The three-slot `.takeaway` box that `WRITING.md`
+  requires in 科普類 reports is not this: two of its slots carry things the lede does not.)
+  Sections named Introduction / Conclusion / Next Steps with nothing in them. A closing
+  paragraph that begins "In summary".
 - Bold on half the words in a paragraph. Emphasis that emphasises nothing.
 - A number on every data point; a legend for one series; a pie chart with six slices; two
   y-axes; 3D anything.

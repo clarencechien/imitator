@@ -55,9 +55,13 @@ public 並把原始檔搬進 `archive/report/`。手機上用瀏覽器開 GitHub
 
 找系列、現行版與被取代的舊版：先讀 [`docs/series-map.md`](docs/series-map.md)，別在 372 個檔名裡 grep。
 
-## 產生報告的 prompt 要交代一件事
+## 產生報告的 prompt 要交代兩件事
 
-**把 <https://github.com/clarencechien/imitator/blob/main/style/STYLE.md> 給模型讀。**
+**先把 <https://github.com/clarencechien/imitator/blob/main/style/WRITING.md> 給模型讀。**
+它管內容：報告分專業類和科普類，各有骨架和篇幅。預設專業類；適合科普類可以提議，
+由使用者決定。
+
+**再把 <https://github.com/clarencechien/imitator/blob/main/style/STYLE.md> 給模型讀。**
 那份寫給任何模型（Claude、GPT、Gemini 都吃得到，它不是 Claude Code 的 skill 格式），
 裡面有底盤 CSS、可讀性與 RWD 的底線、分節與編輯手法的作法，以及下面這兩條硬規則：
 
@@ -77,7 +81,7 @@ public 並把原始檔搬進 `archive/report/`。手機上用瀏覽器開 GitHub
 已經寫好的報告要補救的話，`scripts/inline-cdn.mjs` 會把 runtime 抓的第三方 script
 換成內聯快照（`--check` 只報告不動檔案）。它只用 Node 內建模組，沒有相依套件。
 
-這兩件事會被 host 檢查：**`X-Sandbox: off` 又載入第三方 script 會直接回 400**，
+STYLE.md 的這兩條硬規則會被 host 檢查：**`X-Sandbox: off` 又載入第三方 script 會直接回 400**，
 什麼都不會寫進去；用了 storage API 卻沒關 sandbox 則回 200 加一則 warning
 （那個組合會讓頁面在瀏覽器裡靜靜地壞掉）。完整規則見
 [`docs/publishing-rules.md`](docs/publishing-rules.md)，錯誤訊息也會指向它。
